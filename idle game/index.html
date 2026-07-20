@@ -983,6 +983,74 @@
   .mastery-tier-count{ font-weight:700; color:var(--mine-accent); }
   .mastery-reward-row{ margin-top:6px; color:var(--accent-gold); font-weight:700; line-height:1.5; }
 
+  /* ---------- Aether-Panel: Parzellen-Grid ---------- */
+  .aether-summary{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:0.85rem;
+    font-weight:800;
+    color:var(--accent-ice);
+    padding:10px 14px;
+    background:var(--bg-2);
+    border:3px solid var(--border-dark);
+    margin-bottom:10px;
+  }
+
+  .aether-plot-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:8px;
+    margin-bottom:14px;
+  }
+
+  .aether-plot{
+    aspect-ratio:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    padding:6px;
+    background:var(--bg-2);
+    border:3px solid var(--border-dark);
+    cursor:pointer;
+    text-align:center;
+  }
+  .aether-plot:active{ transform:scale(0.96); }
+  .aether-plot.empty{ opacity:0.75; border-style:dashed; }
+  .aether-plot.locked{ opacity:0.45; cursor:default; }
+  .aether-plot.ready{
+    border-color:var(--accent-gold);
+    box-shadow:0 0 16px 2px rgba(241,196,15,0.55);
+    animation: oreGlowPulse 1.6s ease-in-out infinite;
+  }
+  .aether-plot-icon{ width:34px; height:34px; image-rendering:pixelated; image-rendering:crisp-edges; }
+  .aether-plot-emoji{ font-size:1.6rem; line-height:1; }
+  .aether-plot-name{ font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.2px; }
+  .aether-plot-time{ font-size:0.62rem; color:var(--text-dim); font-weight:700; }
+  .aether-plot-track{ width:80%; height:5px; border:1px solid var(--border-dark); background:var(--bg-1); overflow:hidden; }
+  .aether-plot-fill{ height:100%; background:var(--accent-ice); }
+  .aether-plot-cost{ font-size:0.6rem; color:var(--mine-accent); font-weight:700; }
+
+  .crop-option{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    background:var(--bg-2);
+    border:3px solid var(--border-dark);
+    margin-bottom:8px;
+    cursor:pointer;
+  }
+  .crop-option:active{ transform:scale(0.97); }
+  .crop-option.disabled{ opacity:0.45; cursor:default; }
+  .crop-option-icon{ width:36px; height:36px; image-rendering:pixelated; image-rendering:crisp-edges; flex:0 0 auto; }
+  .crop-option-info{ flex:1 1 auto; min-width:0; }
+  .crop-option-name{ font-size:0.88rem; font-weight:700; text-transform:uppercase; }
+  .crop-option-sub{ font-size:0.72rem; color:var(--text-dim); margin-top:2px; }
+  .crop-option-cost{ font-size:0.85rem; font-weight:800; color:var(--mine-accent); flex:0 0 auto; text-align:right; }
+
   .premium-item{
     display:flex;
     align-items:center;
@@ -1337,6 +1405,7 @@
       <div class="panel" id="panel-premium"></div>
       <div class="panel" id="panel-rebirth"></div>
       <div class="panel" id="panel-mastery"></div>
+      <div class="panel" id="panel-aether"></div>
       <div class="panel" id="panel-stats"></div>
       <div class="panel" id="panel-achievements"></div>
     </div>
@@ -1350,6 +1419,7 @@
     <div class="menu-tile" id="openPremiumBtn"><img src="assets/icon-premium.png" alt=""><span class="menu-tile-name">Premium-Shop</span></div>
     <div class="menu-tile" id="openRebirthBtn"><span class="menu-tile-emoji">♻️</span><span class="menu-tile-name">Rebirth</span></div>
     <div class="menu-tile" id="openMasteryBtn"><span class="menu-tile-emoji">⭐</span><span class="menu-tile-name">Meisterschaft</span></div>
+    <div class="menu-tile" id="openAetherBtn"><span class="menu-tile-emoji">✨</span><span class="menu-tile-name">Aether</span></div>
     <div class="menu-tile" id="openStatsBtn"><span class="menu-tile-emoji">📊</span><span class="menu-tile-name">Statistiken</span></div>
     <div class="menu-tile" id="openAchievementsBtn"><span class="menu-tile-emoji">🏆</span><span class="menu-tile-name">Achievements</span></div>
   </div>
@@ -1362,6 +1432,16 @@
     <div class="confirm-actions">
       <button class="confirm-btn confirm-btn-cancel" id="rebirthConfirmCancelBtn">Abbrechen</button>
       <button class="confirm-btn confirm-btn-ok" id="rebirthConfirmOkBtn">Wiedergeboren werden</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="cropPickerOverlay">
+  <div class="confirm-card">
+    <div class="confirm-title" id="cropPickerTitle">✨ Pflanze wählen</div>
+    <div id="cropPickerList"></div>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-btn-cancel" id="cropPickerCancelBtn" style="flex:1 1 100%;">Abbrechen</button>
     </div>
   </div>
 </div>
@@ -1616,6 +1696,128 @@
   var CORE_REWARD_DIVISOR = 2e8;
   var CORE_REWARD_EXP = 0.35;
 
+  // ---------- Aether-Dimension: zweite, mit der Erz-Wirtschaft verzahnte
+  // Progressionsschiene. Statt Klicken/Generatoren: Pflanzen -> echte Zeit
+  // warten -> Ernten. Freigeschaltet mit Urmetall (gleiches Gate wie Rebirth),
+  // ueberlebt Rebirths (wie Kerne/Achievements), da Wachstumszeiten Stunden
+  // dauern koennen und ein Reset laufende Ernten zunichtemachen wuerde.
+  //
+  // Verzahnung mit der Haupt-Wirtschaft in beide Richtungen:
+  // - Pflanzen kostet kg Erz (Kosten skalieren mit der AKTUELLEN Foerderung,
+  //   nicht fest - siehe getSeedCost), keine Preis-Eskalation pro Kauf noetig,
+  //   da eine Parzelle immer nur eine Pflanze gleichzeitig haelt.
+  // - "Himmlischer Segen" (Aether-Upgrade, mit Aetherium gekauft) gibt einen
+  //   Bonus auf die GESAMTE Erz-Foerderung - der zentrale Rueckkopplungshebel.
+  var CROP_TIERS = [
+    { id:"cloud", name:"Wolkenkeim",   costSeconds:10,    growthSec:120,   aetheriumYield:1,   xpReward:5   },
+    { id:"bloom", name:"Lichtblüte",   costSeconds:120,   growthSec:900,   aetheriumYield:5,   xpReward:25  },
+    { id:"sun",   name:"Sonnenfrucht", costSeconds:1800,  growthSec:3600,  aetheriumYield:25,  xpReward:120 },
+    { id:"tree",  name:"Aetherbaum",   costSeconds:14400, growthSec:21600, aetheriumYield:150, xpReward:600 }
+  ];
+  var CROP_BY_ID = {};
+  CROP_TIERS.forEach(function(c){ CROP_BY_ID[c.id] = c; });
+
+  // Index = Parzellen-Nr. (0-basiert); die ersten 3 sind kostenlos/beim Start
+  // dabei, weitere kosten zunehmend mehr Aetherium.
+  var AETHER_PLOT_COSTS = [0, 0, 0, 20, 60, 150, 400, 1000];
+
+  var AETHER_UPGRADES = [
+    { id:"growthSpeed", name:"Wachstumsgunst",    baseCost:5, growth:1.8, sub:"-8% Wachstumszeit pro Stufe" },
+    { id:"yieldBoost",  name:"Erntesegen",        baseCost:5, growth:1.8, sub:"+10% Aetherium pro Ernte pro Stufe" },
+    { id:"oreSynergy",  name:"Himmlischer Segen", baseCost:8, growth:2.0, sub:"+5% gesamte Förderung pro Stufe" }
+  ];
+
+  function getAetherProductionMultiplier(){
+    return Math.pow(1.05, state.aetherUpgrades.oreSynergy || 0);
+  }
+
+  function getCropGrowthSeconds(tier){
+    return tier.growthSec * Math.pow(0.92, state.aetherUpgrades.growthSpeed || 0);
+  }
+
+  function getCropYield(tier){
+    return tier.aetheriumYield * (1 + (state.aetherUpgrades.yieldBoost || 0) * 0.1);
+  }
+
+  function getSeedCost(tier){
+    return Math.ceil(tier.costSeconds * getTotalCps());
+  }
+
+  function getAetherPlotCost(plotIndex){
+    return AETHER_PLOT_COSTS[plotIndex] || 0;
+  }
+
+  function isAetherUnlocked(){
+    return !!state.unlockedMines.netherite;
+  }
+
+  function plantCrop(plotIndex, cropId){
+    var tier = CROP_BY_ID[cropId];
+    if(!tier) return;
+    var plot = state.aetherPlots[plotIndex];
+    if(!plot || plot.crop) return;
+    var cost = getSeedCost(tier);
+    if(state.credits < cost) return;
+    state.credits -= cost;
+    plot.crop = cropId;
+    plot.plantedAt = Date.now();
+    renderStats();
+    renderAetherPanel();
+    save();
+    playPurchaseSound("dig", 1);
+    triggerHaptic("LIGHT");
+  }
+
+  function isCropReady(plot){
+    if(!plot || !plot.crop) return false;
+    var tier = CROP_BY_ID[plot.crop];
+    return Date.now() >= plot.plantedAt + getCropGrowthSeconds(tier) * 1000;
+  }
+
+  function harvestCrop(plotIndex){
+    var plot = state.aetherPlots[plotIndex];
+    if(!plot || !plot.crop || !isCropReady(plot)) return;
+    var tier = CROP_BY_ID[plot.crop];
+    var yieldAmount = getCropYield(tier);
+    state.aetherium += yieldAmount;
+    state.lifetimeAetherium += yieldAmount;
+    plot.crop = null;
+    plot.plantedAt = null;
+    addXp(tier.xpReward);
+    showToast(uiFmt("toastHarvest", { crop: cropName(tier), amount: formatNumber(yieldAmount) }), "diamond");
+    playSound("diamond");
+    triggerHaptic("MEDIUM");
+    renderStats();
+    renderAetherPanel();
+    save();
+  }
+
+  function buyAetherPlot(){
+    var nextIndex = state.aetherPlotSlots;
+    var cost = getAetherPlotCost(nextIndex);
+    if(cost <= 0 || state.aetherium < cost) return;
+    state.aetherium -= cost;
+    state.aetherPlotSlots += 1;
+    state.aetherPlots.push({ crop:null, plantedAt:null });
+    renderAetherPanel();
+    save();
+  }
+
+  function costForAetherUpgrade(u){
+    return Math.ceil(u.baseCost * Math.pow(u.growth, state.aetherUpgrades[u.id] || 0));
+  }
+
+  function buyAetherUpgrade(u){
+    var cost = costForAetherUpgrade(u);
+    if(state.aetherium < cost) return;
+    state.aetherium -= cost;
+    state.aetherUpgrades[u.id] = (state.aetherUpgrades[u.id] || 0) + 1;
+    showToast(uiFmt("toastLeveledItemStufe", { name: aetherUpgradeName(u), level: state.aetherUpgrades[u.id] }));
+    renderAetherPanel();
+    renderStats();
+    save();
+  }
+
   // Achievements: einmalige Meilensteine, die dauerhaft (auch ueber Rebirths
   // hinweg) erhalten bleiben, sobald sie freigeschaltet sind - daher werden
   // nur Lifetime-Werte als Bedingung genutzt statt Werte, die bei einem
@@ -1762,10 +1964,23 @@
     comboFocus:  { en:{ name:"Focus",           sub:"+0.3 maximum combo multiplier per level" },     es:{ name:"Concentración",           sub:"+0,3 multiplicador de combo máximo por nivel" } }
   };
 
+  var CROP_NAME_I18N = {
+    cloud: { en:"Cloud Sprout", es:"Brote de Nube" },
+    bloom: { en:"Light Blossom", es:"Flor de Luz" },
+    sun:   { en:"Sun Fruit", es:"Fruto Solar" },
+    tree:  { en:"Aether Tree", es:"Árbol Etéreo" }
+  };
+
+  var AETHER_UPGRADE_I18N = {
+    growthSpeed: { en:{ name:"Growth Favor",      sub:"-8% growth time per level" },            es:{ name:"Favor de Crecimiento",  sub:"-8% tiempo de crecimiento por nivel" } },
+    yieldBoost:  { en:{ name:"Harvest Blessing",  sub:"+10% Aetherium per harvest per level" },  es:{ name:"Bendición de Cosecha",  sub:"+10% Aetherium por cosecha por nivel" } },
+    oreSynergy:  { en:{ name:"Heavenly Blessing", sub:"+5% total production per level" },        es:{ name:"Bendición Celestial",   sub:"+5% producción total por nivel" } }
+  };
+
   var UI = {
     de: {
       settings:"Einstellungen", menu:"Menü", sound:"Sound", haptics:"Haptisches Feedback", done:"Fertig", language:"Sprache",
-      tabShop:"Minen-Upgrades", tabMultiplier:"Förder-Boosts", tabPremium:"Premium-Shop", tabRebirth:"Rebirth", tabStats:"Statistiken", tabAchievements:"Achievements", tabMastery:"Meisterschaft",
+      tabShop:"Minen-Upgrades", tabMultiplier:"Förder-Boosts", tabPremium:"Premium-Shop", tabRebirth:"Rebirth", tabStats:"Statistiken", tabAchievements:"Achievements", tabMastery:"Meisterschaft", tabAether:"Aether",
       buy:"Kaufen:", max:"Max", perUnit:"{val} kg/s pro Stück", owned:"Besitz: {n}",
       rebirthConfirmTitle:"Rebirth durchführen?", cancel:"Abbrechen", beReborn:"Wiedergeboren werden",
       welcomeBack:"Willkommen zurück!", oreMinedLabel:"Erz gefördert", xpGainedLabel:"XP erhalten", diamondsFoundLabel:"Diamanten gefunden", ok:"OK",
@@ -1807,11 +2022,14 @@
       creditsLabel:"kg Erz", active:"AKTIV", mastered:"Gemeistert", stageWord:"Stufe",
       masteryRewardPreview:"Belohnung: +{reward} 💎 & dauerhaft +{pct}% Förderung",
       masteryMasteredNote:"⭐ Gemeistert · dauerhaft +{pct}% Förderung",
-      masteryLocked:"🔒 Lvl {lvl} zum Freischalten benötigt"
+      masteryLocked:"🔒 Lvl {lvl} zum Freischalten benötigt",
+      aetherLockedTitle:"🔒 Aether gesperrt", aetherLockedSub:"Schalte die Urmetall-Mine frei, um die Aether-Dimension zu betreten.",
+      aetherCurrencyRow:"{n} Aetherium", aetherReady:"Bereit!", aetherPlant:"Pflanzen", aetherNewPlot:"Neue Parzelle",
+      toastHarvest:"Geerntet: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Pflanze wählen"
     },
     en: {
       settings:"Settings", menu:"Menu", sound:"Sound", haptics:"Haptic Feedback", done:"Done", language:"Language",
-      tabShop:"Mine Upgrades", tabMultiplier:"Production Boosts", tabPremium:"Premium Shop", tabRebirth:"Rebirth", tabStats:"Statistics", tabAchievements:"Achievements", tabMastery:"Mastery",
+      tabShop:"Mine Upgrades", tabMultiplier:"Production Boosts", tabPremium:"Premium Shop", tabRebirth:"Rebirth", tabStats:"Statistics", tabAchievements:"Achievements", tabMastery:"Mastery", tabAether:"Aether",
       buy:"Buy:", max:"Max", perUnit:"{val} kg/s each", owned:"Owned: {n}",
       rebirthConfirmTitle:"Perform Rebirth?", cancel:"Cancel", beReborn:"Be Reborn",
       welcomeBack:"Welcome back!", oreMinedLabel:"Ore mined", xpGainedLabel:"XP gained", diamondsFoundLabel:"Diamonds found", ok:"OK",
@@ -1853,11 +2071,14 @@
       creditsLabel:"kg Ore", active:"ACTIVE", mastered:"Mastered", stageWord:"Level",
       masteryRewardPreview:"Reward: +{reward} 💎 & permanent +{pct}% production",
       masteryMasteredNote:"⭐ Mastered · permanent +{pct}% production",
-      masteryLocked:"🔒 Lvl {lvl} needed to unlock"
+      masteryLocked:"🔒 Lvl {lvl} needed to unlock",
+      aetherLockedTitle:"🔒 Aether Locked", aetherLockedSub:"Unlock the Netherite mine to enter the Aether dimension.",
+      aetherCurrencyRow:"{n} Aetherium", aetherReady:"Ready!", aetherPlant:"Plant", aetherNewPlot:"New Plot",
+      toastHarvest:"Harvested: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Choose a crop"
     },
     es: {
       settings:"Ajustes", menu:"Menú", sound:"Sonido", haptics:"Retroalimentación Háptica", done:"Listo", language:"Idioma",
-      tabShop:"Mejoras de Mina", tabMultiplier:"Impulsos de Producción", tabPremium:"Tienda Premium", tabRebirth:"Renacimiento", tabStats:"Estadísticas", tabAchievements:"Logros", tabMastery:"Maestría",
+      tabShop:"Mejoras de Mina", tabMultiplier:"Impulsos de Producción", tabPremium:"Tienda Premium", tabRebirth:"Renacimiento", tabStats:"Estadísticas", tabAchievements:"Logros", tabMastery:"Maestría", tabAether:"Aether",
       buy:"Comprar:", max:"Máx", perUnit:"{val} kg/s por unidad", owned:"Posees: {n}",
       rebirthConfirmTitle:"¿Realizar Renacimiento?", cancel:"Cancelar", beReborn:"Renacer",
       welcomeBack:"¡Bienvenido de nuevo!", oreMinedLabel:"Mineral extraído", xpGainedLabel:"XP obtenida", diamondsFoundLabel:"Diamantes encontrados", ok:"OK",
@@ -1899,7 +2120,10 @@
       creditsLabel:"kg de Mineral", active:"ACTIVA", mastered:"Dominada", stageWord:"Nivel",
       masteryRewardPreview:"Recompensa: +{reward} 💎 y +{pct}% de producción permanente",
       masteryMasteredNote:"⭐ Dominada · +{pct}% de producción permanente",
-      masteryLocked:"🔒 Se necesita Nvl {lvl} para desbloquear"
+      masteryLocked:"🔒 Se necesita Nvl {lvl} para desbloquear",
+      aetherLockedTitle:"🔒 Aether Bloqueado", aetherLockedSub:"Desbloquea la mina de Netherita para entrar en la dimensión Aether.",
+      aetherCurrencyRow:"{n} Aetherium", aetherReady:"¡Listo!", aetherPlant:"Plantar", aetherNewPlot:"Nueva Parcela",
+      toastHarvest:"¡Cosechado: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Elige una planta"
     }
   };
 
@@ -1972,6 +2196,27 @@
     return (t && t[lang] && t[lang].sub) || m.sub;
   }
 
+  function cropName(tier){
+    var lang = state.language || "de";
+    if(lang === "de") return tier.name;
+    var t = CROP_NAME_I18N[tier.id];
+    return (t && t[lang]) || tier.name;
+  }
+
+  function aetherUpgradeName(u){
+    var lang = state.language || "de";
+    if(lang === "de") return u.name;
+    var t = AETHER_UPGRADE_I18N[u.id];
+    return (t && t[lang] && t[lang].name) || u.name;
+  }
+
+  function aetherUpgradeSub(u){
+    var lang = state.language || "de";
+    if(lang === "de") return u.sub;
+    var t = AETHER_UPGRADE_I18N[u.id];
+    return (t && t[lang] && t[lang].sub) || u.sub;
+  }
+
   var state = {
     credits: 0,
     diamonds: 0,
@@ -2003,6 +2248,13 @@
     masteredMines: {},
     nextRushHourAt: 0,
     rushHourEndsAt: 0,
+    // Aether-Dimension: bleibt ueber Rebirths hinweg erhalten (wie cores/coreUpgrades),
+    // siehe Kommentar bei CROP_TIERS oben.
+    aetherium: 0,
+    lifetimeAetherium: 0,
+    aetherPlots: [],
+    aetherPlotSlots: 3,
+    aetherUpgrades: {},
     lastSave: Date.now()
   };
 
@@ -2010,6 +2262,8 @@
   MULTIPLIERS.forEach(function(m){ state.multiplierLevels[m.id] = 0; });
   MINES.forEach(function(m){ state.unlockedMines[m.id] = (m.unlockCost === 0); });
   CORE_UPGRADES.forEach(function(u){ state.coreUpgrades[u.id] = 0; });
+  AETHER_UPGRADES.forEach(function(u){ state.aetherUpgrades[u.id] = 0; });
+  for(var __i = 0; __i < state.aetherPlotSlots; __i++){ state.aetherPlots.push({ crop:null, plantedAt:null }); }
 
   function getActiveMine(){
     var found = null;
@@ -2097,6 +2351,18 @@
       state.masteredMines = (data.masteredMines && typeof data.masteredMines === "object") ? data.masteredMines : {};
       state.nextRushHourAt = typeof data.nextRushHourAt === "number" ? data.nextRushHourAt : 0;
       state.rushHourEndsAt = typeof data.rushHourEndsAt === "number" ? data.rushHourEndsAt : 0;
+      state.aetherium = typeof data.aetherium === "number" ? data.aetherium : 0;
+      state.lifetimeAetherium = typeof data.lifetimeAetherium === "number" ? data.lifetimeAetherium : 0;
+      state.aetherPlotSlots = typeof data.aetherPlotSlots === "number" ? data.aetherPlotSlots : 3;
+      state.aetherPlots = [];
+      for(var __p = 0; __p < state.aetherPlotSlots; __p++){
+        var savedPlot = data.aetherPlots && data.aetherPlots[__p];
+        var cropValid = savedPlot && typeof savedPlot.crop === "string" && CROP_BY_ID[savedPlot.crop];
+        state.aetherPlots.push({
+          crop: cropValid ? savedPlot.crop : null,
+          plantedAt: (cropValid && typeof savedPlot.plantedAt === "number") ? savedPlot.plantedAt : null
+        });
+      }
       GENERATORS.forEach(function(g){
         state.counts[g.id] = (data.counts && data.counts[g.id]) || 0;
       });
@@ -2105,6 +2371,9 @@
       });
       CORE_UPGRADES.forEach(function(u){
         state.coreUpgrades[u.id] = (data.coreUpgrades && data.coreUpgrades[u.id]) || 0;
+      });
+      AETHER_UPGRADES.forEach(function(u){
+        state.aetherUpgrades[u.id] = (data.aetherUpgrades && data.aetherUpgrades[u.id]) || 0;
       });
       MINES.forEach(function(m){
         var wasUnlocked = data.unlockedMines && data.unlockedMines[m.id];
@@ -2253,7 +2522,7 @@
       var mine = MINE_BY_ID[g.mine];
       total += state.counts[g.id] * g.baseCps * mine.baseValue;
     });
-    return total * Math.pow(1.25, state.multiplierLevels.cpsMult) * getCoreProductionMultiplier() * getMineUnlockBonus() * getMasteryProductionMultiplier() * getRushHourCpsMultiplier();
+    return total * Math.pow(1.25, state.multiplierLevels.cpsMult) * getCoreProductionMultiplier() * getMineUnlockBonus() * getMasteryProductionMultiplier() * getAetherProductionMultiplier() * getRushHourCpsMultiplier();
   }
 
   function addCredits(amount){
@@ -2550,12 +2819,21 @@
   var premiumPanel = document.getElementById("panel-premium");
   var rebirthPanel = document.getElementById("panel-rebirth");
   var masteryPanel = document.getElementById("panel-mastery");
+  var aetherPanel = document.getElementById("panel-aether");
   var statsPanel = document.getElementById("panel-stats");
   var achievementsPanel = document.getElementById("panel-achievements");
   var rebirthConfirmOverlayEl = document.getElementById("rebirthConfirmOverlay");
   var rebirthConfirmBodyEl = document.getElementById("rebirthConfirmBody");
   var rebirthConfirmCancelBtn = document.getElementById("rebirthConfirmCancelBtn");
   var rebirthConfirmOkBtn = document.getElementById("rebirthConfirmOkBtn");
+  var cropPickerOverlayEl = document.getElementById("cropPickerOverlay");
+  var cropPickerListEl = document.getElementById("cropPickerList");
+  var cropPickerCancelBtn = document.getElementById("cropPickerCancelBtn");
+  var pendingPlotIndex = -1;
+
+  cropPickerCancelBtn.addEventListener("click", function(){
+    cropPickerOverlayEl.classList.remove("open");
+  });
 
   rebirthConfirmCancelBtn.addEventListener("click", function(){
     rebirthConfirmOverlayEl.classList.remove("open");
@@ -2977,8 +3255,11 @@
     document.getElementById("openPremiumBtn").querySelector(".menu-tile-name").textContent = ui("tabPremium");
     document.getElementById("openRebirthBtn").querySelector(".menu-tile-name").textContent = ui("tabRebirth");
     document.getElementById("openMasteryBtn").querySelector(".menu-tile-name").textContent = ui("tabMastery");
+    document.getElementById("openAetherBtn").querySelector(".menu-tile-name").textContent = ui("tabAether");
     document.getElementById("openStatsBtn").querySelector(".menu-tile-name").textContent = ui("tabStats");
     document.getElementById("openAchievementsBtn").querySelector(".menu-tile-name").textContent = ui("tabAchievements");
+    document.getElementById("cropPickerTitle").textContent = "✨ " + ui("cropPickerTitle");
+    cropPickerCancelBtn.textContent = ui("cancel");
     renderLanguageButtons();
   }
 
@@ -2993,6 +3274,7 @@
     renderPremium();
     renderRebirth();
     renderMasteryPanel();
+    renderAetherPanel();
     renderStatsPanel();
     renderAchievements();
     if(modalOverlay.classList.contains("open")){
@@ -3517,6 +3799,123 @@
     });
   }
 
+  function renderAetherPanel(){
+    aetherPanel.innerHTML = "";
+    if(!isAetherUnlocked()){
+      var lockedCard = document.createElement("div");
+      lockedCard.className = "rebirth-card";
+      lockedCard.innerHTML =
+        '<div class="rebirth-title">' + ui("aetherLockedTitle") + '</div>' +
+        '<div class="rebirth-sub">' + ui("aetherLockedSub") + '</div>';
+      aetherPanel.appendChild(lockedCard);
+      return;
+    }
+
+    var summary = document.createElement("div");
+    summary.className = "aether-summary";
+    summary.innerHTML = '<span>✨ ' + uiFmt("aetherCurrencyRow", { n: formatNumber(state.aetherium) }) + '</span>';
+    aetherPanel.appendChild(summary);
+
+    var grid = document.createElement("div");
+    grid.className = "aether-plot-grid";
+
+    state.aetherPlots.forEach(function(plot, idx){
+      var cell = document.createElement("div");
+      if(plot.crop){
+        var tier = CROP_BY_ID[plot.crop];
+        var ready = isCropReady(plot);
+        cell.className = "aether-plot" + (ready ? " ready" : "");
+        if(ready){
+          cell.innerHTML =
+            '<img class="aether-plot-icon" src="assets/aether-' + tier.id + '-ready.png" alt="">' +
+            '<div class="aether-plot-name">' + cropName(tier) + '</div>' +
+            '<div class="aether-plot-time">' + ui("aetherReady") + '</div>';
+          cell.addEventListener("click", function(){ harvestCrop(idx); });
+        } else {
+          var totalMs = getCropGrowthSeconds(tier) * 1000;
+          var remainingMs = Math.max(0, plot.plantedAt + totalMs - Date.now());
+          var pct = Math.max(0, Math.min(100, 100 - (remainingMs / totalMs * 100)));
+          cell.innerHTML =
+            '<img class="aether-plot-icon" src="assets/aether-' + tier.id + '-growing.png" alt="">' +
+            '<div class="aether-plot-name">' + cropName(tier) + '</div>' +
+            '<div class="aether-plot-track"><div class="aether-plot-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="aether-plot-time">' + formatDuration(remainingMs) + '</div>';
+        }
+      } else {
+        cell.className = "aether-plot empty";
+        cell.innerHTML =
+          '<div class="aether-plot-emoji">➕</div>' +
+          '<div class="aether-plot-name">' + ui("aetherPlant") + '</div>';
+        cell.addEventListener("click", function(){ openCropPicker(idx); });
+      }
+      grid.appendChild(cell);
+    });
+
+    if(state.aetherPlotSlots < AETHER_PLOT_COSTS.length){
+      var nextCost = getAetherPlotCost(state.aetherPlotSlots);
+      var plotAffordable = state.aetherium >= nextCost;
+      var buyCell = document.createElement("div");
+      buyCell.className = "aether-plot";
+      buyCell.style.opacity = plotAffordable ? "1" : "0.5";
+      buyCell.style.cursor = plotAffordable ? "pointer" : "default";
+      buyCell.innerHTML =
+        '<div class="aether-plot-emoji">🔓</div>' +
+        '<div class="aether-plot-name">' + ui("aetherNewPlot") + '</div>' +
+        '<div class="aether-plot-cost">✨ ' + formatNumber(nextCost) + '</div>';
+      if(plotAffordable){
+        buyCell.addEventListener("click", buyAetherPlot);
+      }
+      grid.appendChild(buyCell);
+    }
+
+    aetherPanel.appendChild(grid);
+
+    AETHER_UPGRADES.forEach(function(u){
+      var level = state.aetherUpgrades[u.id] || 0;
+      var cost = costForAetherUpgrade(u);
+      var affordable = state.aetherium >= cost;
+      var item = document.createElement("div");
+      item.className = "shop-item" + (affordable ? " affordable" : "");
+      item.innerHTML =
+        '<div class="shop-info">' +
+          '<div class="shop-name">' + aetherUpgradeName(u) + '</div>' +
+          '<div class="shop-sub">' + aetherUpgradeSub(u) + ' · ' + ui("stageWord") + ' ' + level + '</div>' +
+        '</div>' +
+        '<div class="shop-meta">' +
+          '<div class="shop-cost">✨ ' + formatNumber(cost) + '</div>' +
+          '<div class="shop-count">' + ui("stageWord") + ' ' + level + '</div>' +
+        '</div>';
+      item.addEventListener("click", function(){ buyAetherUpgrade(u); });
+      aetherPanel.appendChild(item);
+    });
+  }
+
+  function openCropPicker(plotIndex){
+    pendingPlotIndex = plotIndex;
+    cropPickerListEl.innerHTML = "";
+    CROP_TIERS.forEach(function(tier){
+      var cost = getSeedCost(tier);
+      var affordable = state.credits >= cost;
+      var row = document.createElement("div");
+      row.className = "crop-option" + (affordable ? "" : " disabled");
+      row.innerHTML =
+        '<img class="crop-option-icon" src="assets/aether-' + tier.id + '-growing.png" alt="">' +
+        '<div class="crop-option-info">' +
+          '<div class="crop-option-name">' + cropName(tier) + '</div>' +
+          '<div class="crop-option-sub">' + formatDuration(getCropGrowthSeconds(tier) * 1000) + '</div>' +
+        '</div>' +
+        '<div class="crop-option-cost">' + formatNumber(cost) + ' kg</div>';
+      if(affordable){
+        row.addEventListener("click", function(){
+          plantCrop(plotIndex, tier.id);
+          cropPickerOverlayEl.classList.remove("open");
+        });
+      }
+      cropPickerListEl.appendChild(row);
+    });
+    cropPickerOverlayEl.classList.add("open");
+  }
+
   var pendingRebirthCores = 0;
 
   function requestRebirth(){
@@ -3561,6 +3960,7 @@
     renderRebirth();
     renderStatsPanel();
     renderMasteryPanel();
+    renderAetherPanel();
     showToast(uiFmt("toastReborn", { n: coresGained }), "rebirth");
     playSound("rebirth");
     triggerHaptic("HEAVY");
@@ -3691,7 +4091,7 @@
   });
 
   var modalTitle = document.getElementById("modalTitle");
-  var modalTitleKeys = { shop:"tabShop", multiplier:"tabMultiplier", premium:"tabPremium", rebirth:"tabRebirth", stats:"tabStats", achievements:"tabAchievements", mastery:"tabMastery" };
+  var modalTitleKeys = { shop:"tabShop", multiplier:"tabMultiplier", premium:"tabPremium", rebirth:"tabRebirth", stats:"tabStats", achievements:"tabAchievements", mastery:"tabMastery", aether:"tabAether" };
   var shopToolbarEl = document.getElementById("shopToolbar");
   var currentTab = "shop";
 
@@ -3719,6 +4119,7 @@
   var openPremiumBtn = document.getElementById("openPremiumBtn");
   var openRebirthBtn = document.getElementById("openRebirthBtn");
   var openMasteryBtn = document.getElementById("openMasteryBtn");
+  var openAetherBtn = document.getElementById("openAetherBtn");
   var openStatsBtn = document.getElementById("openStatsBtn");
   var openAchievementsBtn = document.getElementById("openAchievementsBtn");
   var modalCloseBtn = document.getElementById("modalCloseBtn");
@@ -3736,6 +4137,7 @@
   openPremiumBtn.addEventListener("click", function(){ openModal("premium"); });
   openRebirthBtn.addEventListener("click", function(){ openModal("rebirth"); });
   openMasteryBtn.addEventListener("click", function(){ openModal("mastery"); });
+  openAetherBtn.addEventListener("click", function(){ openModal("aether"); });
   openStatsBtn.addEventListener("click", function(){ openModal("stats"); });
   openAchievementsBtn.addEventListener("click", function(){ openModal("achievements"); });
   modalCloseBtn.addEventListener("click", closeModal);
@@ -3766,6 +4168,7 @@
     renderPremium();
     renderRebirth();
     renderMasteryPanel();
+    renderAetherPanel();
     renderStatsPanel();
     renderAchievements();
     loadStoreKitPrices();
@@ -3775,6 +4178,7 @@
       renderShop();
       renderRebirth();
       renderMasteryPanel();
+      renderAetherPanel();
       renderStatsPanel();
       checkAchievements();
       save();
