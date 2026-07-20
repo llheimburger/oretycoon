@@ -1,0 +1,19 @@
+{
+  "name": "erz-tycoon",
+  "version": "1.0.0",
+  "description": "Erz Tycoon idle game - Capacitor iOS wrapper",
+  "private": true,
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/cli": "^8.4.1",
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.4.1",
+    "@capacitor/splash-screen": "^8.0.1"
+  }
+}

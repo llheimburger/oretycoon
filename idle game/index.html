@@ -1,0 +1,3833 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Erz Tycoon</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1a1a">
+
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Erz Tycoon">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  :root{
+    --bg-0:#2c2c2c;
+    --bg-1:#363636;
+    --bg-2:#404040;
+    --border-dark:#1a1a1a;
+    --mine-accent:#4a4a4a;
+    --mine-accent-dark:#2a2a2a;
+    --accent-orange:#e67e22;
+    --accent-gold:#f1c40f;
+    --accent-green:#39ff14;
+    --accent-ice:#7ec8e3;
+    --text-main:#f2f2f0;
+    --text-dim:#a8a8a2;
+    --danger:#ff4d6d;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  body[data-mine="coal"]{    --bg-0:#2c2c2c; --bg-1:#363636; --bg-2:#404040; --mine-accent:#b8b8b8; --mine-accent-dark:#7c7c7c; }
+  body[data-mine="copper"]{  --bg-0:#3d2b1f; --bg-1:#4a3223; --bg-2:#573a28; --mine-accent:#c87f4a; --mine-accent-dark:#7a4a26; }
+  body[data-mine="iron"]{    --bg-0:#54524c; --bg-1:#64615a; --bg-2:#726f67; --mine-accent:#e3ddc9; --mine-accent-dark:#9a9587; }
+  body[data-mine="lapis"]{   --bg-0:#0d1b3d; --bg-1:#142a5c; --bg-2:#1c3a78; --mine-accent:#3b6bff; --mine-accent-dark:#1a2f8a; }
+  body[data-mine="gold"]{    --bg-0:#3d3016; --bg-1:#4a3a1a; --bg-2:#59461f; --mine-accent:#f1c40f; --mine-accent-dark:#a3800a; }
+  body[data-mine="emerald"]{ --bg-0:#0f2a1a; --bg-1:#163a24; --bg-2:#1e4a2f; --mine-accent:#2ecc71; --mine-accent-dark:#178a4a; }
+  body[data-mine="diamond"]{ --bg-0:#0a0e12; --bg-1:#121a20; --bg-2:#1a262e; --mine-accent:#5ce1e6; --mine-accent-dark:#2a9aa0; }
+
+  body[data-mine="dirt"]{       --bg-0:#3a2e20; --bg-1:#463828; --bg-2:#524230; --mine-accent:#8a6440; --mine-accent-dark:#4a3320; }
+  body[data-mine="gravel"]{     --bg-0:#3a3a38; --bg-1:#464644; --bg-2:#525250; --mine-accent:#a8a8a0; --mine-accent-dark:#5a5a54; }
+  body[data-mine="stone"]{      --bg-0:#3a3a3a; --bg-1:#464646; --bg-2:#525252; --mine-accent:#a0a0a0; --mine-accent-dark:#4a4a4a; }
+  body[data-mine="sand"]{       --bg-0:#4a4230; --bg-1:#5a5038; --bg-2:#685e42; --mine-accent:#ece0b8; --mine-accent-dark:#a89858; }
+  body[data-mine="clay"]{       --bg-0:#2e3a3e; --bg-1:#3a484c; --bg-2:#46565a; --mine-accent:#b4bac2; --mine-accent-dark:#606870; }
+  body[data-mine="granite"]{    --bg-0:#3a2c2a; --bg-1:#463634; --bg-2:#52403e; --mine-accent:#e0b0ac; --mine-accent-dark:#8a5a54; }
+  body[data-mine="redstone"]{   --bg-0:#3a1414; --bg-1:#4a1a1a; --bg-2:#5a2222; --mine-accent:#ff3b3b; --mine-accent-dark:#a01818; }
+  body[data-mine="amethyst"]{   --bg-0:#241a30; --bg-1:#30223e; --bg-2:#3c2c4c; --mine-accent:#9b5ce6; --mine-accent-dark:#6a2fae; }
+  body[data-mine="netherrack"]{ --bg-0:#2e1210; --bg-1:#3a1815; --bg-2:#46201c; --mine-accent:#8a4038; --mine-accent-dark:#3a1512; }
+  body[data-mine="quartz"]{     --bg-0:#332420; --bg-1:#40302a; --bg-2:#4c3c34; --mine-accent:#f7f0e0; --mine-accent-dark:#b0a48c; }
+  body[data-mine="glowstone"]{  --bg-0:#3a3018; --bg-1:#463c20; --bg-2:#524628; --mine-accent:#ffe066; --mine-accent-dark:#c9a020; }
+  body[data-mine="nethergold"]{ --bg-0:#341a14; --bg-1:#40221a; --bg-2:#4c2c20; --mine-accent:#f1c40f; --mine-accent-dark:#a3800a; }
+  body[data-mine="blackstone"]{ --bg-0:#141416; --bg-1:#1c1c1e; --bg-2:#242426; --mine-accent:#8a8a90; --mine-accent-dark:#3a3a3e; }
+  body[data-mine="magma"]{      --bg-0:#2a1210; --bg-1:#3a1a14; --bg-2:#4a2418; --mine-accent:#ff6b1a; --mine-accent-dark:#a03c00; }
+  body[data-mine="obsidian"]{   --bg-0:#160c1e; --bg-1:#1e1228; --bg-2:#261832; --mine-accent:#9a5ed6; --mine-accent-dark:#6a35a0; }
+  body[data-mine="enderpearl"]{ --bg-0:#0f2624; --bg-1:#153230; --bg-2:#1c403c; --mine-accent:#2ee6c8; --mine-accent-dark:#0a8a76; }
+  body[data-mine="chorus"]{     --bg-0:#2e1a2c; --bg-1:#3a2238; --bg-2:#462c44; --mine-accent:#c060c8; --mine-accent-dark:#7a2f82; }
+  body[data-mine="netherite"]{  --bg-0:#211a16; --bg-1:#2a221c; --bg-2:#332a22; --mine-accent:#7a6858; --mine-accent-dark:#2a2018; }
+
+  *{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+
+  img{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
+
+  html,body{
+    margin:0; padding:0; height:100%;
+    background:linear-gradient(180deg, var(--bg-1), var(--bg-0));
+    color:var(--text-main);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow:hidden;
+    overscroll-behavior:none;
+    transition:background-color 0.3s ease;
+  }
+
+  .app-bg-texture{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background-repeat:repeat;
+    background-size:48px 48px;
+    image-rendering:pixelated;
+    opacity:0.1;
+    pointer-events:none;
+    transition:opacity 0.3s ease;
+  }
+
+  #app{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    height:100vh;
+    height:100dvh;
+    padding-top:var(--safe-top);
+    padding-bottom:var(--safe-bottom);
+  }
+
+  /* ---------- Stats bar ---------- */
+  .stats-bar{
+    flex:0 0 auto;
+    position:relative;
+    padding:14px 16px 8px;
+    text-align:center;
+  }
+
+  .top-actions{
+    position:absolute;
+    top:14px;
+    right:14px;
+    display:flex;
+    gap:8px;
+  }
+
+  .top-actions-left{
+    position:absolute;
+    top:14px;
+    left:14px;
+    display:flex;
+    gap:8px;
+  }
+
+  .settings-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 4px;
+    border-bottom:2px solid var(--border-dark);
+  }
+  .settings-row:last-of-type{ border-bottom:none; }
+
+  .settings-label{ font-weight:700; font-size:0.95rem; }
+
+  .toggle-switch{
+    position:relative;
+    width:56px;
+    height:30px;
+    flex:0 0 auto;
+    border-radius:0;
+    border:3px solid var(--border-dark);
+    background:var(--bg-2);
+    cursor:pointer;
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,0.35);
+    transition:background 0.15s ease;
+  }
+  .toggle-switch.on{ background:var(--accent-green); }
+
+  .toggle-knob{
+    position:absolute;
+    top:2px;
+    left:2px;
+    width:20px;
+    height:20px;
+    background:var(--text-main);
+    transition:transform 0.15s ease;
+  }
+  .toggle-switch.on .toggle-knob{ transform:translateX(24px); }
+
+  .icon-btn{
+    position:relative;
+    width:50px;
+    height:50px;
+    border-radius:2px;
+    border:3px solid var(--border-dark);
+    background:var(--bg-2);
+    color:var(--text-main);
+    font-size:1.4rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.08), inset -2px -2px 0 rgba(0,0,0,0.35);
+    transition:transform 0.1s ease, box-shadow 0.15s ease;
+  }
+
+  .icon-btn:active{ transform:scale(0.9); }
+
+  .icon-btn img{ width:22px; height:22px; image-rendering:pixelated; image-rendering:crisp-edges; }
+
+  .menu-dropdown{ position:relative; }
+
+  .menu-toggle-badge{
+    display:none;
+    position:absolute;
+    top:-4px;
+    right:-4px;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#f1c40f;
+    border:2px solid var(--border-dark);
+  }
+  .menu-toggle-badge.visible{ display:block; }
+
+  .menu-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.65);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.2s ease;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+  }
+  .menu-overlay.open{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .menu-dropdown-list{
+    width:100%;
+    max-width:420px;
+    max-height:80vh;
+    background:var(--bg-2);
+    border:3px solid var(--border-dark);
+    box-shadow:0 6px 0 rgba(0,0,0,0.45);
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    padding:2px;
+    overflow-y:auto;
+    transform:scale(0.94);
+    transition:transform 0.2s cubic-bezier(.2,1.4,.4,1);
+  }
+  .menu-overlay.open .menu-dropdown-list{
+    transform:scale(1);
+  }
+
+  .menu-tile{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:18px 16px;
+    background:var(--bg-1);
+    border:2px solid var(--border-dark);
+    cursor:pointer;
+  }
+  .menu-tile:active{ transform:scale(0.98); }
+  .menu-tile img{ width:32px; height:32px; image-rendering:pixelated; image-rendering:crisp-edges; flex:0 0 auto; }
+  .menu-tile-emoji{ font-size:1.6rem; line-height:1; width:32px; text-align:center; flex:0 0 auto; }
+  .menu-tile-name{ font-weight:800; text-transform:uppercase; font-size:0.9rem; letter-spacing:0.4px; }
+
+  .menu-tile.premium-active{
+    background:linear-gradient(145deg, rgba(241,196,15,0.22), rgba(230,126,34,0.16));
+    border-color:rgba(241,196,15,0.45);
+  }
+
+  .credits-value{
+    font-size:clamp(2rem, 9vw, 2.8rem);
+    font-weight:800;
+    letter-spacing:0.5px;
+    background:linear-gradient(90deg, var(--mine-accent-dark), var(--mine-accent));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 0 30px rgba(0,0,0,0.25);
+    transition:transform 0.08s ease;
+  }
+
+  .credits-label{
+    font-size:0.7rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    margin-top:2px;
+    font-weight:800;
+  }
+
+  .cps-value{
+    margin-top:6px;
+    font-size:0.85rem;
+    color:var(--accent-green);
+    font-weight:600;
+    text-shadow:0 0 10px rgba(57,255,20,0.35);
+  }
+
+  .diamonds-value{
+    margin-top:4px;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-size:0.8rem;
+    color:var(--accent-ice);
+    font-weight:700;
+  }
+
+  .diamonds-emoji{ font-size:0.9rem; line-height:1; }
+
+  .level-row{
+    margin-top:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .level-badge{
+    flex:0 0 auto;
+    font-size:0.68rem;
+    font-weight:800;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    color:var(--bg-0);
+    background:var(--mine-accent);
+    padding:3px 9px;
+    border:2px solid var(--border-dark);
+    border-radius:0;
+  }
+
+  .xp-bar-track{
+    width:90px;
+    height:8px;
+    border-radius:0;
+    border:2px solid var(--border-dark);
+    background:var(--bg-2);
+    overflow:hidden;
+  }
+
+  .xp-bar-fill{
+    height:100%;
+    width:0%;
+    background:var(--mine-accent);
+    transition:width 0.2s ease;
+  }
+
+  .xp-text{
+    flex:0 0 auto;
+    font-size:0.65rem;
+    color:var(--text-dim);
+    font-weight:600;
+  }
+
+  /* ---------- Mine dropdown ---------- */
+  .mine-dropdown{
+    flex:0 0 auto;
+    position:relative;
+    padding:8px 12px;
+    z-index:20;
+  }
+
+  .mine-dropdown-toggle{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 14px;
+    background:var(--bg-2);
+    color:var(--text-main);
+    border:3px solid var(--border-dark);
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.08), inset -2px -2px 0 rgba(0,0,0,0.35);
+    border-radius:0;
+    cursor:pointer;
+    font-weight:800;
+    font-size:0.9rem;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+
+  #mineDropdownEmoji{
+    display:inline-flex;
+    width:20px; height:20px;
+    border:2px solid var(--border-dark);
+    flex:0 0 auto;
+  }
+  #mineDropdownEmoji img{
+    width:100%; height:100%;
+    image-rendering:pixelated;
+    image-rendering:crisp-edges;
+  }
+
+  .mine-dropdown-arrow{
+    margin-left:auto;
+    transition:transform 0.15s ease;
+    color:var(--mine-accent);
+  }
+
+  .mine-dropdown.open .mine-dropdown-arrow{ transform:rotate(180deg); }
+
+  .mine-dropdown-list{
+    position:absolute;
+    left:12px;
+    right:12px;
+    top:100%;
+    margin-top:2px;
+    background:var(--bg-2);
+    border:0 solid var(--border-dark);
+    box-shadow:0 6px 0 rgba(0,0,0,0.45);
+    max-height:0;
+    overflow:hidden;
+    pointer-events:none;
+    transition:max-height 0.2s ease;
+  }
+
+  .mine-dropdown.open .mine-dropdown-list{
+    border-width:3px;
+    max-height:340px;
+    overflow-y:auto;
+    pointer-events:auto;
+  }
+
+  .mine-option{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 12px;
+    border-bottom:2px solid var(--border-dark);
+    cursor:pointer;
+  }
+
+  .mine-option:last-child{ border-bottom:none; }
+  .mine-option.active{ background:var(--mine-accent-dark); }
+  .mine-option.locked{ opacity:0.6; }
+
+  .mine-option-emoji{
+    display:inline-flex;
+    width:22px; height:22px;
+    border:2px solid var(--border-dark);
+    flex:0 0 auto;
+  }
+  .mine-option-emoji img{
+    width:100%; height:100%;
+    image-rendering:pixelated;
+    image-rendering:crisp-edges;
+  }
+  .mine-option-name{ font-weight:800; text-transform:uppercase; font-size:0.8rem; flex:1 1 auto; letter-spacing:0.3px; }
+  .mine-option-meta{ font-size:0.65rem; color:var(--text-dim); font-weight:700; text-align:right; flex:0 0 auto; white-space:nowrap; }
+
+  /* ---------- World transition ---------- */
+  .world-transition{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:#000;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.25s ease;
+  }
+
+  .world-transition.active{ opacity:1; }
+
+  .world-transition-bg{
+    position:absolute;
+    inset:-64px;
+    background-repeat:repeat;
+    background-size:64px 64px;
+    image-rendering:pixelated;
+    background-color:var(--mine-accent-dark);
+    background-blend-mode:multiply;
+    opacity:0.55;
+  }
+  .world-transition.active .world-transition-bg{
+    animation:worldBgPan 1.4s linear;
+  }
+  @keyframes worldBgPan{
+    from{ transform:translate(0, 0); }
+    to{ transform:translate(-64px, -64px); }
+  }
+
+  .world-transition-content{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:26px;
+    max-width:88%;
+  }
+
+  .world-transition-icon{
+    width:88px;
+    height:88px;
+    image-rendering:pixelated;
+    border:4px solid rgba(255,255,255,0.85);
+    box-shadow:0 0 0 4px rgba(0,0,0,0.5), 0 0 30px rgba(0,0,0,0.6);
+    opacity:0;
+  }
+  .world-transition.active .world-transition-icon{
+    animation:worldIconPop 0.5s cubic-bezier(.2,1.4,.4,1) forwards;
+  }
+  @keyframes worldIconPop{
+    0%{ transform:scale(0) rotate(-20deg); opacity:0; }
+    70%{ transform:scale(1.2) rotate(6deg); opacity:1; }
+    100%{ transform:scale(1) rotate(0deg); opacity:1; }
+  }
+
+  body[data-mine="redstone"] .world-transition-icon,
+  body[data-mine="lapis"] .world-transition-icon,
+  body[data-mine="gold"] .world-transition-icon,
+  body[data-mine="amethyst"] .world-transition-icon,
+  body[data-mine="emerald"] .world-transition-icon,
+  body[data-mine="diamond"] .world-transition-icon,
+  body[data-mine="netherrack"] .world-transition-icon,
+  body[data-mine="glowstone"] .world-transition-icon,
+  body[data-mine="nethergold"] .world-transition-icon,
+  body[data-mine="magma"] .world-transition-icon,
+  body[data-mine="enderpearl"] .world-transition-icon{
+    border-color: var(--mine-accent);
+    box-shadow: 0 0 0 4px rgba(0,0,0,0.5), 0 0 40px 10px var(--mine-accent);
+  }
+
+  .world-transition span{
+    display:block;
+    width:100%;
+    color:var(--mine-accent);
+    font-weight:800;
+    font-size:1.2rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    text-align:center;
+    text-shadow:3px 3px 0 #000, 0 0 14px rgba(0,0,0,0.9);
+    animation:pixelFlicker 0.15s steps(2) infinite;
+  }
+
+  @keyframes pixelFlicker{
+    0%{ opacity:1; }
+    50%{ opacity:0.65; }
+    100%{ opacity:1; }
+  }
+
+  /* ---------- Click area ---------- */
+  .click-area{
+    flex:1 1 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    min-height:0;
+  }
+
+  .click-btn{
+    position:relative;
+    width:min(54vw, 260px);
+    height:min(54vw, 260px);
+    border-radius:0;
+    border:5px solid var(--border-dark);
+    box-shadow:
+      inset 4px 4px 0 rgba(255,255,255,0.2),
+      inset -4px -4px 0 rgba(0,0,0,0.35);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:transform 0.08s ease, box-shadow 0.15s ease;
+    touch-action:manipulation;
+    padding:0;
+    overflow:hidden;
+  }
+
+  .click-btn-crack{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    image-rendering:pixelated;
+    image-rendering:crisp-edges;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity 0.1s ease;
+  }
+
+  /* Kurzer Klick-Impuls: leichtes Ruckeln + Riss-Layer blitzt kurz heller auf,
+     damit sich jeder einzelne Klick spuerbar/dynamisch anfuehlt statt nur
+     linear die Opacity hochzuzaehlen. */
+  .click-btn.click-pulse{
+    animation: clickShake 0.16s ease;
+  }
+  .click-btn.click-pulse .click-btn-crack{
+    animation: crackPulse 0.16s ease;
+  }
+  @keyframes clickShake{
+    0%{ transform:translate(0,0) rotate(0deg); }
+    25%{ transform:translate(-2px,1px) rotate(-1deg); }
+    50%{ transform:translate(2px,-1px) rotate(1deg); }
+    75%{ transform:translate(-1px,-1px) rotate(-0.5deg); }
+    100%{ transform:translate(0,0) rotate(0deg); }
+  }
+  @keyframes crackPulse{
+    0%{ filter:brightness(1); }
+    40%{ filter:brightness(1.8); }
+    100%{ filter:brightness(1); }
+  }
+
+  /* Bruch-Effekt: goldener Glow-Ausbruch statt weissem Aufblitzen - box-shadow
+     liegt ausserhalb der Element-Box und wird daher vom overflow:hidden des
+     Blocks nicht mit abgeschnitten. */
+  .click-btn.shatter{
+    animation: blockShatterPunch 0.4s ease;
+  }
+  .click-btn.shatter .click-btn-crack{
+    animation: crackFadeOut 0.4s ease;
+  }
+  @keyframes blockShatterPunch{
+    0%{ transform:scale(1); box-shadow:none; }
+    30%{ transform:scale(0.92); box-shadow:0 0 0 6px rgba(255,200,60,0.55), 0 0 40px 14px rgba(255,190,40,0.65); }
+    70%{ transform:scale(1.04); box-shadow:0 0 0 10px rgba(255,200,60,0.3), 0 0 60px 22px rgba(255,190,40,0.35); }
+    100%{ transform:scale(1); box-shadow:none; }
+  }
+  @keyframes crackFadeOut{
+    0%{ opacity:1; filter:brightness(2.2); }
+    100%{ opacity:0; filter:brightness(1); }
+  }
+
+  .click-btn-particles{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:min(54vw, 260px);
+    height:min(54vw, 260px);
+    transform:translate(-50%, -50%);
+    pointer-events:none;
+    overflow:visible;
+    z-index:5;
+  }
+
+  .mining-chip{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:8px;
+    height:8px;
+    background:var(--mine-accent);
+    border:2px solid rgba(0,0,0,0.4);
+    pointer-events:none;
+    animation: chipFly 0.5s ease-out forwards;
+  }
+  @keyframes chipFly{
+    0%{ transform:translate(-50%,-50%) translate(0,0) rotate(0deg); opacity:1; }
+    100%{ transform:translate(-50%,-50%) translate(var(--chip-x), var(--chip-y)) rotate(var(--chip-rot)); opacity:0; }
+  }
+
+  .mining-reward-popup{
+    --reward-color: var(--accent-gold);
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, calc(-50% - 150px));
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    padding:8px 16px;
+    background:rgba(20,16,10,0.88);
+    border:2px solid var(--reward-color);
+    color:var(--reward-color);
+    font-weight:800;
+    font-size:0.95rem;
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    z-index:6;
+    box-shadow:0 0 0 rgba(0,0,0,0);
+  }
+  .mining-reward-tier{
+    font-size:0.7rem;
+    letter-spacing:0.5px;
+  }
+  .mining-reward-popup.visible{
+    animation: rewardPopup 2s ease;
+  }
+  .mining-reward-popup.tier-epic.visible,
+  .mining-reward-popup.tier-jackpot.visible{
+    animation-name: rewardPopupBig;
+    font-size:1.1rem;
+  }
+  @keyframes rewardPopup{
+    0%{ opacity:0; transform:translate(-50%, calc(-50% - 140px)) scale(0.85); }
+    12%{ opacity:1; transform:translate(-50%, calc(-50% - 155px)) scale(1); }
+    80%{ opacity:1; transform:translate(-50%, calc(-50% - 160px)) scale(1); }
+    100%{ opacity:0; transform:translate(-50%, calc(-50% - 170px)) scale(0.95); }
+  }
+  @keyframes rewardPopupBig{
+    0%{ opacity:0; transform:translate(-50%, calc(-50% - 140px)) scale(0.6); box-shadow:0 0 0 rgba(0,0,0,0); }
+    14%{ opacity:1; transform:translate(-50%, calc(-50% - 158px)) scale(1.18); box-shadow:0 0 26px var(--reward-color); }
+    30%{ transform:translate(-50%, calc(-50% - 155px)) scale(1); box-shadow:0 0 16px var(--reward-color); }
+    82%{ opacity:1; transform:translate(-50%, calc(-50% - 160px)) scale(1); box-shadow:0 0 16px var(--reward-color); }
+    100%{ opacity:0; transform:translate(-50%, calc(-50% - 172px)) scale(0.95); box-shadow:0 0 0 rgba(0,0,0,0); }
+  }
+
+  .click-btn img{
+    width:100%;
+    height:100%;
+    display:block;
+    image-rendering:pixelated;
+    image-rendering:-moz-crisp-edges;
+    image-rendering:crisp-edges;
+    -ms-interpolation-mode:nearest-neighbor;
+  }
+
+  .click-btn:active,
+  .click-btn.pressed{
+    transform:scale(0.94);
+    box-shadow:
+      inset -4px -4px 0 rgba(255,255,255,0.18),
+      inset 4px 4px 0 rgba(0,0,0,0.4);
+  }
+
+  @keyframes oreGlowPulse{
+    0%, 100%{
+      box-shadow:
+        inset 4px 4px 0 rgba(255,255,255,0.2),
+        inset -4px -4px 0 rgba(0,0,0,0.35),
+        0 0 18px 2px var(--mine-accent);
+    }
+    50%{
+      box-shadow:
+        inset 4px 4px 0 rgba(255,255,255,0.2),
+        inset -4px -4px 0 rgba(0,0,0,0.35),
+        0 0 32px 7px var(--mine-accent);
+    }
+  }
+
+  body[data-mine="redstone"] .click-btn,
+  body[data-mine="lapis"] .click-btn,
+  body[data-mine="gold"] .click-btn,
+  body[data-mine="amethyst"] .click-btn,
+  body[data-mine="emerald"] .click-btn,
+  body[data-mine="diamond"] .click-btn,
+  body[data-mine="netherrack"] .click-btn,
+  body[data-mine="glowstone"] .click-btn,
+  body[data-mine="nethergold"] .click-btn,
+  body[data-mine="magma"] .click-btn,
+  body[data-mine="enderpearl"] .click-btn{
+    animation: oreGlowPulse 2.2s ease-in-out infinite;
+  }
+
+  .float-pop{
+    position:absolute;
+    left:50%;
+    top:38%;
+    transform:translate(-50%, 0);
+    font-weight:800;
+    font-size:1.1rem;
+    color:var(--accent-gold);
+    text-shadow:0 0 12px rgba(241,196,15,0.6);
+    pointer-events:none;
+    animation:floatUp 0.75s ease-out forwards;
+  }
+
+  @keyframes floatUp{
+    0%{ opacity:1; transform:translate(-50%, 0) scale(1); }
+    100%{ opacity:0; transform:translate(-50%, -70px) scale(1.15); }
+  }
+
+  .float-pop.diamond{
+    color:var(--accent-ice);
+    text-shadow:0 0 12px rgba(126,200,227,0.7);
+    font-size:1.3rem;
+  }
+
+  .combo-badge{
+    position:absolute;
+    left:50%;
+    top:22%;
+    transform:translate(-50%, 0) scale(0.85);
+    font-weight:800;
+    letter-spacing:0.5px;
+    font-size:1rem;
+    background:linear-gradient(90deg, var(--accent-green), var(--accent-gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.2s ease, transform 0.2s ease;
+    white-space:nowrap;
+  }
+
+  .combo-badge.visible{
+    opacity:1;
+    transform:translate(-50%, 0) scale(1);
+  }
+
+  /* ---------- Rush Hour ---------- */
+  .rush-hour-bar{
+    position:fixed;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+    width:14px;
+    height:220px;
+    border:3px solid var(--border-dark);
+    background:var(--bg-2);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.25s ease;
+    z-index:40;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+  }
+  .rush-hour-bar.active{ opacity:1; }
+
+  .rush-hour-bar-fill{
+    width:100%;
+    height:0%;
+    background:linear-gradient(0deg, var(--accent-gold), #fff176);
+    box-shadow:0 0 12px 2px rgba(255,224,102,0.7);
+  }
+
+  .rush-hour-banner{
+    position:fixed;
+    top:200px;
+    left:50%;
+    transform:translate(-50%, -20px) scale(0.8);
+    font-weight:800;
+    font-size:1.3rem;
+    letter-spacing:1px;
+    color:var(--accent-gold);
+    text-shadow:0 0 16px rgba(255,193,7,0.8), 0 2px 0 rgba(0,0,0,0.6);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.3s ease, transform 0.3s ease;
+    z-index:41;
+    white-space:nowrap;
+  }
+  .rush-hour-banner.active{
+    opacity:1;
+    transform:translate(-50%, 0) scale(1);
+  }
+
+  @keyframes rushHourGlow{
+    0%, 100%{ box-shadow: inset 0 0 60px 10px rgba(255,193,7,0.12); }
+    50%{ box-shadow: inset 0 0 100px 20px rgba(255,193,7,0.28); }
+  }
+  body.rush-hour-active #app{
+    animation: rushHourGlow 1.4s ease-in-out infinite;
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.2s ease;
+    z-index:40;
+    display:flex;
+    align-items:flex-end;
+  }
+
+  .modal-overlay.open{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .modal-sheet{
+    width:100%;
+    max-height:75vh;
+    background:var(--bg-1);
+    border-radius:0;
+    border-top:4px solid var(--border-dark);
+    border-left:4px solid var(--border-dark);
+    border-right:4px solid var(--border-dark);
+    display:flex;
+    flex-direction:column;
+    transform:translateY(20px);
+    transition:transform 0.2s ease;
+    padding-bottom:var(--safe-bottom);
+  }
+
+  .modal-overlay.open .modal-sheet{ transform:translateY(0); }
+
+  .modal-header{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 12px 10px;
+  }
+
+  .modal-title{
+    flex:1;
+    font-size:1.05rem;
+    font-weight:800;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    color:var(--text-main);
+  }
+
+  .modal-close{
+    flex:0 0 auto;
+    width:38px;
+    height:38px;
+    border-radius:0;
+    border:3px solid var(--border-dark);
+    background:var(--bg-2);
+    color:var(--text-dim);
+    font-size:1.1rem;
+    cursor:pointer;
+  }
+
+  /* ---------- Panels ---------- */
+  .tab-content{
+    flex:1 1 auto;
+    overflow-y:auto;
+    padding:4px 12px calc(14px + var(--safe-bottom));
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .panel{ display:none; flex-direction:column; gap:10px; }
+  .panel.active{ display:flex; }
+
+  .shop-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    border-radius:0;
+    background:var(--bg-2);
+    border:3px solid var(--border-dark);
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.06), inset -2px -2px 0 rgba(0,0,0,0.3);
+    cursor:pointer;
+    transition:transform 0.1s ease, border-color 0.15s ease;
+  }
+
+  .shop-item:active{ transform:scale(0.97); }
+
+  .shop-item.affordable{ box-shadow: 0 0 0 2px var(--mine-accent), inset 2px 2px 0 rgba(255,255,255,0.08); }
+  .shop-item.disabled{ opacity:0.45; cursor:default; }
+
+  @keyframes shopBoughtFlash{
+    0%{ transform:scale(1.05); box-shadow:0 0 0 3px var(--accent-green), inset 2px 2px 0 rgba(255,255,255,0.2); }
+    100%{ transform:scale(1); }
+  }
+  .shop-item.bought-flash{ animation: shopBoughtFlash 0.32s ease; }
+
+  .achievement-item{ cursor:default; }
+  .achievement-item:not(.unlocked){ opacity:0.55; }
+  .achievement-item.unlocked{ box-shadow: 0 0 0 2px var(--accent-green), inset 2px 2px 0 rgba(255,255,255,0.08); }
+
+  .shop-item.locked{
+    opacity:0.5;
+    cursor:default;
+  }
+
+  .shop-item.locked .shop-icon{
+    background:var(--bg-1);
+  }
+
+  .lock-icon{
+    font-size:1.2rem;
+  }
+
+  .shop-icon{
+    width:44px; height:44px;
+    border-radius:0;
+    border:2px solid var(--border-dark);
+    display:flex; align-items:center; justify-content:center;
+    background:var(--bg-1);
+    flex:0 0 auto;
+  }
+
+  .shop-icon img{ width:26px; height:26px; image-rendering:pixelated; image-rendering:crisp-edges; }
+
+  .shop-info{ flex:1 1 auto; min-width:0; }
+  .shop-name{ font-size:0.92rem; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; }
+  .shop-sub{ font-size:0.75rem; color:var(--text-dim); margin-top:2px; }
+
+  .shop-meta{ text-align:right; flex:0 0 auto; }
+  .shop-cost{ font-size:0.9rem; font-weight:800; color:var(--mine-accent); }
+  .shop-count{ font-size:0.72rem; color:var(--text-dim); margin-top:2px; }
+
+  /* Mastery-Panel: eigene Zeilen statt eines einzelnen mit "·" verketteten
+     Fließtexts, sonst kollidiert der lange Belohnungstext beim Umbruch mit
+     dem vertikal zentrierten shop-meta-Icon daneben. */
+  .mastery-item{ align-items:flex-start; }
+  .mastery-tier-row{ font-size:0.75rem; color:var(--text-dim); line-height:1.8; }
+  .mastery-tier-row.done{ color:var(--accent-green); }
+  .mastery-tier-count{ font-weight:700; color:var(--mine-accent); }
+  .mastery-reward-row{ margin-top:6px; color:var(--accent-gold); font-weight:700; line-height:1.5; }
+
+  .premium-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:14px;
+    border-radius:0;
+    background:var(--bg-2);
+    border:3px solid var(--border-dark);
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.06), inset -2px -2px 0 rgba(0,0,0,0.3), 0 0 0 2px rgba(241,196,15,0.5);
+    cursor:pointer;
+    transition:transform 0.1s ease;
+  }
+
+  .premium-item:active{ transform:scale(0.97); }
+  .premium-item.disabled{ opacity:0.45; cursor:default; }
+
+  .premium-name{ font-size:0.92rem; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; }
+  .premium-sub{ font-size:0.75rem; color:var(--text-dim); margin-top:2px; }
+  .premium-price{
+    font-size:0.85rem;
+    font-weight:800;
+    padding:8px 14px;
+    border-radius:0;
+    border:2px solid var(--border-dark);
+    background:linear-gradient(90deg, var(--accent-orange), var(--accent-gold));
+    color:var(--bg-0);
+    white-space:nowrap;
+  }
+
+  .premium-restore{
+    text-align:center;
+    font-size:0.78rem;
+    font-weight:700;
+    color:var(--text-dim);
+    text-decoration:underline;
+    padding:10px;
+    cursor:pointer;
+  }
+  .premium-restore:active{ opacity:0.7; }
+
+  .shop-toolbar{
+    display:none;
+    align-items:center;
+    gap:8px;
+    padding:0 12px 10px;
+  }
+  .shop-toolbar.visible{ display:flex; }
+  .shop-toolbar-label{
+    font-size:0.72rem;
+    color:var(--text-dim);
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  .qty-btn{
+    padding:6px 14px;
+    border:2px solid var(--border-dark);
+    background:var(--bg-2);
+    color:var(--text-dim);
+    font-weight:800;
+    font-size:0.8rem;
+    cursor:pointer;
+    border-radius:0;
+  }
+  .qty-btn.active{
+    background:var(--mine-accent);
+    color:var(--bg-0);
+  }
+
+  .qty-tag{
+    font-size:0.68rem;
+    font-weight:800;
+    color:var(--mine-accent);
+  }
+
+  .rebirth-card{
+    padding:14px;
+    background:var(--bg-2);
+    border:3px solid var(--border-dark);
+    margin-bottom:10px;
+  }
+  .rebirth-title{
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    font-size:0.95rem;
+    margin-bottom:6px;
+  }
+  .rebirth-sub{
+    font-size:0.8rem;
+    color:var(--text-dim);
+    line-height:1.4;
+  }
+  .rebirth-btn{
+    margin-top:12px;
+    width:100%;
+    padding:12px;
+    border:2px solid var(--border-dark);
+    background:linear-gradient(90deg, var(--accent-ice), var(--accent-green));
+    color:var(--bg-0);
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    cursor:pointer;
+  }
+  .rebirth-stats{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.78rem;
+    color:var(--text-dim);
+    font-weight:700;
+    margin-bottom:10px;
+    padding:0 2px;
+  }
+
+  .confirm-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.65);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.2s ease;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .confirm-overlay.open{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .confirm-card{
+    width:100%;
+    max-width:360px;
+    background:var(--bg-1);
+    border:3px solid var(--border-dark);
+    box-shadow:0 8px 0 rgba(0,0,0,0.45);
+    padding:20px;
+  }
+
+  .confirm-title{
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    font-size:1.05rem;
+    margin-bottom:12px;
+    text-align:center;
+  }
+
+  .confirm-body{
+    font-size:0.85rem;
+    color:var(--text-dim);
+    line-height:1.5;
+    margin-bottom:18px;
+    text-align:center;
+  }
+
+  .confirm-actions{
+    display:flex;
+    gap:10px;
+  }
+
+  .confirm-btn{
+    flex:1 1 0;
+    padding:12px;
+    border:2px solid var(--border-dark);
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    font-size:0.78rem;
+    cursor:pointer;
+  }
+
+  .confirm-btn-cancel{
+    background:var(--bg-2);
+    color:var(--text-main);
+  }
+
+  .confirm-btn-ok{
+    background:linear-gradient(90deg, var(--accent-ice), var(--accent-green));
+    color:var(--bg-0);
+  }
+
+  .farm-summary-rows{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:18px;
+  }
+
+  .farm-summary-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 14px;
+    background:var(--bg-2);
+    border:2px solid var(--border-dark);
+  }
+
+  .farm-summary-icon{ font-size:1.2rem; flex:0 0 auto; }
+  .farm-summary-label{ flex:1 1 auto; font-size:0.8rem; color:var(--text-dim); font-weight:700; text-align:left; }
+  .farm-summary-value{ font-weight:800; color:var(--text-main); font-size:0.9rem; }
+
+  .stat-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:12px 14px;
+    background:var(--bg-2);
+    border:2px solid var(--border-dark);
+    margin-bottom:8px;
+    font-size:0.82rem;
+  }
+  .stat-label{ color:var(--text-dim); font-weight:700; }
+  .stat-value{ font-weight:800; color:var(--text-main); text-align:right; }
+
+  .toast-container{
+    position:fixed;
+    left:50%;
+    bottom:calc(18px + var(--safe-bottom));
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:stretch;
+    width:min(92vw, 400px);
+    z-index:50;
+    pointer-events:none;
+  }
+
+  .toast-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--bg-2);
+    border:3px solid var(--border-dark);
+    color:var(--text-main);
+    padding:12px 16px;
+    font-size:0.85rem;
+    font-weight:700;
+    opacity:0;
+    transform:translateY(16px) scale(0.92);
+    transition:opacity 0.22s ease, transform 0.22s cubic-bezier(.2,1.4,.4,1);
+    box-shadow:0 0 24px rgba(241,196,15,0.2), 0 6px 0 rgba(0,0,0,0.35);
+  }
+  .toast-item.show{ opacity:1; transform:translateY(0) scale(1); }
+  .toast-item.hide{ opacity:0; transform:translateY(-8px) scale(0.95); }
+
+  .toast-icon{ font-size:1.5rem; line-height:1; flex:0 0 auto; }
+  .toast-text{ flex:1 1 auto; line-height:1.35; }
+
+  .premium-badge{
+    display:inline-block;
+    margin-left:8px;
+    font-size:0.65rem;
+    font-weight:800;
+    letter-spacing:1px;
+    color:var(--bg-0);
+    background:linear-gradient(90deg, var(--accent-orange), var(--accent-gold));
+    padding:2px 8px;
+    border-radius:0;
+    vertical-align:middle;
+  }
+
+  ::-webkit-scrollbar{ width:0; height:0; }
+</style>
+</head>
+<body>
+
+<div class="app-bg-texture" id="appBgTexture"></div>
+
+<div id="app">
+
+  <div class="stats-bar">
+    <div class="top-actions-left">
+      <button class="icon-btn" id="settingsToggleBtn" title="Einstellungen" type="button">⚙️</button>
+    </div>
+    <div class="top-actions">
+      <div class="menu-dropdown" id="menuDropdown">
+        <button class="icon-btn" id="menuToggleBtn" title="Menü" type="button">
+          ☰
+          <span class="menu-toggle-badge" id="menuToggleBadge"></span>
+        </button>
+      </div>
+    </div>
+    <div class="credits-value" id="creditsValue">0</div>
+    <div class="credits-label" id="creditsLabel">kg Erz</div>
+    <div class="cps-value" id="cpsValue">0 kg/s</div>
+    <div class="diamonds-value" id="diamondsValue">
+      <span class="diamonds-emoji">💎</span>
+      <span id="diamondsCount">0</span>
+    </div>
+    <div class="level-row">
+      <span class="level-badge" id="levelBadge">LVL 1</span>
+      <div class="xp-bar-track"><div class="xp-bar-fill" id="xpBarFill"></div></div>
+      <span class="xp-text" id="xpText">0 / 50 XP</span>
+    </div>
+  </div>
+
+  <div class="mine-dropdown" id="mineDropdown">
+    <button class="mine-dropdown-toggle" id="mineDropdownToggle" type="button">
+      <span id="mineDropdownEmoji"><img src="assets/ore-coal.png" alt=""></span>
+      <span id="mineDropdownLabel">KOHLE</span>
+      <span class="mine-dropdown-arrow">▾</span>
+    </button>
+    <div class="mine-dropdown-list" id="mineDropdownList"></div>
+  </div>
+
+  <div class="click-area" id="clickArea">
+    <div class="combo-badge" id="comboBadge">COMBO ×1.0</div>
+    <div class="mining-reward-popup" id="miningRewardPopup"></div>
+    <div class="click-btn-particles" id="clickBtnParticles"></div>
+    <button class="click-btn" id="clickBtn" aria-label="Bohren">
+      <img id="clickBtnImg" src="assets/ore-dirt.png" alt="">
+      <img class="click-btn-crack" id="clickBtnCrack" src="assets/crack-overlay-1.png" alt="">
+    </button>
+  </div>
+
+  <div class="rush-hour-banner" id="rushHourBanner">⚡ RUSH HOUR ⚡</div>
+  <div class="rush-hour-bar" id="rushHourBar"><div class="rush-hour-bar-fill" id="rushHourBarFill"></div></div>
+
+</div>
+
+<div class="world-transition" id="worldTransition">
+  <div class="world-transition-bg" id="worldTransitionBg"></div>
+  <div class="world-transition-content">
+    <img class="world-transition-icon" id="worldTransitionIcon" src="" alt="">
+    <span id="worldTransitionText"></span>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Minen-Upgrades</div>
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+    <div class="shop-toolbar visible" id="shopToolbar">
+      <span class="shop-toolbar-label" id="shopToolbarLabel">Kaufen:</span>
+      <button class="qty-btn active" data-qty="1" type="button">×1</button>
+      <button class="qty-btn" data-qty="10" type="button">×10</button>
+      <button class="qty-btn" data-qty="100" type="button">×100</button>
+      <button class="qty-btn" data-qty="max" type="button" id="qtyMaxBtn">Max</button>
+    </div>
+    <div class="tab-content">
+      <div class="panel active" id="panel-shop"></div>
+      <div class="panel" id="panel-multiplier"></div>
+      <div class="panel" id="panel-premium"></div>
+      <div class="panel" id="panel-rebirth"></div>
+      <div class="panel" id="panel-mastery"></div>
+      <div class="panel" id="panel-stats"></div>
+      <div class="panel" id="panel-achievements"></div>
+    </div>
+  </div>
+</div>
+
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-dropdown-list" id="menuDropdownList">
+    <div class="menu-tile" id="openShopBtn"><img src="assets/icon-shop.png" alt=""><span class="menu-tile-name">Minen-Upgrades</span></div>
+    <div class="menu-tile" id="openMultiplierBtn"><img src="assets/icon-multiplier.png" alt=""><span class="menu-tile-name">Förder-Boosts</span></div>
+    <div class="menu-tile" id="openPremiumBtn"><img src="assets/icon-premium.png" alt=""><span class="menu-tile-name">Premium-Shop</span></div>
+    <div class="menu-tile" id="openRebirthBtn"><span class="menu-tile-emoji">♻️</span><span class="menu-tile-name">Rebirth</span></div>
+    <div class="menu-tile" id="openMasteryBtn"><span class="menu-tile-emoji">⭐</span><span class="menu-tile-name">Meisterschaft</span></div>
+    <div class="menu-tile" id="openStatsBtn"><span class="menu-tile-emoji">📊</span><span class="menu-tile-name">Statistiken</span></div>
+    <div class="menu-tile" id="openAchievementsBtn"><span class="menu-tile-emoji">🏆</span><span class="menu-tile-name">Achievements</span></div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="rebirthConfirmOverlay">
+  <div class="confirm-card">
+    <div class="confirm-title" id="rebirthConfirmTitle">♻️ Rebirth durchführen?</div>
+    <div class="confirm-body" id="rebirthConfirmBody"></div>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-btn-cancel" id="rebirthConfirmCancelBtn">Abbrechen</button>
+      <button class="confirm-btn confirm-btn-ok" id="rebirthConfirmOkBtn">Wiedergeboren werden</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="farmSummaryOverlay">
+  <div class="confirm-card">
+    <div class="confirm-title" id="farmSummaryTitle">Willkommen zurück!</div>
+    <div class="farm-summary-rows">
+      <div class="farm-summary-row"><span class="farm-summary-icon">⛏️</span><span class="farm-summary-label" id="farmSummaryKgLabel">Erz gefördert</span><span class="farm-summary-value" id="farmSummaryKg">0 kg</span></div>
+      <div class="farm-summary-row"><span class="farm-summary-icon">✨</span><span class="farm-summary-label" id="farmSummaryXpLabel">XP erhalten</span><span class="farm-summary-value" id="farmSummaryXp">0</span></div>
+      <div class="farm-summary-row"><span class="farm-summary-icon">💎</span><span class="farm-summary-label" id="farmSummaryDiamondsLabel">Diamanten gefunden</span><span class="farm-summary-value" id="farmSummaryDiamonds">0</span></div>
+    </div>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-btn-ok" id="farmSummaryOkBtn" style="flex:1 1 100%;">OK</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="settingsOverlay">
+  <div class="confirm-card">
+    <div class="confirm-title" id="settingsTitle">⚙️ Einstellungen</div>
+    <div class="settings-row">
+      <span class="settings-label" id="soundLabel">🔊 Sound</span>
+      <button class="toggle-switch" id="soundToggleBtn" type="button" role="switch"><span class="toggle-knob"></span></button>
+    </div>
+    <div class="settings-row">
+      <span class="settings-label" id="hapticsLabel">📳 Haptisches Feedback</span>
+      <button class="toggle-switch" id="hapticsToggleBtn" type="button" role="switch"><span class="toggle-knob"></span></button>
+    </div>
+    <div class="settings-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+      <span class="settings-label" id="languageLabel">🌐 Sprache</span>
+      <div class="shop-toolbar visible" style="padding:0;" id="languageButtons"></div>
+    </div>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-btn-ok" id="settingsCloseBtn" style="flex:1 1 100%;">Fertig</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SAVE_KEY = "neonIdleSave";
+
+  var MINES = [
+    { id:"dirt",       name:"Erde",         unlockCost:0,             requiredLevel:1,  baseValue:0.5   },
+    { id:"gravel",     name:"Kies",         unlockCost:3000,          requiredLevel:3,  baseValue:1     },
+    { id:"stone",      name:"Stein",        unlockCost:12000,         requiredLevel:5,  baseValue:2     },
+    { id:"sand",       name:"Sand",         unlockCost:48000,         requiredLevel:8,  baseValue:3.5   },
+    { id:"clay",       name:"Ton",          unlockCost:72000,         requiredLevel:10, baseValue:4.5   },
+    { id:"granite",    name:"Granit",       unlockCost:150000,        requiredLevel:12, baseValue:7     },
+    { id:"coal",       name:"Kohle",        unlockCost:300000,        requiredLevel:14, baseValue:10    },
+    { id:"copper",     name:"Kupfer",       unlockCost:660000,        requiredLevel:16, baseValue:16    },
+    { id:"iron",       name:"Eisen",        unlockCost:1300000,       requiredLevel:18, baseValue:26    },
+    { id:"redstone",   name:"Funkenstein",     unlockCost:2700000,      requiredLevel:20, baseValue:42    },
+    { id:"lapis",      name:"Lapis",           unlockCost:5100000,      requiredLevel:22, baseValue:68    },
+    { id:"gold",       name:"Gold",            unlockCost:9600000,      requiredLevel:24, baseValue:110   },
+    { id:"amethyst",   name:"Amethyst",        unlockCost:18000000,     requiredLevel:26, baseValue:180   },
+    { id:"emerald",    name:"Smaragd",         unlockCost:33000000,     requiredLevel:28, baseValue:290   },
+    { id:"diamond",    name:"Diamant",         unlockCost:60000000,     requiredLevel:30, baseValue:470   },
+    // Ab hier (Netherrack) wachsen die Freischaltkosten bewusst steiler als die
+    // reine baseValue-Progression (zusaetzlicher ~1.6x-Faktor pro Mine) - siehe
+    // Balance-Notiz weiter unten bei getMineUnlockCost: ohne diese Anhebung war
+    // Erz ab der Mitte des Spiels praktisch nie mehr die Bremse, nur noch Level.
+    { id:"netherrack", name:"Glutgestein",     unlockCost:190000000,    requiredLevel:33, baseValue:760   },
+    { id:"quartz",     name:"Quarz",           unlockCost:590000000,    requiredLevel:36, baseValue:1230  },
+    { id:"glowstone",  name:"Glimmerkristall", unlockCost:1700000000,   requiredLevel:39, baseValue:2000  },
+    { id:"nethergold", name:"Glutgold",        unlockCost:5100000000,   requiredLevel:42, baseValue:3200  },
+    { id:"blackstone", name:"Tiefenbasalt",    unlockCost:15000000000,  requiredLevel:45, baseValue:5200  },
+    { id:"magma",      name:"Magma",           unlockCost:45000000000,  requiredLevel:48, baseValue:8400  },
+    { id:"obsidian",   name:"Obsidian",        unlockCost:137000000000, requiredLevel:52, baseValue:13600 },
+    { id:"enderpearl", name:"Leerenperle",     unlockCost:410000000000, requiredLevel:56, baseValue:22000 },
+    { id:"chorus",     name:"Kristallblüte",   unlockCost:1200000000000,requiredLevel:60, baseValue:36000 },
+    { id:"netherite",  name:"Urmetall",        unlockCost:3600000000000,requiredLevel:65, baseValue:58000 }
+  ];
+
+  var GENERATOR_TIERS = [
+    { basePrice:15,    baseCps:0.1, xpReward:3  },
+    { basePrice:100,   baseCps:1,   xpReward:6  },
+    { basePrice:1100,  baseCps:8,   xpReward:12 },
+    { basePrice:13000, baseCps:80,  xpReward:24 }
+  ];
+
+  var MINE_GENERATOR_NAMES = {
+    dirt:       ["Holz-Schaufel", "Schubkarre", "Erdarbeiter", "Erdbewegungs-Fabrik"],
+    gravel:     ["Kies-Schaufel", "Sieb-Rüttler", "Schotter-Lore", "Schotter-Fabrik"],
+    stone:      ["Steinhammer", "Meißel-Roboter", "Steinbruch-Trupp", "Steinbruch-Fabrik"],
+    sand:       ["Sand-Schaufel", "Wind-Sieb", "Dünen-Bagger", "Sand-Raffinerie"],
+    clay:       ["Ton-Spaten", "Töpferscheibe", "Brennofen-Meister", "Ziegelei-Komplex"],
+    granite:    ["Granit-Meißel", "Poliermaschine", "Steinmetz-Gilde", "Granit-Steinmetzwerk"],
+    coal:       ["Holz-Spitzhacke", "Rostige Lore", "Minen-Arbeiter", "Kohle-Zeche"],
+    copper:     ["Stein-Picke", "Kupfer-Sieb", "Dorfbewohner-Gehilfe", "Kupfer-Hütte"],
+    iron:       ["Eisen-Picke", "Dampf-Bohrer", "Schienen-Netzwerk", "Stahlwerk"],
+    redstone:   ["Funken-Spitzhacke", "Schaltkreis-Weber", "Funkwerk-Automat", "Redstone-Fabrik"],
+    lapis:      ["Verzauberte Picke", "Alchemie-Tisch", "Unterirdischer Fluss", "Lapis-Manufaktur"],
+    gold:       ["Gold-Waschrinne", "Schatz-Sucher", "Königliche Schmelze", "Goldmine-Konzern"],
+    amethyst:   ["Kristall-Picke", "Geoden-Bohrer", "Klangkristall-Resonator", "Amethyst-Kathedrale"],
+    emerald:    ["Handels-Posten", "Smaragd-Schnittmaschine", "Kristall-Züchter", "Smaragd-Imperium"],
+    diamond:    ["Diamant-Bohrkopf", "TNT-Sprengung", "Tiefenkristall-Förderer", "Diamant-Kartell"],
+    netherrack: ["Glutstein-Spitzhacke", "Lava-Sieb", "Tiefenkolonisten", "Glutstein-Raffinerie"],
+    quartz:     ["Quarz-Picke", "Kristallschleifer", "Fernhandelsposten", "Quarz-Kristallwerk"],
+    glowstone:  ["Glimmer-Brecher", "Lichtsammler", "Leuchtturm-Anlage", "Glimmer-Kraftwerk"],
+    nethergold: ["Glutgold-Picke", "Höhlenhändler-Kontakt", "Gold-Schmelzkammer", "Glutgold-Konzern"],
+    blackstone: ["Tiefenbasalt-Hammer", "Basalt-Bohrer", "Festungs-Baukolonne", "Basalt-Festung"],
+    magma:      ["Magma-Schaufel", "Hitzeschild-Bagger", "Lavastrom-Kraftwerk", "Magma-Bohrturm"],
+    obsidian:   ["Obsidian-Bohrer", "Portal-Rahmenbauer", "Vulkan-Sprengkommando", "Obsidian-Zitadelle"],
+    enderpearl: ["Schatten-Falle", "Teleport-Sammler", "Tiefenexpedition", "Ender-Außenposten"],
+    chorus:     ["Kristallblüten-Ernter", "Schwebe-Plattform", "Kristallstadt-Kolonie", "Kristallblüten-Reich"],
+    netherite:  ["Urmetall-Schrott-Sieb", "Amboss-Schmiede", "Schmiedetisch-Meister", "Urmetall-Konsortium"]
+  };
+
+  // Generator-Basispreise skalieren mit dem Basiswert der jeweiligen Mine,
+  // damit Upgrades in teuren Welten (nach hohen Freischaltkosten) auch
+  // spürbar mehr kosten. Die Steigerung pro Stück (1.15^Anzahl) bleibt unverändert.
+  var GENERATORS = [];
+  MINES.forEach(function(mine){
+    MINE_GENERATOR_NAMES[mine.id].forEach(function(name, i){
+      var tier = GENERATOR_TIERS[i];
+      GENERATORS.push({
+        id: mine.id + "_gen" + (i + 1),
+        mine: mine.id,
+        name: name,
+        icon: "assets/gen-" + mine.id + "-" + (i + 1) + ".png",
+        basePrice: Math.ceil(tier.basePrice * mine.baseValue),
+        baseCps: tier.baseCps,
+        xpReward: tier.xpReward
+      });
+    });
+  });
+
+  var DIAMOND_DROP_CHANCE = 0.01;
+
+  // XP aus verdientem Erz: Menge wird zuerst durch den Basiswert der aktiven
+  // Mine geteilt (damit High-Tier-Minen nicht automatisch mehr XP/kg geben),
+  // danach logarithmisch gedaempft. Eine Potenzkurve (frueher: Wurzel, dann
+  // ^0.56) waechst bei riesigen Zahlen (Rebirths/Kern-Upgrades/Minen-Bonus
+  // stapeln sich multiplikativ) trotzdem noch unbegrenzt weiter - bei ~192
+  // Mio. kg/s fuehrte das zu tausenden XP pro Sekunde und Level-Explosionen.
+  // Log waechst bei JEDER Groessenordnung stabil (verzehnfachte Foerderung
+  // gibt immer nur einen FESTEN XP-Aufschlag, nicht das x-fache), damit bleibt
+  // Leveln auch nach vielen Rebirths unter Kontrolle, ohne fruehe Werte kaputt
+  // zu machen.
+  var PASSIVE_XP_RATE = 2;
+  // Klicken gibt direkt das 4-fache dessen, was eine Sekunde passives
+  // Dastehen gerade gibt - live berechnet statt als fixe Rate auf die
+  // Klickstaerke. So bleibt "Klick = 4x Passiv" auch bei Builds wahr, die
+  // stark auf Generatoren statt auf Klick-Verstaerkung setzen (Klickstaerke
+  // waechst NICHT mit der Generatorenzahl mit, die Gesamtfoerderung schon -
+  // eine feste Rate auf die Klickstaerke haette bei so einem Build viel zu
+  // wenig XP pro Klick gegeben, unabhaengig vom gewaehlten Faktor).
+  var CLICK_XP_MULTIPLIER = 4;
+  // Mindest-XP pro Klick: getPassiveXpPerSecond() ist bei 0 kg/s exakt 0 (log(1+0)),
+  // also gaebe es ganz am Spielanfang (noch kein Generator gekauft) trotz Klickens
+  // keinerlei XP - fuehlt sich falsch an, ein Klick soll IMMER etwas bringen.
+  var CLICK_XP_MIN = 3;
+
+  function getClickXp(){
+    return Math.max(CLICK_XP_MIN, getPassiveXpPerSecond() * CLICK_XP_MULTIPLIER);
+  }
+
+  function getPassiveXpPerSecond(){
+    var normalizedCps = getEffectiveCps() / getHighestUnlockedBaseValue();
+    return PASSIVE_XP_RATE * Math.log(1 + normalizedCps) * getCoreXpMultiplier();
+  }
+
+  // Fuer Offline-Nachholung und den "Foerder-Sprung": rechnet die XP so, ALS
+  // WAERE man die ganze Zeit aktiv (tickend) im Spiel gewesen, statt die
+  // komplette verdiente Menge in eine einzige Log-Berechnung zu packen. Eine
+  // einzelne Log-Anwendung auf die riesige Gesamtmenge komprimiert Stunden an
+  // Zeit auf nur EINEN Logarithmus-Wert, waehrend aktives Danebensitzen
+  // denselben Log-Wert bei JEDEM Tick (10x/Sek.) neu gutgeschrieben bekommt -
+  // dadurch war Offline-Zeit bisher um Groessenordnungen schwaecher als
+  // Anwesenheit.
+  function passiveXpForDuration(cps, seconds){
+    if(seconds <= 0) return 0;
+    var normalizedCps = cps / getHighestUnlockedBaseValue();
+    var xpPerSecond = PASSIVE_XP_RATE * Math.log(1 + normalizedCps) * getCoreXpMultiplier();
+    return xpPerSecond * seconds;
+  }
+
+  var COMBO_WINDOW_MS = 1000;
+  // Vorher 10 Klicks/Sek. DAUERHAFT noetig, um die Kombo-Obergrenze ueberhaupt
+  // zu erreichen - fuer einen Finger auf Dauer kaum machbar, ohne das
+  // Kombo-Ausdauer-Upgrade quasi unerreichbar. 6 Klicks/Sek. ist immer noch
+  // zuegig, aber mit engagiertem Tippen tatsaechlich schaffbar.
+  var COMBO_MAX_CPS = 6;
+  var COMBO_MAX_BONUS = 2;
+
+  // Sanft abklingende "Hitze" statt harter Zeitfenster-Zaehlung: frueher wurde
+  // pro Tap ein Zeitstempel gespeichert und alles, was aelter als das Fenster
+  // war, schlagartig verworfen - das bestrafte unregelmaessiges/"wildes"
+  // Tippen gegenueber gleichmaessigem Rhythmus stark (Kombo fiel zwischen
+  // Schueben auf 0 statt langsam abzuklingen). Jetzt erhoeht jeder Klick einen
+  // Hitze-Wert um 1, der kontinuierlich mit einer Zeitkonstante = Kombo-Fenster
+  // exponentiell abklingt - bei gleicher durchschnittlicher Tap-Rate liefern
+  // gleichmaessiges und schubweises Tippen dadurch nahezu denselben Bonus.
+  var comboHeat = 0;
+  var lastComboUpdateAt = Date.now();
+
+  function getComboWindowMs(){
+    return COMBO_WINDOW_MS + (state.multiplierLevels.comboWindow || 0) * 150;
+  }
+
+  function getComboMaxBonus(){
+    return COMBO_MAX_BONUS + (state.multiplierLevels.comboFocus || 0) * 0.3;
+  }
+
+  function decayComboHeat(){
+    var now = Date.now();
+    var elapsedSec = (now - lastComboUpdateAt) / 1000;
+    lastComboUpdateAt = now;
+    if(elapsedSec <= 0) return;
+    var tauSec = getComboWindowMs() / 1000;
+    comboHeat *= Math.exp(-elapsedSec / tauSec);
+  }
+
+  function registerComboClick(){
+    decayComboHeat();
+    comboHeat += 1;
+  }
+
+  function getComboMultiplier(){
+    decayComboHeat();
+    var ratio = Math.min(comboHeat / COMBO_MAX_CPS, 1);
+    return 1 + ratio * getComboMaxBonus();
+  }
+
+  var MULTIPLIERS = [
+    { id:"clickMult",   name:"Bohrer-Verstärkung", icon:"assets/icon-clickmult.png",  baseCost:5,  sub:"+25% Erz pro Bohrschlag" },
+    { id:"cpsMult",     name:"Förderband-Boost",   icon:"assets/icon-multiplier.png", baseCost:8,  sub:"+25% Gesamtförderung" },
+    { id:"comboWindow", name:"Kombo-Ausdauer",     icon:"assets/icon-multiplier.png", baseCost:6,  sub:"+150ms Kombo-Zeitfenster pro Stufe" },
+    { id:"comboFocus",  name:"Fokus",              icon:"assets/icon-clickmult.png",  baseCost:10, sub:"+0,3 maximaler Kombo-Multiplikator pro Stufe" }
+  ];
+
+  // Rebirth: permanente Prestige-Währung "Kerne", verdient beim Zurücksetzen
+  // des Laufs (verfügbar sobald die Netherite-Mine freigeschaltet ist).
+  // Kern-Upgrades bleiben über Rebirths hinweg erhalten und boosten alle
+  // zukünftigen Läufe.
+  var CORE_UPGRADES = [
+    { id:"globalMult",     name:"Kernkraft",           baseCost:1, growth:1.6, sub:"+10% gesamte Förderung & Klickkraft pro Stufe" },
+    { id:"startBoost",     name:"Kopfstart",           baseCost:2, growth:2.2, sub:"Startkapital nach Rebirth verdoppelt sich pro Stufe" },
+    { id:"diamondLuck",    name:"Kernglück",           baseCost:3, growth:1.8, sub:"+0,2 %-Punkte Diamant-Fundchance pro Stufe" },
+    { id:"rushFrequency",  name:"Zeitgefühl",          baseCost:4, growth:1.9, sub:"Rush Hour tritt ~15% häufiger auf pro Stufe" },
+    { id:"xpBoost",        name:"Erinnerung",          baseCost:2, growth:1.7, sub:"+8% XP pro Stufe" },
+    { id:"unlockDiscount", name:"Verhandlungsgeschick", baseCost:3, growth:1.75, sub:"-5% Minen-Freischaltungskosten pro Stufe" },
+    { id:"coreYield",      name:"Vermächtnis",         baseCost:5, growth:2.5, sub:"+5% Kerne pro Rebirth pro Stufe" }
+  ];
+
+  var CORE_REWARD_DIVISOR = 2e8;
+  var CORE_REWARD_EXP = 0.35;
+
+  // Achievements: einmalige Meilensteine, die dauerhaft (auch ueber Rebirths
+  // hinweg) erhalten bleiben, sobald sie freigeschaltet sind - daher werden
+  // nur Lifetime-Werte als Bedingung genutzt statt Werte, die bei einem
+  // Rebirth zurueckgesetzt werden.
+  var ACHIEVEMENTS = [
+    { id:"mines_all",      name:"Vollständige Sammlung", desc:"Alle 25 Minen freigeschaltet",         icon:"⛏️", reward:10,
+      current:function(s){ return MINES.filter(function(m){ return s.unlockedMines[m.id]; }).length; }, target:MINES.length, format:"count" },
+    { id:"kg_1m",          name:"Millionär",             desc:"1 Mio. kg insgesamt gefördert",        icon:"🪨", reward:2,
+      current:function(s){ return s.lifetimeKg; }, target:1e6, format:"kg" },
+    { id:"kg_1b",          name:"Milliardär",            desc:"1 Mrd. kg insgesamt gefördert",        icon:"🪨", reward:8,
+      current:function(s){ return s.lifetimeKg; }, target:1e9, format:"kg" },
+    { id:"kg_1t",          name:"Erz-Imperium",          desc:"1 Bio. kg insgesamt gefördert",        icon:"🪨", reward:25,
+      current:function(s){ return s.lifetimeKg; }, target:1e12, format:"kg" },
+    { id:"rebirth_1",      name:"Neuanfang",             desc:"Erstes Rebirth durchgeführt",          icon:"♻️", reward:5,
+      current:function(s){ return s.rebirths; }, target:1, format:"count" },
+    { id:"rebirth_10",     name:"Kreislauf",             desc:"10 Rebirths durchgeführt",              icon:"♻️", reward:20,
+      current:function(s){ return s.rebirths; }, target:10, format:"count" },
+    { id:"rebirth_50",     name:"Ewiger Kreislauf",      desc:"50 Rebirths durchgeführt",               icon:"♻️", reward:75,
+      current:function(s){ return s.rebirths; }, target:50, format:"count" },
+    { id:"clicks_1k",      name:"Fleißige Hände",        desc:"1.000 Klicks insgesamt",                 icon:"👆", reward:2,
+      current:function(s){ return s.lifetimeClicks; }, target:1000, format:"count" },
+    { id:"clicks_100k",    name:"Klick-Marathon",        desc:"100.000 Klicks insgesamt",               icon:"👆", reward:10,
+      current:function(s){ return s.lifetimeClicks; }, target:100000, format:"count" },
+    { id:"clicks_1m",      name:"Klick-Legende",         desc:"1 Mio. Klicks insgesamt",                icon:"👆", reward:30,
+      current:function(s){ return s.lifetimeClicks; }, target:1000000, format:"count" },
+    { id:"diamonds_1",     name:"Erster Glanz",          desc:"Ersten Diamanten gefunden",              icon:"💎", reward:1,
+      current:function(s){ return s.lifetimeDiamonds; }, target:1, format:"count" },
+    { id:"diamonds_100",   name:"Diamantenjäger",        desc:"100 Diamanten gefunden",                 icon:"💎", reward:10,
+      current:function(s){ return s.lifetimeDiamonds; }, target:100, format:"count" },
+    { id:"diamonds_1000",  name:"Diamantenmagnat",       desc:"1.000 Diamanten gefunden",               icon:"💎", reward:40,
+      current:function(s){ return s.lifetimeDiamonds; }, target:1000, format:"count" },
+    { id:"cores_all_lvl1", name:"Kernkompetenz",         desc:"Alle Kern-Upgrades mind. Stufe 1",       icon:"💠", reward:5,
+      current:function(s){ return CORE_UPGRADES.filter(function(u){ return s.coreUpgrades[u.id] >= 1; }).length; }, target:CORE_UPGRADES.length, format:"count" },
+    { id:"playtime_1h",    name:"Reingeschnuppert",      desc:"1 Std. Spielzeit",                       icon:"⏱️", reward:2,
+      current:function(s){ return s.playtimeMs; }, target:3600000, format:"time" },
+    { id:"playtime_10h",   name:"Bergwerks-Veteran",     desc:"10 Std. Spielzeit",                      icon:"⏱️", reward:10,
+      current:function(s){ return s.playtimeMs; }, target:36000000, format:"time" },
+    { id:"playtime_100h",  name:"Erz-Süchtig",           desc:"100 Std. Spielzeit",                     icon:"⏱️", reward:50,
+      current:function(s){ return s.playtimeMs; }, target:360000000, format:"time" },
+    { id:"level_cap",      name:"Levelkappe erreicht",   desc:"Höchstes Level (Urmetall-Freischaltung) erreicht", icon:"⭐", reward:15,
+      current:function(s){ return s.highestLevel; }, target:MINES[MINES.length - 1].requiredLevel, format:"count" }
+  ];
+
+  // ---------- Sprachen (i18n) ----------
+  // Deutsch bleibt die Basis (direkt in den obigen Objekten als .name/.sub/.desc
+  // gespeichert), Englisch/Spanisch liegen in separaten Lookup-Tabellen und
+  // werden ueber die Accessor-Funktionen unten aufgeloest, damit die Kern-Daten
+  // (MINES/GENERATORS/ACHIEVEMENTS/...) nicht dupliziert werden muessen.
+  var LANGUAGES = ["de", "en", "es"];
+  var LANGUAGE_NAMES = { de:"Deutsch", en:"English", es:"Español" };
+  var LOCALE_BY_LANGUAGE = { de:"de-DE", en:"en-US", es:"es-ES" };
+
+  var MINE_NAME_I18N = {
+    dirt:       { en:"Dirt",         es:"Tierra" },
+    gravel:     { en:"Gravel",       es:"Grava" },
+    stone:      { en:"Stone",        es:"Piedra" },
+    sand:       { en:"Sand",         es:"Arena" },
+    clay:       { en:"Clay",         es:"Arcilla" },
+    granite:    { en:"Granite",      es:"Granito" },
+    coal:       { en:"Coal",         es:"Carbón" },
+    copper:     { en:"Copper",       es:"Cobre" },
+    iron:       { en:"Iron",         es:"Hierro" },
+    redstone:   { en:"Redstone",     es:"Redstone" },
+    lapis:      { en:"Lapis",        es:"Lapislázuli" },
+    gold:       { en:"Gold",         es:"Oro" },
+    amethyst:   { en:"Amethyst",     es:"Amatista" },
+    emerald:    { en:"Emerald",      es:"Esmeralda" },
+    diamond:    { en:"Diamond",      es:"Diamante" },
+    netherrack: { en:"Netherrack",   es:"Roca Infernal" },
+    quartz:     { en:"Quartz",       es:"Cuarzo" },
+    glowstone:  { en:"Glowstone",    es:"Piedra Luminosa" },
+    nethergold: { en:"Nether Gold",  es:"Oro del Nether" },
+    blackstone: { en:"Blackstone",   es:"Piedra Negra" },
+    magma:      { en:"Magma",        es:"Magma" },
+    obsidian:   { en:"Obsidian",     es:"Obsidiana" },
+    enderpearl: { en:"Ender Pearl",  es:"Perla de Ender" },
+    chorus:     { en:"Chorus",       es:"Cristal Corus" },
+    netherite:  { en:"Netherite",    es:"Netherita" }
+  };
+
+  var GENERATOR_NAME_I18N = {
+    dirt_gen1:{en:"Wooden Shovel",es:"Pala de Madera"}, dirt_gen2:{en:"Wheelbarrow",es:"Carretilla"}, dirt_gen3:{en:"Ditch Digger",es:"Excavador"}, dirt_gen4:{en:"Earthmoving Factory",es:"Fábrica de Movimiento de Tierra"},
+    gravel_gen1:{en:"Gravel Shovel",es:"Pala de Grava"}, gravel_gen2:{en:"Vibrating Sieve",es:"Criba Vibratoria"}, gravel_gen3:{en:"Gravel Cart",es:"Vagoneta de Grava"}, gravel_gen4:{en:"Gravel Factory",es:"Fábrica de Grava"},
+    stone_gen1:{en:"Stone Hammer",es:"Martillo de Piedra"}, stone_gen2:{en:"Chisel Robot",es:"Robot Cincelador"}, stone_gen3:{en:"Quarry Crew",es:"Cuadrilla de Cantera"}, stone_gen4:{en:"Quarry Factory",es:"Fábrica de Cantera"},
+    sand_gen1:{en:"Sand Shovel",es:"Pala de Arena"}, sand_gen2:{en:"Wind Sieve",es:"Criba de Viento"}, sand_gen3:{en:"Dune Excavator",es:"Excavadora de Dunas"}, sand_gen4:{en:"Sand Refinery",es:"Refinería de Arena"},
+    clay_gen1:{en:"Clay Spade",es:"Pala de Arcilla"}, clay_gen2:{en:"Potter's Wheel",es:"Torno de Alfarero"}, clay_gen3:{en:"Kiln Master",es:"Maestro del Horno"}, clay_gen4:{en:"Brickworks Complex",es:"Complejo de Ladrillos"},
+    granite_gen1:{en:"Granite Chisel",es:"Cincel de Granito"}, granite_gen2:{en:"Polishing Machine",es:"Pulidora"}, granite_gen3:{en:"Stonemason's Guild",es:"Gremio de Canteros"}, granite_gen4:{en:"Granite Stoneworks",es:"Cantería de Granito"},
+    coal_gen1:{en:"Wooden Pickaxe",es:"Pico de Madera"}, coal_gen2:{en:"Rusty Cart",es:"Vagoneta Oxidada"}, coal_gen3:{en:"Mine Worker",es:"Minero"}, coal_gen4:{en:"Coal Colliery",es:"Mina de Carbón"},
+    copper_gen1:{en:"Stone Pickaxe",es:"Pico de Piedra"}, copper_gen2:{en:"Copper Sieve",es:"Criba de Cobre"}, copper_gen3:{en:"Villager Assistant",es:"Aldeano Ayudante"}, copper_gen4:{en:"Copper Smeltery",es:"Fundición de Cobre"},
+    iron_gen1:{en:"Iron Pickaxe",es:"Pico de Hierro"}, iron_gen2:{en:"Steam Drill",es:"Taladro de Vapor"}, iron_gen3:{en:"Rail Network",es:"Red de Raíles"}, iron_gen4:{en:"Steelworks",es:"Acería"},
+    redstone_gen1:{en:"Spark Pickaxe",es:"Pico de Chispas"}, redstone_gen2:{en:"Circuit Weaver",es:"Tejedor de Circuitos"}, redstone_gen3:{en:"Signal Automaton",es:"Autómata de Señales"}, redstone_gen4:{en:"Redstone Factory",es:"Fábrica de Redstone"},
+    lapis_gen1:{en:"Enchanted Pickaxe",es:"Pico Encantado"}, lapis_gen2:{en:"Alchemy Table",es:"Mesa de Alquimia"}, lapis_gen3:{en:"Underground River",es:"Río Subterráneo"}, lapis_gen4:{en:"Lapis Manufactory",es:"Manufactura de Lapislázuli"},
+    gold_gen1:{en:"Gold Sluice",es:"Batea de Oro"}, gold_gen2:{en:"Treasure Hunter",es:"Buscador de Tesoros"}, gold_gen3:{en:"Royal Smeltery",es:"Fundición Real"}, gold_gen4:{en:"Gold Mining Corp",es:"Consorcio Minero de Oro"},
+    amethyst_gen1:{en:"Crystal Pickaxe",es:"Pico de Cristal"}, amethyst_gen2:{en:"Geode Drill",es:"Taladro de Geodas"}, amethyst_gen3:{en:"Resonant Crystal Array",es:"Resonador de Cristales"}, amethyst_gen4:{en:"Amethyst Cathedral",es:"Catedral de Amatista"},
+    emerald_gen1:{en:"Trading Post",es:"Puesto Comercial"}, emerald_gen2:{en:"Emerald Cutter",es:"Cortadora de Esmeraldas"}, emerald_gen3:{en:"Crystal Grower",es:"Cultivador de Cristales"}, emerald_gen4:{en:"Emerald Empire",es:"Imperio Esmeralda"},
+    diamond_gen1:{en:"Diamond Drill Bit",es:"Broca de Diamante"}, diamond_gen2:{en:"TNT Blast",es:"Explosión de TNT"}, diamond_gen3:{en:"Deep Crystal Extractor",es:"Extractor de Cristales Profundos"}, diamond_gen4:{en:"Diamond Cartel",es:"Cártel de Diamantes"},
+    netherrack_gen1:{en:"Netherrack Pickaxe",es:"Pico de Roca Infernal"}, netherrack_gen2:{en:"Lava Sieve",es:"Criba de Lava"}, netherrack_gen3:{en:"Deep Colonists",es:"Colonos Profundos"}, netherrack_gen4:{en:"Netherrack Refinery",es:"Refinería de Roca Infernal"},
+    quartz_gen1:{en:"Quartz Pickaxe",es:"Pico de Cuarzo"}, quartz_gen2:{en:"Crystal Grinder",es:"Amoladora de Cristales"}, quartz_gen3:{en:"Remote Trading Post",es:"Puesto Comercial Remoto"}, quartz_gen4:{en:"Quartz Crystalworks",es:"Cristalería de Cuarzo"},
+    glowstone_gen1:{en:"Glowstone Crusher",es:"Trituradora de Piedra Luminosa"}, glowstone_gen2:{en:"Light Collector",es:"Colector de Luz"}, glowstone_gen3:{en:"Lighthouse Array",es:"Sistema de Faros"}, glowstone_gen4:{en:"Glowstone Power Plant",es:"Central de Piedra Luminosa"},
+    nethergold_gen1:{en:"Nether Gold Pickaxe",es:"Pico de Oro del Nether"}, nethergold_gen2:{en:"Cave Trader Contact",es:"Contacto de Comerciante de Cuevas"}, nethergold_gen3:{en:"Gold Smelting Chamber",es:"Cámara de Fundición de Oro"}, nethergold_gen4:{en:"Nether Gold Corp",es:"Consorcio de Oro del Nether"},
+    blackstone_gen1:{en:"Deep Basalt Hammer",es:"Martillo de Basalto Profundo"}, blackstone_gen2:{en:"Basalt Drill",es:"Taladro de Basalto"}, blackstone_gen3:{en:"Fortress Construction Crew",es:"Cuadrilla de Fortaleza"}, blackstone_gen4:{en:"Basalt Fortress",es:"Fortaleza de Basalto"},
+    magma_gen1:{en:"Magma Shovel",es:"Pala de Magma"}, magma_gen2:{en:"Heat Shield Excavator",es:"Excavadora con Escudo Térmico"}, magma_gen3:{en:"Lava Stream Power Plant",es:"Central de Corrientes de Lava"}, magma_gen4:{en:"Magma Drilling Rig",es:"Torre de Perforación de Magma"},
+    obsidian_gen1:{en:"Obsidian Drill",es:"Taladro de Obsidiana"}, obsidian_gen2:{en:"Portal Frame Builder",es:"Constructor de Marcos de Portal"}, obsidian_gen3:{en:"Volcano Blasting Squad",es:"Escuadrón de Voladura Volcánica"}, obsidian_gen4:{en:"Obsidian Citadel",es:"Ciudadela de Obsidiana"},
+    enderpearl_gen1:{en:"Shadow Trap",es:"Trampa de Sombras"}, enderpearl_gen2:{en:"Teleport Collector",es:"Colector de Teletransporte"}, enderpearl_gen3:{en:"Deep Expedition",es:"Expedición Profunda"}, enderpearl_gen4:{en:"Ender Outpost",es:"Puesto Avanzado del Ender"},
+    chorus_gen1:{en:"Chorus Bloom Harvester",es:"Cosechadora de Flores Corus"}, chorus_gen2:{en:"Levitation Platform",es:"Plataforma Levitante"}, chorus_gen3:{en:"Crystal City Colony",es:"Colonia de la Ciudad de Cristal"}, chorus_gen4:{en:"Chorus Bloom Realm",es:"Reino de Flores Corus"},
+    netherite_gen1:{en:"Netherite Scrap Sieve",es:"Criba de Chatarra de Netherita"}, netherite_gen2:{en:"Anvil Forge",es:"Forja de Yunque"}, netherite_gen3:{en:"Smithing Table Master",es:"Maestro de la Mesa de Herrería"}, netherite_gen4:{en:"Netherite Consortium",es:"Consorcio de Netherita"}
+  };
+
+  var ACHIEVEMENT_I18N = {
+    mines_all:      { en:{ name:"Complete Collection", desc:"All 25 mines unlocked" },              es:{ name:"Colección Completa", desc:"Las 25 minas desbloqueadas" } },
+    kg_1m:          { en:{ name:"Millionaire", desc:"1M kg mined in total" },                        es:{ name:"Millonario", desc:"1M kg minados en total" } },
+    kg_1b:          { en:{ name:"Billionaire", desc:"1B kg mined in total" },                        es:{ name:"Multimillonario", desc:"1.000M kg minados en total" } },
+    kg_1t:          { en:{ name:"Ore Empire", desc:"1T kg mined in total" },                         es:{ name:"Imperio del Mineral", desc:"1 billón de kg minados en total" } },
+    rebirth_1:      { en:{ name:"Fresh Start", desc:"First Rebirth completed" },                     es:{ name:"Nuevo Comienzo", desc:"Primer Renacimiento completado" } },
+    rebirth_10:     { en:{ name:"Full Circle", desc:"10 Rebirths completed" },                       es:{ name:"Ciclo Completo", desc:"10 Renacimientos completados" } },
+    rebirth_50:     { en:{ name:"Eternal Cycle", desc:"50 Rebirths completed" },                     es:{ name:"Ciclo Eterno", desc:"50 Renacimientos completados" } },
+    clicks_1k:      { en:{ name:"Busy Hands", desc:"1,000 clicks total" },                           es:{ name:"Manos Trabajadoras", desc:"1.000 clics en total" } },
+    clicks_100k:    { en:{ name:"Click Marathon", desc:"100,000 clicks total" },                     es:{ name:"Maratón de Clics", desc:"100.000 clics en total" } },
+    clicks_1m:      { en:{ name:"Click Legend", desc:"1M clicks total" },                            es:{ name:"Leyenda del Clic", desc:"1M clics en total" } },
+    diamonds_1:     { en:{ name:"First Sparkle", desc:"Found your first diamond" },                  es:{ name:"Primer Destello", desc:"Encontraste tu primer diamante" } },
+    diamonds_100:   { en:{ name:"Diamond Hunter", desc:"Found 100 diamonds" },                       es:{ name:"Cazador de Diamantes", desc:"Encontraste 100 diamantes" } },
+    diamonds_1000:  { en:{ name:"Diamond Tycoon", desc:"Found 1,000 diamonds" },                     es:{ name:"Magnate de los Diamantes", desc:"Encontraste 1.000 diamantes" } },
+    cores_all_lvl1: { en:{ name:"Core Competency", desc:"All Core Upgrades at least level 1" },      es:{ name:"Competencia Nuclear", desc:"Todas las Mejoras Núcleo al menos nivel 1" } },
+    playtime_1h:    { en:{ name:"Getting a Feel For It", desc:"1 hour of playtime" },                es:{ name:"Tomándole el Gusto", desc:"1 hora de juego" } },
+    playtime_10h:   { en:{ name:"Mining Veteran", desc:"10 hours of playtime" },                     es:{ name:"Veterano de la Mina", desc:"10 horas de juego" } },
+    playtime_100h:  { en:{ name:"Ore Addict", desc:"100 hours of playtime" },                        es:{ name:"Adicto al Mineral", desc:"100 horas de juego" } },
+    level_cap:      { en:{ name:"Level Cap Reached", desc:"Reached the highest level (Netherite unlock)" }, es:{ name:"Nivel Máximo Alcanzado", desc:"Alcanzaste el nivel más alto (desbloqueo de Netherita)" } }
+  };
+
+  var CORE_UPGRADE_I18N = {
+    globalMult:     { en:{ name:"Core Power",       sub:"+10% total production & click power per level" },   es:{ name:"Poder Nuclear",       sub:"+10% producción total y poder de clic por nivel" } },
+    startBoost:     { en:{ name:"Head Start",        sub:"Starting capital after Rebirth doubles per level" }, es:{ name:"Ventaja Inicial",     sub:"El capital inicial tras el Renacimiento se duplica por nivel" } },
+    diamondLuck:    { en:{ name:"Core Luck",         sub:"+0.2 percentage points diamond find chance per level" }, es:{ name:"Suerte Nuclear",   sub:"+0,2 puntos porcentuales de probabilidad de diamante por nivel" } },
+    rushFrequency:  { en:{ name:"Time Sense",        sub:"Rush Hour occurs ~15% more often per level" },      es:{ name:"Sentido del Tiempo",  sub:"La Hora Punta ocurre ~15% más a menudo por nivel" } },
+    xpBoost:        { en:{ name:"Memory",            sub:"+8% XP per level" },                                es:{ name:"Memoria",             sub:"+8% XP por nivel" } },
+    unlockDiscount: { en:{ name:"Negotiation Skill", sub:"-5% mine unlock cost per level" },                  es:{ name:"Habilidad Negociadora", sub:"-5% coste de desbloqueo de minas por nivel" } },
+    coreYield:      { en:{ name:"Legacy",            sub:"+5% Cores per Rebirth per level" },                 es:{ name:"Legado",              sub:"+5% Núcleos por Renacimiento por nivel" } }
+  };
+
+  var MULTIPLIER_I18N = {
+    clickMult:   { en:{ name:"Drill Amplifier", sub:"+25% ore per drill strike" },                  es:{ name:"Amplificador de Taladro", sub:"+25% mineral por golpe de taladro" } },
+    cpsMult:     { en:{ name:"Conveyor Boost",  sub:"+25% total production" },                       es:{ name:"Impulso de Cinta",        sub:"+25% producción total" } },
+    comboWindow: { en:{ name:"Combo Stamina",   sub:"+150ms combo time window per level" },          es:{ name:"Resistencia de Combo",    sub:"+150ms de ventana de combo por nivel" } },
+    comboFocus:  { en:{ name:"Focus",           sub:"+0.3 maximum combo multiplier per level" },     es:{ name:"Concentración",           sub:"+0,3 multiplicador de combo máximo por nivel" } }
+  };
+
+  var UI = {
+    de: {
+      settings:"Einstellungen", menu:"Menü", sound:"Sound", haptics:"Haptisches Feedback", done:"Fertig", language:"Sprache",
+      tabShop:"Minen-Upgrades", tabMultiplier:"Förder-Boosts", tabPremium:"Premium-Shop", tabRebirth:"Rebirth", tabStats:"Statistiken", tabAchievements:"Achievements", tabMastery:"Meisterschaft",
+      buy:"Kaufen:", max:"Max", perUnit:"{val} kg/s pro Stück", owned:"Besitz: {n}",
+      rebirthConfirmTitle:"Rebirth durchführen?", cancel:"Abbrechen", beReborn:"Wiedergeboren werden",
+      welcomeBack:"Willkommen zurück!", oreMinedLabel:"Erz gefördert", xpGainedLabel:"XP erhalten", diamondsFoundLabel:"Diamanten gefunden", ok:"OK",
+      drillAria:"Bohren", rushHourBanner:"⚡ RUSH HOUR ⚡", enteringMine:"BETRETE {mine}-MINE...",
+      toastRushHour:"⚡ Rush Hour! 3x Förderung, 2x XP für 1 Minute!",
+      toastLevelUp:"Level {level} erreicht! +{credits} kg Erz, +{diamonds} 💎",
+      toastMineLevelNeeded:"Level {lvl} benötigt! (Du bist Level {cur})",
+      toastMineNotEnoughOre:"Nicht genug Erz: Du brauchst {cost} kg Erz",
+      toastMineUnlocked:"{mine}-Mine freigeschaltet!",
+      toastMastery:"{mine} gemeistert! +{reward} 💎 · dauerhaft +{pct}% Förderung",
+      toastDiamondFound:"Diamant gefunden! 💎", diamondSingular:"Diamant", diamondPlural:"Diamanten",
+      tierLabel_uncommon:"SCHÖN!", tierLabel_rare:"SELTEN!", tierLabel_epic:"EPISCH!", tierLabel_jackpot:"JACKPOT!! 🎉",
+      toastLeveledItem:"{name} auf Level {level}!",
+      toastLeveledItemStufe:"{name} auf Stufe {level}!",
+      toastPremiumActivated:"Premium aktiviert – Werbung entfernt!",
+      toastOfflineCapIncreased:"Offline-Cap erhöht auf {n} Std.!",
+      toastPurchasePending:"Kauf ausstehend – wird bestätigt, sobald abgeschlossen.",
+      toastPurchaseFailed:"Kauf fehlgeschlagen. Bitte erneut versuchen.",
+      toastDeviceOnly:"Nur auf dem Gerät verfügbar.",
+      toastRestored:"Käufe wiederhergestellt.",
+      toastRestoreFailed:"Wiederherstellung fehlgeschlagen.",
+      restorePurchases:"Käufe wiederherstellen",
+      premiumRemoveAdsName:"Werbung entfernen", premiumActiveSub:"Aktiv", premiumRemoveAdsSub:"Keine Unterbrechungen mehr", premiumActiveBadge:"AKTIV",
+      premiumExtendOfflineName:"Offline-Zeit erweitern", premiumExtendOfflineSub:"+4 Std. maximale Offline-Zeit (aktuell {n} Std.)",
+      premiumTimeWarpName:"Förder-Sprung", premiumTimeWarpSub:"Sofort 12 Std. Förderung gutschreiben", premiumTimeWarpTitle:"Förder-Sprung!",
+      rebirthLockedTitle:"🔒 Rebirth gesperrt", rebirthLockedSub:"Schalte die Netherite-Mine frei, um wiedergeboren zu werden und dauerhafte Kerne zu erhalten.",
+      rebirthReadyTitle:"Bereit für Rebirth", rebirthReadySub:"Setzt Credits, Diamanten, Generatoren, Minen-Freischaltungen, Level und Boost-Stufen zurück. Du erhältst dauerhaft {n} 💠 Kerne.",
+      rebirthReadyBtn:"Jetzt wiedergeboren werden",
+      rebirthCoresRow:"{n} Kerne", rebirthCountRow:"{n}x wiedergeboren",
+      rebirthConfirmBody:"Du erhältst {n} Kerne, verlierst aber Credits, Diamanten, alle Generatoren, Minen-Freischaltungen, Level und Boost-Stufen.",
+      toastRebirthLocked:"Erst nach Freischaltung der Netherite-Mine möglich!",
+      toastRebirthNotEnough:"Noch nicht genug Fortschritt für einen Rebirth.",
+      toastReborn:"Wiedergeboren! +{n} Kerne 💠",
+      statPlaytime:"Spielzeit seit Installation", statFirstPlayed:"Erstmals gespielt", statLifetimeKg:"Insgesamt gefördert",
+      statLifetimeClicks:"Gesamt-Klicks", statLifetimeDiamonds:"Gefundene Diamanten", statRebirths:"Rebirths", statHighestLevel:"Höchstes Level", statFurthestMine:"Weiteste Mine",
+      achievementsUnlocked:"Freigeschaltet",
+      toastAchievementUnlocked:"Achievement freigeschaltet: {name}! +{reward} 💎",
+      unitDays:"T", unitHours:"Std", unitMinutes:"Min",
+      creditsLabel:"kg Erz", active:"AKTIV", mastered:"Gemeistert", stageWord:"Stufe",
+      masteryRewardPreview:"Belohnung: +{reward} 💎 & dauerhaft +{pct}% Förderung",
+      masteryMasteredNote:"⭐ Gemeistert · dauerhaft +{pct}% Förderung",
+      masteryLocked:"🔒 Lvl {lvl} zum Freischalten benötigt"
+    },
+    en: {
+      settings:"Settings", menu:"Menu", sound:"Sound", haptics:"Haptic Feedback", done:"Done", language:"Language",
+      tabShop:"Mine Upgrades", tabMultiplier:"Production Boosts", tabPremium:"Premium Shop", tabRebirth:"Rebirth", tabStats:"Statistics", tabAchievements:"Achievements", tabMastery:"Mastery",
+      buy:"Buy:", max:"Max", perUnit:"{val} kg/s each", owned:"Owned: {n}",
+      rebirthConfirmTitle:"Perform Rebirth?", cancel:"Cancel", beReborn:"Be Reborn",
+      welcomeBack:"Welcome back!", oreMinedLabel:"Ore mined", xpGainedLabel:"XP gained", diamondsFoundLabel:"Diamonds found", ok:"OK",
+      drillAria:"Drill", rushHourBanner:"⚡ RUSH HOUR ⚡", enteringMine:"ENTERING {mine} MINE...",
+      toastRushHour:"⚡ Rush Hour! 3x production, 2x XP for 1 minute!",
+      toastLevelUp:"Level {level} reached! +{credits} kg ore, +{diamonds} 💎",
+      toastMineLevelNeeded:"Level {lvl} required! (You are level {cur})",
+      toastMineNotEnoughOre:"Not enough ore: you need {cost} kg ore",
+      toastMineUnlocked:"{mine} Mine unlocked!",
+      toastMastery:"{mine} mastered! +{reward} 💎 · permanent +{pct}% production",
+      toastDiamondFound:"Diamond found! 💎", diamondSingular:"Diamond", diamondPlural:"Diamonds",
+      tierLabel_uncommon:"NICE!", tierLabel_rare:"RARE!", tierLabel_epic:"EPIC!", tierLabel_jackpot:"JACKPOT!! 🎉",
+      toastLeveledItem:"{name} at level {level}!",
+      toastLeveledItemStufe:"{name} at level {level}!",
+      toastPremiumActivated:"Premium activated – ads removed!",
+      toastOfflineCapIncreased:"Offline cap increased to {n}h!",
+      toastPurchasePending:"Purchase pending – will confirm once completed.",
+      toastPurchaseFailed:"Purchase failed. Please try again.",
+      toastDeviceOnly:"Only available on device.",
+      toastRestored:"Purchases restored.",
+      toastRestoreFailed:"Restore failed.",
+      restorePurchases:"Restore Purchases",
+      premiumRemoveAdsName:"Remove Ads", premiumActiveSub:"Active", premiumRemoveAdsSub:"No more interruptions", premiumActiveBadge:"ACTIVE",
+      premiumExtendOfflineName:"Extend Offline Time", premiumExtendOfflineSub:"+4h max offline time (currently {n}h)",
+      premiumTimeWarpName:"Production Leap", premiumTimeWarpSub:"Instantly credit 12h of production", premiumTimeWarpTitle:"Production Leap!",
+      rebirthLockedTitle:"🔒 Rebirth Locked", rebirthLockedSub:"Unlock the Netherite mine to be reborn and earn permanent Cores.",
+      rebirthReadyTitle:"Ready for Rebirth", rebirthReadySub:"Resets Ore, Diamonds, Generators, mine unlocks, Level and Boost levels. You permanently gain {n} 💠 Cores.",
+      rebirthReadyBtn:"Be Reborn Now",
+      rebirthCoresRow:"{n} Cores", rebirthCountRow:"{n}x reborn",
+      rebirthConfirmBody:"You'll gain {n} Cores, but lose Ore, Diamonds, all Generators, mine unlocks, Level and Boost levels.",
+      toastRebirthLocked:"Only possible after unlocking the Netherite mine!",
+      toastRebirthNotEnough:"Not enough progress yet for a Rebirth.",
+      toastReborn:"Reborn! +{n} Cores 💠",
+      statPlaytime:"Playtime since install", statFirstPlayed:"First played", statLifetimeKg:"Total ore mined",
+      statLifetimeClicks:"Total clicks", statLifetimeDiamonds:"Diamonds found", statRebirths:"Rebirths", statHighestLevel:"Highest level", statFurthestMine:"Furthest mine",
+      achievementsUnlocked:"Unlocked",
+      toastAchievementUnlocked:"Achievement unlocked: {name}! +{reward} 💎",
+      unitDays:"d", unitHours:"h", unitMinutes:"m",
+      creditsLabel:"kg Ore", active:"ACTIVE", mastered:"Mastered", stageWord:"Level",
+      masteryRewardPreview:"Reward: +{reward} 💎 & permanent +{pct}% production",
+      masteryMasteredNote:"⭐ Mastered · permanent +{pct}% production",
+      masteryLocked:"🔒 Lvl {lvl} needed to unlock"
+    },
+    es: {
+      settings:"Ajustes", menu:"Menú", sound:"Sonido", haptics:"Retroalimentación Háptica", done:"Listo", language:"Idioma",
+      tabShop:"Mejoras de Mina", tabMultiplier:"Impulsos de Producción", tabPremium:"Tienda Premium", tabRebirth:"Renacimiento", tabStats:"Estadísticas", tabAchievements:"Logros", tabMastery:"Maestría",
+      buy:"Comprar:", max:"Máx", perUnit:"{val} kg/s por unidad", owned:"Posees: {n}",
+      rebirthConfirmTitle:"¿Realizar Renacimiento?", cancel:"Cancelar", beReborn:"Renacer",
+      welcomeBack:"¡Bienvenido de nuevo!", oreMinedLabel:"Mineral extraído", xpGainedLabel:"XP obtenida", diamondsFoundLabel:"Diamantes encontrados", ok:"OK",
+      drillAria:"Perforar", rushHourBanner:"⚡ HORA PUNTA ⚡", enteringMine:"ENTRANDO EN LA MINA DE {mine}...",
+      toastRushHour:"⚡ ¡Hora Punta! 3x producción, 2x XP durante 1 minuto!",
+      toastLevelUp:"¡Nivel {level} alcanzado! +{credits} kg de mineral, +{diamonds} 💎",
+      toastMineLevelNeeded:"¡Nivel {lvl} requerido! (Estás en el nivel {cur})",
+      toastMineNotEnoughOre:"Mineral insuficiente: necesitas {cost} kg de mineral",
+      toastMineUnlocked:"¡Mina de {mine} desbloqueada!",
+      toastMastery:"¡{mine} dominada! +{reward} 💎 · +{pct}% de producción permanente",
+      toastDiamondFound:"¡Diamante encontrado! 💎", diamondSingular:"Diamante", diamondPlural:"Diamantes",
+      tierLabel_uncommon:"¡BONITO!", tierLabel_rare:"¡RARO!", tierLabel_epic:"¡ÉPICO!", tierLabel_jackpot:"¡JACKPOT!! 🎉",
+      toastLeveledItem:"¡{name} en el nivel {level}!",
+      toastLeveledItemStufe:"¡{name} en el nivel {level}!",
+      toastPremiumActivated:"¡Premium activado – anuncios eliminados!",
+      toastOfflineCapIncreased:"¡Límite sin conexión aumentado a {n}h!",
+      toastPurchasePending:"Compra pendiente – se confirmará al completarse.",
+      toastPurchaseFailed:"Compra fallida. Inténtalo de nuevo.",
+      toastDeviceOnly:"Solo disponible en el dispositivo.",
+      toastRestored:"Compras restauradas.",
+      toastRestoreFailed:"Restauración fallida.",
+      restorePurchases:"Restaurar Compras",
+      premiumRemoveAdsName:"Eliminar Anuncios", premiumActiveSub:"Activo", premiumRemoveAdsSub:"Sin más interrupciones", premiumActiveBadge:"ACTIVO",
+      premiumExtendOfflineName:"Ampliar Tiempo sin Conexión", premiumExtendOfflineSub:"+4h de tiempo máximo sin conexión (actualmente {n}h)",
+      premiumTimeWarpName:"Salto de Producción", premiumTimeWarpSub:"Acredita instantáneamente 12h de producción", premiumTimeWarpTitle:"¡Salto de Producción!",
+      rebirthLockedTitle:"🔒 Renacimiento Bloqueado", rebirthLockedSub:"Desbloquea la mina de Netherita para renacer y obtener Núcleos permanentes.",
+      rebirthReadyTitle:"Listo para Renacer", rebirthReadySub:"Reinicia el Mineral, Diamantes, Generadores, minas desbloqueadas, Nivel y niveles de Impulso. Ganas permanentemente {n} 💠 Núcleos.",
+      rebirthReadyBtn:"Renacer Ahora",
+      rebirthCoresRow:"{n} Núcleos", rebirthCountRow:"{n}x renacido",
+      rebirthConfirmBody:"Ganarás {n} Núcleos, pero perderás Mineral, Diamantes, todos los Generadores, minas desbloqueadas, Nivel y niveles de Impulso.",
+      toastRebirthLocked:"¡Solo posible tras desbloquear la mina de Netherita!",
+      toastRebirthNotEnough:"Aún no hay suficiente progreso para un Renacimiento.",
+      toastReborn:"¡Renacido! +{n} Núcleos 💠",
+      statPlaytime:"Tiempo de juego desde instalación", statFirstPlayed:"Primera vez jugado", statLifetimeKg:"Mineral total extraído",
+      statLifetimeClicks:"Clics totales", statLifetimeDiamonds:"Diamantes encontrados", statRebirths:"Renacimientos", statHighestLevel:"Nivel más alto", statFurthestMine:"Mina más lejana",
+      achievementsUnlocked:"Desbloqueados",
+      toastAchievementUnlocked:"¡Logro desbloqueado: {name}! +{reward} 💎",
+      unitDays:"d", unitHours:"h", unitMinutes:"min",
+      creditsLabel:"kg de Mineral", active:"ACTIVA", mastered:"Dominada", stageWord:"Nivel",
+      masteryRewardPreview:"Recompensa: +{reward} 💎 y +{pct}% de producción permanente",
+      masteryMasteredNote:"⭐ Dominada · +{pct}% de producción permanente",
+      masteryLocked:"🔒 Se necesita Nvl {lvl} para desbloquear"
+    }
+  };
+
+  function ui(key){
+    var lang = state.language || "de";
+    return (UI[lang] && UI[lang][key] !== undefined) ? UI[lang][key] : UI.de[key];
+  }
+
+  function uiFmt(key, vars){
+    var s = ui(key);
+    if(vars){
+      Object.keys(vars).forEach(function(k){ s = s.split("{" + k + "}").join(vars[k]); });
+    }
+    return s;
+  }
+
+  function mineName(mine){
+    var lang = state.language || "de";
+    if(lang === "de") return mine.name;
+    var t = MINE_NAME_I18N[mine.id];
+    return (t && t[lang]) || mine.name;
+  }
+
+  function generatorName(g){
+    var lang = state.language || "de";
+    if(lang === "de") return g.name;
+    var t = GENERATOR_NAME_I18N[g.id];
+    return (t && t[lang]) || g.name;
+  }
+
+  function achievementName(a){
+    var lang = state.language || "de";
+    if(lang === "de") return a.name;
+    var t = ACHIEVEMENT_I18N[a.id];
+    return (t && t[lang] && t[lang].name) || a.name;
+  }
+
+  function achievementDesc(a){
+    var lang = state.language || "de";
+    if(lang === "de") return a.desc;
+    var t = ACHIEVEMENT_I18N[a.id];
+    return (t && t[lang] && t[lang].desc) || a.desc;
+  }
+
+  function coreUpgradeName(u){
+    var lang = state.language || "de";
+    if(lang === "de") return u.name;
+    var t = CORE_UPGRADE_I18N[u.id];
+    return (t && t[lang] && t[lang].name) || u.name;
+  }
+
+  function coreUpgradeSub(u){
+    var lang = state.language || "de";
+    if(lang === "de") return u.sub;
+    var t = CORE_UPGRADE_I18N[u.id];
+    return (t && t[lang] && t[lang].sub) || u.sub;
+  }
+
+  function multiplierName(m){
+    var lang = state.language || "de";
+    if(lang === "de") return m.name;
+    var t = MULTIPLIER_I18N[m.id];
+    return (t && t[lang] && t[lang].name) || m.name;
+  }
+
+  function multiplierSub(m){
+    var lang = state.language || "de";
+    if(lang === "de") return m.sub;
+    var t = MULTIPLIER_I18N[m.id];
+    return (t && t[lang] && t[lang].sub) || m.sub;
+  }
+
+  var state = {
+    credits: 0,
+    diamonds: 0,
+    xp: 0,
+    level: 1,
+    counts: {},
+    unlockedMines: {},
+    activeMine: "dirt",
+    multiplierLevels: {},
+    premium: false,
+    offlineCapHours: 2,
+    cores: 0,
+    coreUpgrades: {},
+    rebirths: 0,
+    totalEarned: 0,
+    // Lifetime-Statistiken: bleiben ueber Rebirths hinweg erhalten (im
+    // Gegensatz zu den oben stehenden Werten, die pro Lauf zurueckgesetzt werden).
+    lifetimeKg: 0,
+    lifetimeClicks: 0,
+    lifetimeDiamonds: 0,
+    playtimeMs: 0,
+    firstPlayedAt: Date.now(),
+    highestLevel: 1,
+    highestMineId: "dirt",
+    soundEnabled: true,
+    hapticsEnabled: true,
+    language: "de",
+    unlockedAchievements: {},
+    masteredMines: {},
+    nextRushHourAt: 0,
+    rushHourEndsAt: 0,
+    lastSave: Date.now()
+  };
+
+  GENERATORS.forEach(function(g){ state.counts[g.id] = 0; });
+  MULTIPLIERS.forEach(function(m){ state.multiplierLevels[m.id] = 0; });
+  MINES.forEach(function(m){ state.unlockedMines[m.id] = (m.unlockCost === 0); });
+  CORE_UPGRADES.forEach(function(u){ state.coreUpgrades[u.id] = 0; });
+
+  function getActiveMine(){
+    var found = null;
+    MINES.forEach(function(m){ if(m.id === state.activeMine) found = m; });
+    return found || MINES[0];
+  }
+
+  var MINE_BY_ID = {};
+  MINES.forEach(function(m){ MINE_BY_ID[m.id] = m; });
+
+  function mineIndex(mineId){
+    for(var i = 0; i < MINES.length; i++){
+      if(MINES[i].id === mineId) return i;
+    }
+    return 0;
+  }
+
+  function noteMineReached(mineId){
+    if(mineIndex(mineId) > mineIndex(state.highestMineId)){
+      state.highestMineId = mineId;
+    }
+  }
+
+  function xpForNextLevel(level){
+    return Math.floor(150 * Math.pow(level, 1.4));
+  }
+
+  function creditsRewardForLevel(level){
+    return Math.floor(50 * Math.pow(level, 1.8));
+  }
+
+  function diamondsRewardForLevel(level){
+    return 1 + Math.floor(level / 4);
+  }
+
+  function addXp(amount){
+    state.xp += amount;
+    var leveledUp = false;
+    while(state.xp >= xpForNextLevel(state.level)){
+      state.xp -= xpForNextLevel(state.level);
+      state.level += 1;
+      leveledUp = true;
+      if(state.level > state.highestLevel) state.highestLevel = state.level;
+
+      var creditsBonus = creditsRewardForLevel(state.level);
+      var diamondsBonus = diamondsRewardForLevel(state.level);
+      addCredits(creditsBonus);
+      state.diamonds += diamondsBonus;
+      state.lifetimeDiamonds += diamondsBonus;
+      showToast(uiFmt("toastLevelUp", { level: state.level, credits: formatNumber(creditsBonus), diamonds: diamondsBonus }), "level");
+      playSound("level");
+      triggerHaptic("MEDIUM");
+    }
+    if(leveledUp){
+      renderShop();
+    }
+  }
+
+  function load(){
+    var raw = localStorage.getItem(SAVE_KEY);
+    if(!raw) return;
+    try{
+      var data = JSON.parse(raw);
+      state.credits = typeof data.credits === "number" ? data.credits : 0;
+      state.diamonds = typeof data.diamonds === "number" ? data.diamonds : 0;
+      state.xp = typeof data.xp === "number" ? data.xp : 0;
+      state.level = typeof data.level === "number" ? data.level : 1;
+      state.premium = !!data.premium;
+      state.offlineCapHours = typeof data.offlineCapHours === "number" ? data.offlineCapHours : 2;
+      state.cores = typeof data.cores === "number" ? data.cores : 0;
+      state.rebirths = typeof data.rebirths === "number" ? data.rebirths : 0;
+      state.totalEarned = typeof data.totalEarned === "number" ? data.totalEarned : 0;
+      state.lifetimeKg = typeof data.lifetimeKg === "number" ? data.lifetimeKg : 0;
+      state.lifetimeClicks = typeof data.lifetimeClicks === "number" ? data.lifetimeClicks : 0;
+      state.lifetimeDiamonds = typeof data.lifetimeDiamonds === "number" ? data.lifetimeDiamonds : 0;
+      state.playtimeMs = typeof data.playtimeMs === "number" ? data.playtimeMs : 0;
+      state.firstPlayedAt = typeof data.firstPlayedAt === "number" ? data.firstPlayedAt : state.firstPlayedAt;
+      state.highestLevel = typeof data.highestLevel === "number" ? data.highestLevel : state.level;
+      state.highestMineId = typeof data.highestMineId === "string" ? data.highestMineId :
+        (typeof data.activeMine === "string" ? data.activeMine : "dirt");
+      state.soundEnabled = typeof data.soundEnabled === "boolean" ? data.soundEnabled : true;
+      state.hapticsEnabled = typeof data.hapticsEnabled === "boolean" ? data.hapticsEnabled : true;
+      state.language = (typeof data.language === "string" && LANGUAGES.indexOf(data.language) !== -1) ? data.language : "de";
+      state.unlockedAchievements = (data.unlockedAchievements && typeof data.unlockedAchievements === "object") ? data.unlockedAchievements : {};
+      state.masteredMines = (data.masteredMines && typeof data.masteredMines === "object") ? data.masteredMines : {};
+      state.nextRushHourAt = typeof data.nextRushHourAt === "number" ? data.nextRushHourAt : 0;
+      state.rushHourEndsAt = typeof data.rushHourEndsAt === "number" ? data.rushHourEndsAt : 0;
+      GENERATORS.forEach(function(g){
+        state.counts[g.id] = (data.counts && data.counts[g.id]) || 0;
+      });
+      MULTIPLIERS.forEach(function(m){
+        state.multiplierLevels[m.id] = (data.multiplierLevels && data.multiplierLevels[m.id]) || 0;
+      });
+      CORE_UPGRADES.forEach(function(u){
+        state.coreUpgrades[u.id] = (data.coreUpgrades && data.coreUpgrades[u.id]) || 0;
+      });
+      MINES.forEach(function(m){
+        var wasUnlocked = data.unlockedMines && data.unlockedMines[m.id];
+        state.unlockedMines[m.id] = m.unlockCost === 0 ? true : !!wasUnlocked;
+      });
+      state.activeMine = (typeof data.activeMine === "string" && state.unlockedMines[data.activeMine]) ? data.activeMine : "dirt";
+
+      var lastSave = typeof data.lastSave === "number" ? data.lastSave : Date.now();
+      var elapsedSec = Math.max(0, (Date.now() - lastSave) / 1000);
+      var capSec = state.offlineCapHours * 3600;
+      var effectiveSec = Math.min(elapsedSec, capSec);
+      var earned = effectiveSec * getTotalCps();
+      if(earned > 1){
+        var diamondsBefore = state.diamonds;
+        addCredits(earned);
+        var xpGained = passiveXpForDuration(getTotalCps(), effectiveSec);
+        addXp(xpGained);
+        showFarmSummary(ui("welcomeBack"), earned, xpGained, state.diamonds - diamondsBefore);
+      }
+    } catch(e){ /* corrupt save, ignore */ }
+  }
+
+  function save(){
+    state.lastSave = Date.now();
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  }
+
+  var buyQty = 1;
+
+  function costForQuantity(gen, qty){
+    var count = state.counts[gen.id];
+    var total = 0;
+    for(var i = 0; i < qty; i++){
+      total += Math.ceil(gen.basePrice * Math.pow(1.15, count + i));
+    }
+    return total;
+  }
+
+  // Loest die geometrische Reihe nach der maximal leistbaren Stueckzahl auf
+  // (statt hochzuzaehlen), damit "Max" auch bei riesigen Kontostaenden sofort
+  // reagiert. Die per-Stueck Aufrundung (Math.ceil in costForQuantity) laesst
+  // sich nicht exakt in geschlossener Form abbilden, daher noch eine kurze
+  // Korrektur mit der echten Kostenfunktion.
+  function maxAffordableQuantity(gen){
+    var count = state.counts[gen.id];
+    var nextPrice = gen.basePrice * Math.pow(1.15, count);
+    if(state.credits < nextPrice) return 0;
+
+    var n = Math.floor(Math.log(1 + (state.credits * 0.15) / nextPrice) / Math.log(1.15));
+    if(n < 0) n = 0;
+
+    while(n > 0 && costForQuantity(gen, n) > state.credits) n--;
+    while(costForQuantity(gen, n + 1) <= state.credits) n++;
+    return n;
+  }
+
+  function resolveBuyQty(gen){
+    return buyQty === "max" ? maxAffordableQuantity(gen) : buyQty;
+  }
+
+  function costForMultiplier(m){
+    var level = state.multiplierLevels[m.id];
+    return Math.ceil(m.baseCost * Math.pow(1.6, level));
+  }
+
+  function getClickPower(){
+    var mine = getActiveMine();
+    return 1 * mine.baseValue * Math.pow(1.25, state.multiplierLevels.clickMult) * getCoreProductionMultiplier() * getRushHourCpsMultiplier();
+  }
+
+  // Jede freigeschaltete Mine (ueber die Start-Mine hinaus) gibt einen kleinen
+  // dauerhaften Produktionsbonus auf die GESAMTE Foerderung - das Freischalten
+  // einer neuen Mine soll sich sofort spuerbar lohnen, nicht erst nachdem man
+  // dort Generatoren gekauft hat.
+  var MINE_UNLOCK_BONUS_PER_MINE = 1.04;
+  function getMineUnlockBonus(){
+    var unlockedCount = MINES.filter(function(m){ return state.unlockedMines[m.id]; }).length;
+    return Math.pow(MINE_UNLOCK_BONUS_PER_MINE, Math.max(0, unlockedCount - 1));
+  }
+
+  // Mine-Meisterschaft: sobald JEDE der 4 Generator-Stufen einer Mine
+  // mindestens MASTERY_THRESHOLD_PER_TIER Stueck erreicht hat, gibt es einmalig
+  // Diamanten UND einen kleinen DAUERHAFTEN globalen Produktionsbonus fuer
+  // diese Mine. Bewusst pro Stufe (nicht als Gesamtsumme) - sonst kann man mit
+  // rein der billigsten Stufe 1 cheesen, ohne wirklich in die Mine investiert
+  // zu haben. Ohne das lohnt es sich wegen der pro-Generator-Preiseskalation
+  // (1.15^Anzahl) praktisch nie, in eine alte Mine zurueckzuinvestieren, sobald
+  // eine neue frei ist - der Bonus gibt einen Grund, das trotzdem zu tun.
+  var MASTERY_THRESHOLD_PER_TIER = 10;
+  var MASTERY_BONUS_PER_MINE = 1.03;
+
+  function getMineGenerators(mineId){
+    return GENERATORS.filter(function(g){ return g.mine === mineId; });
+  }
+
+  function getMineMasteryProgress(mineId){
+    return getMineGenerators(mineId).map(function(g){
+      return { gen: g, count: state.counts[g.id], threshold: MASTERY_THRESHOLD_PER_TIER };
+    });
+  }
+
+  function isMineMasteryReady(mineId){
+    return getMineMasteryProgress(mineId).every(function(p){ return p.count >= p.threshold; });
+  }
+
+  function getMasteredMineCount(){
+    return MINES.filter(function(m){ return state.masteredMines[m.id]; }).length;
+  }
+
+  function getMasteryProductionMultiplier(){
+    return Math.pow(MASTERY_BONUS_PER_MINE, getMasteredMineCount());
+  }
+
+  function getMasteryReward(mineIdx){
+    return 10 + mineIdx * 3;
+  }
+
+  function checkMineMastery(){
+    var grantedAny = false;
+    MINES.forEach(function(mine, idx){
+      if(state.masteredMines[mine.id]) return;
+      if(!state.unlockedMines[mine.id]) return;
+      if(!isMineMasteryReady(mine.id)) return;
+      state.masteredMines[mine.id] = true;
+      var reward = getMasteryReward(idx);
+      state.diamonds += reward;
+      state.lifetimeDiamonds += reward;
+      showToast(uiFmt("toastMastery", { mine: mineName(mine), reward: reward, pct: Math.round((MASTERY_BONUS_PER_MINE - 1) * 100) }), "achievement");
+      playSound("diamond");
+      triggerHaptic("MEDIUM");
+      grantedAny = true;
+    });
+    if(grantedAny){
+      renderMultiplier();
+      renderMineSelector();
+      renderMasteryPanel();
+    }
+  }
+
+  function getTotalCps(){
+    // Alle Minen fördern dauerhaft im Hintergrund mit, unabhängig davon,
+    // welche Mine gerade aktiv angezeigt wird - deshalb keine Filterung
+    // nach state.activeMine, sondern Summe über alle Generatoren.
+    var total = 0;
+    GENERATORS.forEach(function(g){
+      var mine = MINE_BY_ID[g.mine];
+      total += state.counts[g.id] * g.baseCps * mine.baseValue;
+    });
+    return total * Math.pow(1.25, state.multiplierLevels.cpsMult) * getCoreProductionMultiplier() * getMineUnlockBonus() * getMasteryProductionMultiplier() * getRushHourCpsMultiplier();
+  }
+
+  function addCredits(amount){
+    state.credits += amount;
+    state.totalEarned += amount;
+    state.lifetimeKg += amount;
+  }
+
+  function getCoreProductionMultiplier(){
+    return Math.pow(1.1, state.coreUpgrades.globalMult || 0);
+  }
+
+  function getCoreStartCredits(){
+    var lvl = state.coreUpgrades.startBoost || 0;
+    return lvl > 0 ? 50 * (Math.pow(2, lvl) - 1) : 0;
+  }
+
+  // "Erinnerung" (xpBoost) gibt weiterhin einen festen +8%/Stufe-Bonus, aber
+  // zusaetzlich koppelt hier eine Wurzel des reinen Produktions-Multiplikators
+  // (Kernkraft, 1.1^Stufe) mit rein - Waechst produktion "extern"/exponentiell
+  // waechst so automatisch auch das XP-Tempo mit, statt komplett unabhaengig zu
+  // bleiben. Bewusst nur sqrt() (nicht 1:1) - Level & Geld sollen sich nicht
+  // mehr komplett auseinanderlaufen, aber der Logarithmus in
+  // getPassiveXpPerSecond() bleibt die eigentliche Bremse gegen erneute
+  // XP-Explosionen bei riesigen Foerderraten (das war der urspruengliche Bug).
+  function getCoreXpMultiplier(){
+    var linear = 1 + (state.coreUpgrades.xpBoost || 0) * 0.08;
+    return Math.sqrt(getCoreProductionMultiplier()) * linear;
+  }
+
+  function getMineUnlockCostMultiplier(){
+    return Math.pow(0.95, state.coreUpgrades.unlockDiscount || 0);
+  }
+
+  function getRushHourDelayMultiplier(){
+    // Untergrenze, damit Rush Hour bei vielen "Zeitgefühl"-Stufen nicht gegen
+    // eine Dauerschleife laeuft - selbst bei sehr hohen Stufen bleibt
+    // mindestens 40% des urspruenglichen Intervalls (~1,6-3,6 Min. Pause)
+    // zwischen den Events erhalten.
+    return Math.max(0.4, Math.pow(0.85, state.coreUpgrades.rushFrequency || 0));
+  }
+
+  function getMineUnlockCost(mine){
+    return Math.ceil(mine.unlockCost * getMineUnlockCostMultiplier());
+  }
+
+  function coresForRebirth(){
+    if(state.totalEarned <= 0) return 0;
+    var base = Math.floor(Math.pow(state.totalEarned / CORE_REWARD_DIVISOR, CORE_REWARD_EXP));
+    var yieldMult = 1 + (state.coreUpgrades.coreYield || 0) * 0.05;
+    return Math.floor(base * yieldMult);
+  }
+
+  function costForCoreUpgrade(u){
+    return Math.ceil(u.baseCost * Math.pow(u.growth, state.coreUpgrades[u.id]));
+  }
+
+  function getEffectiveCps(){
+    return getTotalCps() * getComboMultiplier();
+  }
+
+  // Normiert die GESAMTE Foerderung (alle Minen) auf die am weitesten
+  // fortgeschrittene freigeschaltete Mine - nicht auf die gerade aktive.
+  // So haengt passives XP wie gewuenscht vom Gesamtfortschritt ab, aber ein
+  // Wechsel in eine guenstige Mine bringt nichts (der Nenner bleibt gleich),
+  // im Gegensatz zur alten "durch aktive Mine teilen"-Variante, die genau
+  // dadurch exploitbar war.
+  function getHighestUnlockedBaseValue(){
+    var highest = MINES[0].baseValue;
+    MINES.forEach(function(m){
+      if(state.unlockedMines[m.id] && m.baseValue > highest) highest = m.baseValue;
+    });
+    return highest;
+  }
+
+  function formatNumber(n){
+    if(n < 1000) return n.toFixed(n < 10 ? 1 : 0).replace(/\.0$/, "");
+    var units = ["K","M","B","T","Qa","Qi","Sx"];
+    var idx = -1;
+    var val = n;
+    while(val >= 1000 && idx < units.length - 1){
+      val /= 1000;
+      idx++;
+    }
+    return val.toFixed(2) + units[idx];
+  }
+
+  function formatCps(n){
+    if(n < 1000) return n.toFixed(2);
+    var units = ["K","M","B","T","Qa","Qi","Sx"];
+    var idx = -1;
+    var val = n;
+    while(val >= 1000 && idx < units.length - 1){
+      val /= 1000;
+      idx++;
+    }
+    return val.toFixed(2) + units[idx];
+  }
+
+  function formatDuration(ms){
+    var totalMinutes = Math.floor(ms / 60000);
+    var days = Math.floor(totalMinutes / 1440);
+    var hours = Math.floor((totalMinutes % 1440) / 60);
+    var minutes = totalMinutes % 60;
+    var parts = [];
+    if(days > 0) parts.push(days + ui("unitDays"));
+    if(days > 0 || hours > 0) parts.push(hours + ui("unitHours"));
+    parts.push(minutes + ui("unitMinutes"));
+    return parts.join(" ");
+  }
+
+  function formatDate(ts){
+    return new Date(ts).toLocaleDateString(LOCALE_BY_LANGUAGE[state.language || "de"]);
+  }
+
+  function setActiveMineVisual(mineId){
+    document.body.setAttribute("data-mine", mineId);
+    clickBtnImg.src = "assets/ore-" + mineId + ".png";
+    appBgTextureEl.style.backgroundImage = "url(assets/ore-" + mineId + ".png)";
+    resetMiningProgress();
+  }
+
+  var creditsEl = document.getElementById("creditsValue");
+  var cpsEl = document.getElementById("cpsValue");
+  var clickBtn = document.getElementById("clickBtn");
+  var clickBtnImg = document.getElementById("clickBtnImg");
+  var clickBtnCrackEl = document.getElementById("clickBtnCrack");
+  var clickBtnParticlesEl = document.getElementById("clickBtnParticles");
+  var miningRewardPopupEl = document.getElementById("miningRewardPopup");
+  var appBgTextureEl = document.getElementById("appBgTexture");
+
+  // Abbau-Fortschritt: fuellt sich Klick fuer Klick fliessend mit Rissen auf
+  // (Opacity-Uebergang statt fester Stufenbilder). Pro Klick zusaetzlich ein
+  // kurzer Shake/Aufhellungs-Puls und ein paar wegfliegende Gesteinssplitter,
+  // damit sich jeder einzelne Klick spuerbar anfuehlt statt nur eine Zahl
+  // hochzuzaehlen. Bei Fertigstellung: goldener Glow-Ausbruch (statt frueher
+  // weissem Aufblitzen) + Belohnungs-Popup, danach neue zufaellige
+  // Riss-Variante fuer den naechsten Zyklus. Rein clientseitig, keine
+  // Spielstand-Persistenz noetig.
+  var MINING_CLICKS_TO_BREAK = 85;
+  var MINING_CRACK_VARIANTS = ["assets/crack-overlay-1.png", "assets/crack-overlay-2.png", "assets/crack-overlay-3.png", "assets/crack-overlay-4.png"];
+  var miningProgress = 0;
+
+  function pickRandomCrackVariant(){
+    var variant = MINING_CRACK_VARIANTS[Math.floor(Math.random() * MINING_CRACK_VARIANTS.length)];
+    clickBtnCrackEl.src = variant;
+  }
+
+  function updateMiningCrackVisual(){
+    clickBtnCrackEl.style.opacity = miningProgress;
+  }
+
+  function resetMiningProgress(){
+    miningProgress = 0;
+    pickRandomCrackVariant();
+    updateMiningCrackVisual();
+  }
+
+  function spawnMiningChips(count){
+    for(var i = 0; i < count; i++){
+      var chip = document.createElement("div");
+      chip.className = "mining-chip";
+      var angle = Math.random() * Math.PI * 2;
+      var dist = 40 + Math.random() * 50;
+      chip.style.setProperty("--chip-x", (Math.cos(angle) * dist) + "px");
+      chip.style.setProperty("--chip-y", (Math.sin(angle) * dist - 20) + "px");
+      chip.style.setProperty("--chip-rot", (Math.random() * 360 - 180) + "deg");
+      clickBtnParticlesEl.appendChild(chip);
+      (function(el){ setTimeout(function(){ el.remove(); }, 520); })(chip);
+    }
+  }
+
+  // Seltenheits-Stufen fuer die Abbau-Belohnung: die meisten Brueche geben nur
+  // eine kleine Kleinigkeit, aber es gibt immer eine (kleine) Chance auf einen
+  // richtig grossen Fund - das soll bei jedem Bruch ein bisschen Spannung
+  // erzeugen ("was wird's diesmal?"), statt einer engen, vorhersehbaren Range.
+  var MINING_REWARD_TIERS = [
+    { id:"common",   chance:0.60, label:null,          color:"#e8e4da" },
+    { id:"uncommon", chance:0.25, label:"SCHÖN!",       color:"#5ce65c" },
+    { id:"rare",     chance:0.09, label:"SELTEN!",      color:"#5ca8ff" },
+    { id:"epic",     chance:0.05, label:"EPISCH!",      color:"#c060ff" },
+    { id:"jackpot",  chance:0.01, label:"JACKPOT!! 🎉", color:"#ffd23f" }
+  ];
+
+  function pickMiningRewardTier(){
+    var roll = Math.random();
+    var cumulative = 0;
+    for(var i = 0; i < MINING_REWARD_TIERS.length; i++){
+      cumulative += MINING_REWARD_TIERS[i].chance;
+      if(roll < cumulative) return MINING_REWARD_TIERS[i];
+    }
+    return MINING_REWARD_TIERS[0];
+  }
+
+  function grantDiamonds(amount){
+    state.diamonds += amount;
+    state.lifetimeDiamonds += amount;
+    renderMultiplier();
+    return "💎 +" + amount + " " + (amount > 1 ? ui("diamondPlural") : ui("diamondSingular"));
+  }
+  function grantKg(seconds){
+    var kg = getTotalCps() * seconds;
+    addCredits(kg);
+    return "⛏️ +" + formatNumber(kg) + " kg";
+  }
+  function grantXp(seconds){
+    var xp = getPassiveXpPerSecond() * seconds;
+    addXp(xp);
+    return "✨ +" + formatNumber(xp) + " XP";
+  }
+
+  function rollMiningReward(){
+    var tier = pickMiningRewardTier();
+    var typeRoll = Math.random();
+    var text;
+
+    if(tier.id === "common"){
+      text = typeRoll < 0.5 ? grantKg(5 + Math.random() * 5) : grantXp(4 + Math.random() * 3);
+    } else if(tier.id === "uncommon"){
+      text = typeRoll < 0.4 ? grantKg(20 + Math.random() * 20)
+           : typeRoll < 0.8 ? grantXp(15 + Math.random() * 10)
+           : grantDiamonds(1);
+    } else if(tier.id === "rare"){
+      text = typeRoll < 0.35 ? grantKg(60 + Math.random() * 60)
+           : typeRoll < 0.7  ? grantXp(40 + Math.random() * 20)
+           : grantDiamonds(2 + Math.floor(Math.random() * 2));
+    } else if(tier.id === "epic"){
+      text = typeRoll < 0.3  ? grantKg(300 + Math.random() * 180)
+           : typeRoll < 0.65 ? grantXp(120 + Math.random() * 80)
+           : grantDiamonds(5 + Math.floor(Math.random() * 4));
+    } else {
+      var kgText = grantKg(1200 + Math.random() * 600);
+      var diamondText = grantDiamonds(15 + Math.floor(Math.random() * 11));
+      text = kgText + " & " + diamondText;
+    }
+
+    renderStats();
+    return { tier: tier, text: text };
+  }
+
+  function tierLabel(tier){
+    if(!tier.label) return null;
+    return ui("tierLabel_" + tier.id) || tier.label;
+  }
+
+  function showMiningRewardPopup(reward){
+    var tier = reward.tier;
+    var label = tierLabel(tier);
+    miningRewardPopupEl.innerHTML = label
+      ? '<div class="mining-reward-tier">' + label + '</div><div>' + reward.text + '</div>'
+      : reward.text;
+    miningRewardPopupEl.style.setProperty("--reward-color", tier.color);
+    miningRewardPopupEl.classList.remove("visible", "tier-common", "tier-uncommon", "tier-rare", "tier-epic", "tier-jackpot");
+    void miningRewardPopupEl.offsetWidth;
+    miningRewardPopupEl.classList.add("visible", "tier-" + tier.id);
+
+    if(tier.id === "epic" || tier.id === "jackpot"){
+      playSound("rebirth");
+      triggerHaptic("HEAVY");
+    } else if(tier.id === "rare"){
+      playSound("diamond");
+      triggerHaptic("MEDIUM");
+    } else if(tier.id === "uncommon"){
+      triggerHaptic("LIGHT");
+    }
+  }
+
+  function registerMiningClick(){
+    clickBtn.classList.remove("click-pulse");
+    void clickBtn.offsetWidth;
+    clickBtn.classList.add("click-pulse");
+    spawnMiningChips(2);
+
+    miningProgress += 1 / MINING_CLICKS_TO_BREAK;
+    if(miningProgress >= 1){
+      miningProgress = 0;
+      spawnMiningChips(10);
+      clickBtn.classList.add("shatter");
+      setTimeout(function(){ clickBtn.classList.remove("shatter"); }, 400);
+      var reward = rollMiningReward();
+      showMiningRewardPopup(reward);
+      pickRandomCrackVariant();
+    }
+    updateMiningCrackVisual();
+  }
+  var clickArea = document.getElementById("clickArea");
+  var comboBadge = document.getElementById("comboBadge");
+  var diamondsEl = document.getElementById("diamondsCount");
+  var levelBadgeEl = document.getElementById("levelBadge");
+  var xpBarFillEl = document.getElementById("xpBarFill");
+  var xpTextEl = document.getElementById("xpText");
+  var shopPanel = document.getElementById("panel-shop");
+  var multiplierPanel = document.getElementById("panel-multiplier");
+  var premiumPanel = document.getElementById("panel-premium");
+  var rebirthPanel = document.getElementById("panel-rebirth");
+  var masteryPanel = document.getElementById("panel-mastery");
+  var statsPanel = document.getElementById("panel-stats");
+  var achievementsPanel = document.getElementById("panel-achievements");
+  var rebirthConfirmOverlayEl = document.getElementById("rebirthConfirmOverlay");
+  var rebirthConfirmBodyEl = document.getElementById("rebirthConfirmBody");
+  var rebirthConfirmCancelBtn = document.getElementById("rebirthConfirmCancelBtn");
+  var rebirthConfirmOkBtn = document.getElementById("rebirthConfirmOkBtn");
+
+  rebirthConfirmCancelBtn.addEventListener("click", function(){
+    rebirthConfirmOverlayEl.classList.remove("open");
+  });
+  rebirthConfirmOkBtn.addEventListener("click", performRebirth);
+
+  var farmSummaryOverlayEl = document.getElementById("farmSummaryOverlay");
+  var farmSummaryTitleEl = document.getElementById("farmSummaryTitle");
+  var farmSummaryKgEl = document.getElementById("farmSummaryKg");
+  var farmSummaryXpEl = document.getElementById("farmSummaryXp");
+  var farmSummaryDiamondsEl = document.getElementById("farmSummaryDiamonds");
+  var farmSummaryOkBtn = document.getElementById("farmSummaryOkBtn");
+
+  function showFarmSummary(title, kg, xp, diamonds){
+    farmSummaryTitleEl.textContent = title;
+    farmSummaryKgEl.textContent = formatNumber(kg) + " kg";
+    farmSummaryXpEl.textContent = formatNumber(xp);
+    farmSummaryDiamondsEl.textContent = formatNumber(diamonds);
+    farmSummaryOverlayEl.classList.add("open");
+  }
+
+  farmSummaryOkBtn.addEventListener("click", function(){
+    farmSummaryOverlayEl.classList.remove("open");
+  });
+
+  var toastContainerEl = document.getElementById("toastContainer");
+  var TOAST_ICONS = { level:"⭐", diamond:"💎", mine:"⛏️", rebirth:"♻️", info:"ℹ️", achievement:"🏆" };
+  var TOAST_MAX_STACK = 3;
+
+  function showToast(msg, type){
+    var icon = TOAST_ICONS[type] || TOAST_ICONS.info;
+    var item = document.createElement("div");
+    item.className = "toast-item";
+    item.innerHTML = '<span class="toast-icon">' + icon + '</span><span class="toast-text">' + msg + '</span>';
+    toastContainerEl.appendChild(item);
+
+    while(toastContainerEl.children.length > TOAST_MAX_STACK){
+      toastContainerEl.removeChild(toastContainerEl.firstElementChild);
+    }
+
+    requestAnimationFrame(function(){ item.classList.add("show"); });
+
+    setTimeout(function(){
+      item.classList.remove("show");
+      item.classList.add("hide");
+      setTimeout(function(){ item.remove(); }, 220);
+    }, 2600);
+  }
+
+  function renderStats(){
+    creditsEl.textContent = formatNumber(state.credits);
+    cpsEl.textContent = formatCps(getEffectiveCps()) + " kg/s";
+    diamondsEl.textContent = formatNumber(state.diamonds);
+
+    var needed = xpForNextLevel(state.level);
+    levelBadgeEl.textContent = "LVL " + state.level;
+    xpBarFillEl.style.width = Math.min(100, (state.xp / needed) * 100) + "%";
+    xpTextEl.textContent = formatNumber(state.xp) + " / " + formatNumber(needed) + " XP";
+  }
+
+  function renderShop(){
+    shopPanel.innerHTML = "";
+    var mine = getActiveMine();
+
+    GENERATORS.forEach(function(g){
+      if(g.mine !== mine.id) return;
+
+      var qty = resolveBuyQty(g);
+      var displayQty = qty > 0 ? qty : 1;
+      var item = document.createElement("div");
+      var cost = costForQuantity(g, displayQty);
+      var affordable = qty > 0 && state.credits >= costForQuantity(g, qty);
+      var unitOutput = g.baseCps * mine.baseValue;
+      item.className = "shop-item" + (affordable ? " affordable" : "");
+      item.setAttribute("data-gen-id", g.id);
+
+      item.innerHTML =
+        '<div class="shop-icon"><img src="' + g.icon + '" alt=""></div>' +
+        '<div class="shop-info">' +
+          '<div class="shop-name">' + generatorName(g) + (displayQty > 1 ? ' <span class="qty-tag">×' + displayQty + '</span>' : '') + '</div>' +
+          '<div class="shop-sub">' + uiFmt("perUnit", { val: formatNumber(unitOutput) }) + '</div>' +
+        '</div>' +
+        '<div class="shop-meta">' +
+          '<div class="shop-cost">' + formatNumber(cost) + '</div>' +
+          '<div class="shop-count">' + uiFmt("owned", { n: state.counts[g.id] }) + '</div>' +
+        '</div>';
+
+      item.addEventListener("click", function(){ buyGenerator(g, resolveBuyQty(g)); });
+      shopPanel.appendChild(item);
+    });
+  }
+
+  function buyGenerator(g, qty){
+    qty = qty || 1;
+    if(qty <= 0) return;
+    var cost = costForQuantity(g, qty);
+    if(state.credits < cost) return;
+    state.credits -= cost;
+    state.counts[g.id] += qty;
+    checkMineMastery();
+    renderStats();
+    renderShop();
+    renderMineSelector();
+    renderMasteryPanel();
+    addXp(g.xpReward * qty);
+    renderStats();
+    save();
+    playPurchaseSound(GENERATOR_SOUND_FAMILY[g.id] || "drill", getGeneratorPitchMultiplier(g));
+    triggerHaptic("LIGHT");
+    var boughtEl = shopPanel.querySelector('[data-gen-id="' + g.id + '"]');
+    if(boughtEl){
+      boughtEl.classList.add("bought-flash");
+      setTimeout(function(){ boughtEl.classList.remove("bought-flash"); }, 320);
+    }
+  }
+
+  var worldTransitionEl = document.getElementById("worldTransition");
+  var worldTransitionBgEl = document.getElementById("worldTransitionBg");
+  var worldTransitionIconEl = document.getElementById("worldTransitionIcon");
+  var worldTransitionTextEl = document.getElementById("worldTransitionText");
+  var worldTransitionTimer = null;
+  var mineDropdownEl = document.getElementById("mineDropdown");
+  var mineDropdownToggleEl = document.getElementById("mineDropdownToggle");
+  var mineDropdownEmojiEl = document.getElementById("mineDropdownEmoji");
+  var mineDropdownLabelEl = document.getElementById("mineDropdownLabel");
+  var mineDropdownListEl = document.getElementById("mineDropdownList");
+
+  mineDropdownToggleEl.addEventListener("click", function(e){
+    e.stopPropagation();
+    mineDropdownEl.classList.toggle("open");
+  });
+
+  var menuToggleBtn = document.getElementById("menuToggleBtn");
+  var menuOverlayEl = document.getElementById("menuOverlay");
+  var menuDropdownListEl = document.getElementById("menuDropdownList");
+  var menuToggleBadgeEl = document.getElementById("menuToggleBadge");
+
+  menuToggleBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    menuOverlayEl.classList.add("open");
+  });
+
+  menuDropdownListEl.addEventListener("click", function(){
+    menuOverlayEl.classList.remove("open");
+  });
+
+  menuOverlayEl.addEventListener("click", function(e){
+    if(e.target === menuOverlayEl){
+      menuOverlayEl.classList.remove("open");
+    }
+  });
+
+  document.addEventListener("click", function(e){
+    if(!mineDropdownEl.contains(e.target)){
+      mineDropdownEl.classList.remove("open");
+    }
+  });
+
+  // ---------- Sound (Web Audio Synth, keine externen Audiodateien) ----------
+  var audioCtx = null;
+  function getAudioCtx(){
+    if(!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      audioCtx = new AC();
+    }
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTone(freq, startTime, duration, type, peakGain){
+    var ctx = getAudioCtx();
+    if(!ctx) return;
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, startTime);
+    gain.gain.linearRampToValueAtTime(peakGain || 0.18, startTime + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  }
+
+  function playSound(kind){
+    if(!state.soundEnabled) return;
+    var ctx = getAudioCtx();
+    if(!ctx) return;
+    var now = ctx.currentTime;
+    if(kind === "level"){
+      playTone(660, now, 0.14, "triangle", 0.16);
+      playTone(880, now + 0.09, 0.18, "triangle", 0.16);
+      playTone(1320, now + 0.18, 0.22, "triangle", 0.14);
+    } else if(kind === "diamond"){
+      playTone(1046, now, 0.1, "sine", 0.15);
+      playTone(1568, now + 0.06, 0.16, "sine", 0.13);
+    } else if(kind === "rebirth"){
+      playTone(392, now, 0.16, "sawtooth", 0.12);
+      playTone(523, now + 0.12, 0.16, "sawtooth", 0.12);
+      playTone(659, now + 0.24, 0.16, "sawtooth", 0.12);
+      playTone(880, now + 0.36, 0.3, "sawtooth", 0.14);
+    } else if(kind === "click"){
+      // Bewusst sehr kurz/leise, da bei schnellem Combo-Klicken mehrere pro
+      // Sekunde ausgeloest werden - sonst wird's schnell matschig/nervig.
+      playNoiseBurst(now, 0.035, 2200, "bandpass", 0.07);
+      playTone(190, now, 0.03, "triangle", 0.05);
+    }
+  }
+
+  // Kurzer, prozedural erzeugter Rauschimpuls (Buffer aus Zufallssamples mit
+  // eingebackener Decay-Huelle) fuer perkussive/scharrende Kauf-Sounds -
+  // Oszillatoren allein klingen zu "sauber" fuer Schaufel/Hammer/Sieb etc.
+  function playNoiseBurst(startTime, duration, filterFreq, filterType, peakGain){
+    var ctx = getAudioCtx();
+    if(!ctx) return;
+    var bufferSize = Math.max(1, Math.floor(ctx.sampleRate * duration));
+    var buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    var data = buffer.getChannelData(0);
+    for(var i = 0; i < bufferSize; i++){
+      data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+    }
+    var src = ctx.createBufferSource();
+    src.buffer = buffer;
+    var filter = ctx.createBiquadFilter();
+    filter.type = filterType || "lowpass";
+    filter.frequency.value = filterFreq || 1000;
+    var gain = ctx.createGain();
+    gain.gain.value = peakGain || 0.2;
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(startTime);
+  }
+
+  // Jede Generator-"Familie" bekommt einen thematisch passenden, rein
+  // synthetischen Sound (kein Audio-Asset) - z.B. Bohrer/Spitzhacke = Drill-
+  // Sirren, Schaufel = dumpfer Rauschimpuls, Handelsposten = Kasse/Bling.
+  // Tonhoehen-Variante pro Generator: kombiniert Mine (weiter hinten = hoehere
+  // Basis-Tonlage) und Stufe (1-3 innerhalb der Mine), damit sich nicht alle
+  // Generatoren derselben Klangfamilie exakt gleich anhoeren, sondern sich
+  // spuerbar voneinander und mit dem Spielfortschritt unterscheiden.
+  function getGeneratorPitchMultiplier(g){
+    var idx = mineIndex(g.mine);
+    var tierNum = parseInt(g.id.charAt(g.id.length - 1), 10) || 1;
+    var mineFactor = 1 + (idx / Math.max(1, MINES.length - 1)) * 0.6;
+    var tierFactor = 1 + (tierNum - 1) * 0.14;
+    return mineFactor * tierFactor;
+  }
+
+  function playPurchaseSound(family, pitchMult){
+    if(!state.soundEnabled) return;
+    var ctx = getAudioCtx();
+    if(!ctx) return;
+    pitchMult = pitchMult || 1;
+    var now = ctx.currentTime;
+    switch(family){
+      case "dig":
+        playNoiseBurst(now, 0.16, 700 * pitchMult, "lowpass", 0.22);
+        playTone(110 * pitchMult, now, 0.14, "sine", 0.12);
+        break;
+      case "cart":
+        playNoiseBurst(now, 0.05, 2500 * pitchMult, "highpass", 0.15);
+        playNoiseBurst(now + 0.08, 0.05, 2500 * pitchMult, "highpass", 0.15);
+        playNoiseBurst(now + 0.16, 0.05, 2500 * pitchMult, "highpass", 0.15);
+        break;
+      case "crew":
+        playTone(90 * pitchMult, now, 0.1, "sine", 0.14);
+        playTone(100 * pitchMult, now + 0.09, 0.1, "sine", 0.12);
+        break;
+      case "chisel":
+        playNoiseBurst(now, 0.05, 3500 * pitchMult, "highpass", 0.18);
+        playTone(1800 * pitchMult, now, 0.06, "square", 0.08);
+        break;
+      case "sieve":
+        playNoiseBurst(now, 0.26, 1200 * pitchMult, "bandpass", 0.16);
+        break;
+      case "craft":
+        playTone(300 * pitchMult, now, 0.08, "sawtooth", 0.1);
+        playTone(500 * pitchMult, now + 0.06, 0.1, "sawtooth", 0.1);
+        playTone(350 * pitchMult, now + 0.14, 0.08, "sawtooth", 0.08);
+        break;
+      case "forge":
+        playTone(520 * pitchMult, now, 0.35, "triangle", 0.14);
+        playTone(1040 * pitchMult, now + 0.01, 0.25, "sine", 0.08);
+        break;
+      case "drill":
+        playTone(220 * pitchMult, now, 0.05, "sawtooth", 0.1);
+        playTone(260 * pitchMult, now + 0.04, 0.05, "sawtooth", 0.1);
+        playTone(300 * pitchMult, now + 0.08, 0.05, "sawtooth", 0.1);
+        playTone(240 * pitchMult, now + 0.12, 0.06, "sawtooth", 0.1);
+        break;
+      case "electric":
+        playTone(600 * pitchMult, now, 0.05, "square", 0.09);
+        playTone(900 * pitchMult, now + 0.05, 0.06, "square", 0.09);
+        break;
+      case "mystic":
+        playTone(700 * pitchMult, now, 0.05, "sine", 0.1);
+        playTone(1200 * pitchMult, now + 0.05, 0.05, "sine", 0.1);
+        playTone(500 * pitchMult, now + 0.1, 0.2, "sine", 0.08);
+        break;
+      case "trade":
+        playTone(1046 * pitchMult, now, 0.12, "triangle", 0.14);
+        playTone(1568 * pitchMult, now + 0.08, 0.2, "triangle", 0.14);
+        break;
+      case "crystal":
+        playTone(1400 * pitchMult, now, 0.1, "sine", 0.12);
+        playTone(1866 * pitchMult, now + 0.05, 0.14, "sine", 0.1);
+        playTone(2400 * pitchMult, now + 0.1, 0.16, "sine", 0.08);
+        break;
+      case "explosion":
+        playNoiseBurst(now, 0.3, 400 * pitchMult, "lowpass", 0.28);
+        playTone(70 * pitchMult, now, 0.3, "sine", 0.18);
+        break;
+      default:
+        playTone(440 * pitchMult, now, 0.08, "triangle", 0.12);
+    }
+  }
+
+  // Ordnet jedem der 75 Generatoren (25 Minen x 3 Stufen) eine Sound-Familie
+  // zu, passend zum Werkzeug/Thema im Namen (siehe MINE_GENERATOR_NAMES).
+  var GENERATOR_SOUND_FAMILY = {
+    dirt_gen1:"dig", dirt_gen2:"cart", dirt_gen3:"crew", dirt_gen4:"craft",
+    gravel_gen1:"dig", gravel_gen2:"sieve", gravel_gen3:"cart", gravel_gen4:"craft",
+    stone_gen1:"chisel", stone_gen2:"chisel", stone_gen3:"crew", stone_gen4:"craft",
+    sand_gen1:"dig", sand_gen2:"sieve", sand_gen3:"dig", sand_gen4:"sieve",
+    clay_gen1:"dig", clay_gen2:"craft", clay_gen3:"forge", clay_gen4:"forge",
+    granite_gen1:"chisel", granite_gen2:"craft", granite_gen3:"crew", granite_gen4:"craft",
+    coal_gen1:"drill", coal_gen2:"cart", coal_gen3:"crew", coal_gen4:"crew",
+    copper_gen1:"drill", copper_gen2:"sieve", copper_gen3:"crew", copper_gen4:"forge",
+    iron_gen1:"drill", iron_gen2:"drill", iron_gen3:"crew", iron_gen4:"forge",
+    redstone_gen1:"drill", redstone_gen2:"electric", redstone_gen3:"electric", redstone_gen4:"electric",
+    lapis_gen1:"drill", lapis_gen2:"mystic", lapis_gen3:"sieve", lapis_gen4:"craft",
+    gold_gen1:"sieve", gold_gen2:"trade", gold_gen3:"forge", gold_gen4:"trade",
+    amethyst_gen1:"crystal", amethyst_gen2:"drill", amethyst_gen3:"crystal", amethyst_gen4:"crystal",
+    emerald_gen1:"trade", emerald_gen2:"craft", emerald_gen3:"crystal", emerald_gen4:"trade",
+    diamond_gen1:"drill", diamond_gen2:"explosion", diamond_gen3:"crystal", diamond_gen4:"trade",
+    netherrack_gen1:"drill", netherrack_gen2:"sieve", netherrack_gen3:"crew", netherrack_gen4:"sieve",
+    quartz_gen1:"crystal", quartz_gen2:"crystal", quartz_gen3:"trade", quartz_gen4:"crystal",
+    glowstone_gen1:"chisel", glowstone_gen2:"electric", glowstone_gen3:"electric", glowstone_gen4:"electric",
+    nethergold_gen1:"drill", nethergold_gen2:"trade", nethergold_gen3:"forge", nethergold_gen4:"trade",
+    blackstone_gen1:"chisel", blackstone_gen2:"drill", blackstone_gen3:"crew", blackstone_gen4:"crew",
+    magma_gen1:"dig", magma_gen2:"dig", magma_gen3:"electric", magma_gen4:"drill",
+    obsidian_gen1:"drill", obsidian_gen2:"mystic", obsidian_gen3:"explosion", obsidian_gen4:"mystic",
+    enderpearl_gen1:"mystic", enderpearl_gen2:"mystic", enderpearl_gen3:"mystic", enderpearl_gen4:"mystic",
+    chorus_gen1:"crystal", chorus_gen2:"mystic", chorus_gen3:"crystal", chorus_gen4:"crystal",
+    netherite_gen1:"sieve", netherite_gen2:"forge", netherite_gen3:"forge", netherite_gen4:"forge"
+  };
+
+  // ---------- Haptik (Capacitor Haptics, mit No-Op-Fallback im Browser) ----------
+  function getHapticsPlugin(){
+    return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics) || null;
+  }
+
+  function triggerHaptic(style){
+    if(!state.hapticsEnabled) return;
+    var haptics = getHapticsPlugin();
+    if(haptics){
+      haptics.impact({ style: style || "LIGHT" }).catch(function(){});
+    } else if(navigator.vibrate){
+      navigator.vibrate(style === "HEAVY" ? 40 : (style === "MEDIUM" ? 20 : 10));
+    }
+  }
+
+  // ---------- Einstellungen ----------
+  var settingsToggleBtn = document.getElementById("settingsToggleBtn");
+  var settingsOverlayEl = document.getElementById("settingsOverlay");
+  var settingsCloseBtn = document.getElementById("settingsCloseBtn");
+  var soundToggleBtn = document.getElementById("soundToggleBtn");
+  var hapticsToggleBtn = document.getElementById("hapticsToggleBtn");
+  var languageButtonsEl = document.getElementById("languageButtons");
+
+  function renderSettings(){
+    soundToggleBtn.classList.toggle("on", state.soundEnabled);
+    soundToggleBtn.setAttribute("aria-checked", state.soundEnabled);
+    hapticsToggleBtn.classList.toggle("on", state.hapticsEnabled);
+    hapticsToggleBtn.setAttribute("aria-checked", state.hapticsEnabled);
+    renderLanguageButtons();
+  }
+
+  function renderLanguageButtons(){
+    languageButtonsEl.innerHTML = "";
+    LANGUAGES.forEach(function(lang){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "qty-btn" + (state.language === lang ? " active" : "");
+      btn.textContent = LANGUAGE_NAMES[lang];
+      btn.addEventListener("click", function(){ applyLanguage(lang); });
+      languageButtonsEl.appendChild(btn);
+    });
+  }
+
+  // Setzt alle statisch im HTML stehenden (nicht ueber renderX() erzeugten)
+  // Texte auf die aktuelle Sprache - einmal beim Start, danach jedes Mal wenn
+  // die Sprache gewechselt wird.
+  function applyStaticTranslations(){
+    settingsToggleBtn.title = ui("settings");
+    document.getElementById("menuToggleBtn").title = ui("menu");
+    document.getElementById("settingsTitle").textContent = "⚙️ " + ui("settings");
+    document.getElementById("soundLabel").textContent = "🔊 " + ui("sound");
+    document.getElementById("hapticsLabel").textContent = "📳 " + ui("haptics");
+    document.getElementById("languageLabel").textContent = "🌐 " + ui("language");
+    settingsCloseBtn.textContent = ui("done");
+    document.getElementById("creditsLabel").textContent = ui("creditsLabel");
+    clickBtn.setAttribute("aria-label", ui("drillAria"));
+    document.getElementById("rushHourBanner").textContent = ui("rushHourBanner");
+    document.getElementById("shopToolbarLabel").textContent = ui("buy");
+    document.getElementById("qtyMaxBtn").textContent = ui("max");
+    document.getElementById("rebirthConfirmTitle").textContent = "♻️ " + ui("rebirthConfirmTitle");
+    rebirthConfirmCancelBtn.textContent = ui("cancel");
+    rebirthConfirmOkBtn.textContent = ui("beReborn");
+    document.getElementById("farmSummaryKgLabel").textContent = ui("oreMinedLabel");
+    document.getElementById("farmSummaryXpLabel").textContent = ui("xpGainedLabel");
+    document.getElementById("farmSummaryDiamondsLabel").textContent = ui("diamondsFoundLabel");
+    farmSummaryOkBtn.textContent = ui("ok");
+    document.getElementById("openShopBtn").querySelector(".menu-tile-name").textContent = ui("tabShop");
+    document.getElementById("openMultiplierBtn").querySelector(".menu-tile-name").textContent = ui("tabMultiplier");
+    document.getElementById("openPremiumBtn").querySelector(".menu-tile-name").textContent = ui("tabPremium");
+    document.getElementById("openRebirthBtn").querySelector(".menu-tile-name").textContent = ui("tabRebirth");
+    document.getElementById("openMasteryBtn").querySelector(".menu-tile-name").textContent = ui("tabMastery");
+    document.getElementById("openStatsBtn").querySelector(".menu-tile-name").textContent = ui("tabStats");
+    document.getElementById("openAchievementsBtn").querySelector(".menu-tile-name").textContent = ui("tabAchievements");
+    renderLanguageButtons();
+  }
+
+  function applyLanguage(lang){
+    if(LANGUAGES.indexOf(lang) === -1 || lang === state.language) return;
+    state.language = lang;
+    applyStaticTranslations();
+    renderStats();
+    renderMineSelector();
+    renderShop();
+    renderMultiplier();
+    renderPremium();
+    renderRebirth();
+    renderMasteryPanel();
+    renderStatsPanel();
+    renderAchievements();
+    if(modalOverlay.classList.contains("open")){
+      modalTitle.textContent = ui(modalTitleKeys[currentTab]);
+    }
+    save();
+  }
+
+  settingsToggleBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    renderSettings();
+    settingsOverlayEl.classList.add("open");
+  });
+  settingsCloseBtn.addEventListener("click", function(){
+    settingsOverlayEl.classList.remove("open");
+  });
+  settingsOverlayEl.addEventListener("click", function(e){
+    if(e.target === settingsOverlayEl){
+      settingsOverlayEl.classList.remove("open");
+    }
+  });
+  soundToggleBtn.addEventListener("click", function(){
+    state.soundEnabled = !state.soundEnabled;
+    renderSettings();
+    save();
+    if(state.soundEnabled) playSound("diamond");
+  });
+  hapticsToggleBtn.addEventListener("click", function(){
+    state.hapticsEnabled = !state.hapticsEnabled;
+    renderSettings();
+    save();
+    if(state.hapticsEnabled) triggerHaptic("LIGHT");
+  });
+
+  // ---------- Rush Hour: zufaelliges, kurzes Foerder-Frenzy ----------
+  var RUSH_HOUR_DURATION_MS = 60000;
+  var RUSH_HOUR_MIN_DELAY_MS = 4 * 60000;
+  var RUSH_HOUR_MAX_DELAY_MS = 9 * 60000;
+  var RUSH_HOUR_CPS_MULT = 3;
+  var RUSH_HOUR_XP_MULT = 2;
+  var RUSH_HOUR_DIAMOND_MULT = 1.1;
+
+  var rushHourActive = false;
+  var rushHourBarEl = document.getElementById("rushHourBar");
+  var rushHourBarFillEl = document.getElementById("rushHourBarFill");
+  var rushHourBannerEl = document.getElementById("rushHourBanner");
+
+  function getRushHourCpsMultiplier(){
+    return rushHourActive ? RUSH_HOUR_CPS_MULT : 1;
+  }
+  function getRushHourXpMultiplier(){
+    return rushHourActive ? RUSH_HOUR_XP_MULT : 1;
+  }
+  function getRushHourDiamondMultiplier(){
+    return rushHourActive ? RUSH_HOUR_DIAMOND_MULT : 1;
+  }
+
+  // Zeitstempel-basiert statt setTimeout: WKWebView pausiert JS im
+  // Hintergrund komplett, ein setTimeout wuerde bei jedem Minimieren der App
+  // effektiv einfrieren (und bei jedem Neuladen ganz zurueckgesetzt) - dadurch
+  // kam Rush Hour in der Praxis kaum je zustande. state.nextRushHourAt wird
+  // stattdessen gespeichert und bei jedem Tick + App-Resume gegen die echte
+  // Uhrzeit geprueft, das uebersteht Hintergrund-Pausen und Neustarts.
+  function scheduleNextRushHour(){
+    var delay = (RUSH_HOUR_MIN_DELAY_MS + Math.random() * (RUSH_HOUR_MAX_DELAY_MS - RUSH_HOUR_MIN_DELAY_MS)) * getRushHourDelayMultiplier();
+    state.nextRushHourAt = Date.now() + delay;
+  }
+
+  function checkRushHourSchedule(){
+    if(!state.nextRushHourAt){
+      scheduleNextRushHour();
+      return;
+    }
+    if(!rushHourActive && Date.now() >= state.nextRushHourAt){
+      startRushHour();
+    } else if(rushHourActive && Date.now() >= state.rushHourEndsAt){
+      endRushHour();
+    }
+  }
+
+  function updateRushHourBarFill(){
+    var remaining = Math.max(0, state.rushHourEndsAt - Date.now());
+    var elapsedFraction = 1 - (remaining / RUSH_HOUR_DURATION_MS);
+    rushHourBarFillEl.style.transition = "none";
+    rushHourBarFillEl.style.height = (elapsedFraction * 100) + "%";
+    // Reflow erzwingen, damit der Uebergang wirklich vom neuen Startwert aus
+    // beginnt statt vom vorherigen Endzustand aus zu ueberspringen.
+    void rushHourBarFillEl.offsetHeight;
+    rushHourBarFillEl.style.transition = "height " + (remaining / 1000) + "s linear";
+    rushHourBarFillEl.style.height = "100%";
+  }
+
+  function positionRushHourBanner(){
+    // Dynamisch statt per geratenem CSS-Fixwert positioniert: haengt sich
+    // direkt an die tatsaechliche, gerade gerenderte Position der
+    // Minen-Auswahl - so passt es auf jedem Geraet/Sicherheitsbereich, statt
+    // bei jedem Geraet neu per Hand nachjustiert werden zu muessen.
+    var rect = mineDropdownEl.getBoundingClientRect();
+    rushHourBannerEl.style.top = (rect.bottom + 24) + "px";
+  }
+
+  // Wenn die Minen-Auswahl aufgeklappt ist, wuerde das Banner (fixe Position,
+  // einmalig unterhalb des GESCHLOSSENEN Dropdowns berechnet) von der dann viel
+  // groesseren, aufgeklappten Liste ueberdeckt/durchkreuzt werden. Statt bei
+  // jedem Oeffnen/Schliessen-Handler einzeln gegenzusteuern, einfach per
+  // MutationObserver auf die open-Klasse reagieren: Banner ausblenden solange
+  // die Liste offen ist, beim Schliessen neu positionieren und wieder zeigen.
+  new MutationObserver(function(){
+    if(!rushHourActive) return;
+    if(mineDropdownEl.classList.contains("open")){
+      rushHourBannerEl.classList.remove("active");
+    } else {
+      positionRushHourBanner();
+      rushHourBannerEl.classList.add("active");
+    }
+  }).observe(mineDropdownEl, { attributes:true, attributeFilter:["class"] });
+
+  function startRushHour(){
+    rushHourActive = true;
+    state.rushHourEndsAt = Date.now() + RUSH_HOUR_DURATION_MS;
+    document.body.classList.add("rush-hour-active");
+    rushHourBarEl.classList.add("active");
+    positionRushHourBanner();
+    rushHourBannerEl.classList.add("active");
+    updateRushHourBarFill();
+    showToast(ui("toastRushHour"), "achievement");
+    playSound("rebirth");
+    triggerHaptic("HEAVY");
+    save();
+  }
+
+  function endRushHour(){
+    rushHourActive = false;
+    state.rushHourEndsAt = 0;
+    document.body.classList.remove("rush-hour-active");
+    rushHourBarEl.classList.remove("active");
+    rushHourBannerEl.classList.remove("active");
+    scheduleNextRushHour();
+    save();
+  }
+
+  function switchMine(mineId){
+    var mine = null;
+    MINES.forEach(function(m){ if(m.id === mineId) mine = m; });
+    if(!mine || mine.id === state.activeMine) return;
+
+    state.activeMine = mineId;
+    setActiveMineVisual(mineId);
+
+    var oreUrl = "assets/ore-" + mineId + ".png";
+    worldTransitionBgEl.style.backgroundImage = "url(" + oreUrl + ")";
+    worldTransitionIconEl.src = oreUrl;
+    worldTransitionTextEl.textContent = uiFmt("enteringMine", { mine: mineName(mine).toUpperCase() });
+
+    clearTimeout(worldTransitionTimer);
+    worldTransitionEl.classList.remove("active");
+    void worldTransitionEl.offsetWidth; // reflow, damit die CSS-Animationen bei schnellem Minenwechsel neu starten
+    worldTransitionEl.classList.add("active");
+    worldTransitionTimer = setTimeout(function(){
+      worldTransitionEl.classList.remove("active");
+    }, 900);
+
+    renderStats();
+    renderShop();
+    renderMineSelector();
+    save();
+  }
+
+  function unlockMine(mine){
+    if(state.level < mine.requiredLevel){
+      showToast(uiFmt("toastMineLevelNeeded", { lvl: mine.requiredLevel, cur: state.level }));
+      return;
+    }
+    var unlockCost = getMineUnlockCost(mine);
+    if(state.credits < unlockCost){
+      showToast(uiFmt("toastMineNotEnoughOre", { cost: formatNumber(unlockCost) }));
+      return;
+    }
+    state.credits -= unlockCost;
+    state.unlockedMines[mine.id] = true;
+    noteMineReached(mine.id);
+    showToast(uiFmt("toastMineUnlocked", { mine: mineName(mine) }), "mine");
+    renderStats();
+    renderMineSelector();
+    renderRebirth();
+    renderMasteryPanel();
+    switchMine(mine.id);
+    save();
+  }
+
+  function oreTextureImg(mineId){
+    return '<img src="assets/ore-' + mineId + '.png" alt="">';
+  }
+
+  function renderMineSelector(){
+    var active = getActiveMine();
+    mineDropdownEmojiEl.innerHTML = oreTextureImg(active.id);
+    mineDropdownLabelEl.textContent = (state.masteredMines[active.id] ? "⭐ " : "") + mineName(active);
+
+    mineDropdownListEl.innerHTML = "";
+    MINES.forEach(function(mine){
+      var unlocked = state.unlockedMines[mine.id];
+      var isActive = mine.id === state.activeMine;
+      var mastered = !!state.masteredMines[mine.id];
+      var el = document.createElement("div");
+      el.className = "mine-option" + (isActive ? " active" : "") + (!unlocked ? " locked" : "");
+
+      var metaHtml;
+      if(unlocked){
+        var progressLabel = mastered ? ("⭐ " + ui("mastered")) : "";
+        metaHtml = isActive ? (ui("active") + (progressLabel ? " · " + progressLabel : "")) : progressLabel;
+      } else {
+        metaHtml = "🔒 Lvl " + mine.requiredLevel + " · " + formatNumber(getMineUnlockCost(mine)) + " kg";
+      }
+
+      el.innerHTML =
+        '<span class="mine-option-emoji">' + oreTextureImg(mine.id) + '</span>' +
+        '<span class="mine-option-name">' + (mastered ? "⭐ " : "") + mineName(mine) + '</span>' +
+        '<span class="mine-option-meta">' + metaHtml + '</span>';
+
+      el.addEventListener("click", function(){
+        mineDropdownEl.classList.remove("open");
+        if(unlocked){
+          switchMine(mine.id);
+        } else {
+          unlockMine(mine);
+        }
+      });
+
+      mineDropdownListEl.appendChild(el);
+    });
+  }
+
+  function renderMultiplier(){
+    multiplierPanel.innerHTML = "";
+    MULTIPLIERS.forEach(function(m){
+      var cost = costForMultiplier(m);
+      var level = state.multiplierLevels[m.id];
+      var affordable = state.diamonds >= cost;
+
+      var item = document.createElement("div");
+      item.className = "shop-item" + (affordable ? " affordable" : "");
+
+      item.innerHTML =
+        '<div class="shop-icon"><img src="' + m.icon + '" alt=""></div>' +
+        '<div class="shop-info">' +
+          '<div class="shop-name">' + multiplierName(m) + '</div>' +
+          '<div class="shop-sub">' + multiplierSub(m) + ' · Level ' + level + '</div>' +
+        '</div>' +
+        '<div class="shop-meta">' +
+          '<div class="shop-cost">💎 ' + formatNumber(cost) + '</div>' +
+          '<div class="shop-count">Lvl ' + level + '</div>' +
+        '</div>';
+
+      item.addEventListener("click", function(){ buyMultiplier(m); });
+      multiplierPanel.appendChild(item);
+    });
+  }
+
+  function buyMultiplier(m){
+    var cost = costForMultiplier(m);
+    if(state.diamonds < cost) return;
+    state.diamonds -= cost;
+    state.multiplierLevels[m.id] += 1;
+    showToast(uiFmt("toastLeveledItem", { name: multiplierName(m), level: state.multiplierLevels[m.id] }));
+    renderStats();
+    renderMultiplier();
+    save();
+  }
+
+  var PRODUCT_IDS = {
+    removeAds: "com.leon.erztycoon.removeads",
+    extendOffline: "com.leon.erztycoon.extendoffline",
+    timeWarp: "com.leon.erztycoon.timewarp"
+  };
+  var FALLBACK_PRICES = { removeAds:"3,99 €", extendOffline:"1,99 €", timeWarp:"0,99 €" };
+  var storeKitPrices = {};
+  var purchaseInFlight = false;
+
+  function getStoreKitPlugin(){
+    return (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() &&
+      window.Capacitor.Plugins && window.Capacitor.Plugins.StoreKitPlugin) || null;
+  }
+
+  function loadStoreKitPrices(){
+    var sk = getStoreKitPlugin();
+    if(!sk) return;
+    sk.getProducts({ productIds: [PRODUCT_IDS.removeAds, PRODUCT_IDS.extendOffline, PRODUCT_IDS.timeWarp] }).then(function(res){
+      (res.products || []).forEach(function(p){ storeKitPrices[p.id] = p.displayPrice; });
+      renderPremium();
+    }).catch(function(){ /* keep fallback prices */ });
+  }
+
+  function syncPremiumEntitlement(){
+    var sk = getStoreKitPlugin();
+    if(!sk) return;
+    sk.isEntitled({ productId: PRODUCT_IDS.removeAds }).then(function(res){
+      if(res && res.entitled && !state.premium){
+        state.premium = true;
+        renderPremium();
+        save();
+      }
+    }).catch(function(){});
+  }
+
+  function purchaseProduct(productId, onGranted){
+    if(purchaseInFlight) return;
+    var sk = getStoreKitPlugin();
+    if(!sk){
+      onGranted(); // Web-Vorschau ohne StoreKit: Kauf simulieren, damit sich das Feature weiter testen lässt
+      return;
+    }
+    purchaseInFlight = true;
+    sk.purchase({ productId: productId }).then(function(res){
+      purchaseInFlight = false;
+      if(res && res.status === "success"){
+        onGranted();
+      } else if(res && res.status === "pending"){
+        showToast(ui("toastPurchasePending"), "info");
+      }
+    }).catch(function(){
+      purchaseInFlight = false;
+      showToast(ui("toastPurchaseFailed"), "info");
+    });
+  }
+
+  function renderPremium(){
+    premiumPanel.innerHTML = "";
+    document.getElementById("openPremiumBtn").classList.toggle("premium-active", state.premium);
+
+    var items = [
+      {
+        key:"removeAds",
+        name:ui("premiumRemoveAdsName"),
+        sub: state.premium ? ui("premiumActiveSub") : ui("premiumRemoveAdsSub"),
+        price: storeKitPrices[PRODUCT_IDS.removeAds] || FALLBACK_PRICES.removeAds,
+        disabled: state.premium,
+        action: function(){
+          purchaseProduct(PRODUCT_IDS.removeAds, function(){
+            state.premium = true;
+            showToast(ui("toastPremiumActivated"));
+            renderPremium();
+            save();
+          });
+        }
+      },
+      {
+        key:"extendOffline",
+        name:ui("premiumExtendOfflineName"),
+        sub: uiFmt("premiumExtendOfflineSub", { n: state.offlineCapHours }),
+        price: storeKitPrices[PRODUCT_IDS.extendOffline] || FALLBACK_PRICES.extendOffline,
+        disabled:false,
+        action: function(){
+          purchaseProduct(PRODUCT_IDS.extendOffline, function(){
+            state.offlineCapHours += 4;
+            showToast(uiFmt("toastOfflineCapIncreased", { n: state.offlineCapHours }));
+            renderPremium();
+            save();
+          });
+        }
+      },
+      {
+        key:"timeWarp",
+        name:ui("premiumTimeWarpName"),
+        sub:ui("premiumTimeWarpSub"),
+        price: storeKitPrices[PRODUCT_IDS.timeWarp] || FALLBACK_PRICES.timeWarp,
+        disabled:false,
+        action: function(){
+          purchaseProduct(PRODUCT_IDS.timeWarp, function(){
+            var diamondsBefore = state.diamonds;
+            var bonus = getTotalCps() * 3600 * 12;
+            addCredits(bonus);
+            var xpGained = passiveXpForDuration(getTotalCps(), 3600 * 12);
+            addXp(xpGained);
+            renderStats();
+            renderPremium();
+            save();
+            showFarmSummary(ui("premiumTimeWarpTitle"), bonus, xpGained, state.diamonds - diamondsBefore);
+          });
+        }
+      }
+    ];
+
+    items.forEach(function(it){
+      var el = document.createElement("div");
+      el.className = "premium-item" + (it.disabled ? " disabled" : "");
+      el.innerHTML =
+        '<div>' +
+          '<div class="premium-name">' + it.name + (it.key === "removeAds" && state.premium ? '<span class="premium-badge">' + ui("premiumActiveBadge") + '</span>' : '') + '</div>' +
+          '<div class="premium-sub">' + it.sub + '</div>' +
+        '</div>' +
+        '<div class="premium-price">' + it.price + '</div>';
+
+      if(!it.disabled){
+        el.addEventListener("click", it.action);
+      }
+      premiumPanel.appendChild(el);
+    });
+
+    var restoreRow = document.createElement("div");
+    restoreRow.className = "premium-restore";
+    restoreRow.textContent = ui("restorePurchases");
+    restoreRow.addEventListener("click", function(){
+      var sk = getStoreKitPlugin();
+      if(!sk){
+        showToast(ui("toastDeviceOnly"), "info");
+        return;
+      }
+      sk.restorePurchases().then(function(res){
+        var ents = (res && res.entitlements) || [];
+        if(ents.indexOf(PRODUCT_IDS.removeAds) !== -1){
+          state.premium = true;
+          save();
+        }
+        renderPremium();
+        showToast(ui("toastRestored"), "info");
+      }).catch(function(){
+        showToast(ui("toastRestoreFailed"), "info");
+      });
+    });
+    premiumPanel.appendChild(restoreRow);
+  }
+
+  function renderRebirth(){
+    rebirthPanel.innerHTML = "";
+    var unlocked = state.unlockedMines.netherite;
+    document.getElementById("openRebirthBtn").classList.toggle("premium-active", unlocked);
+    menuToggleBadgeEl.classList.toggle("visible", unlocked);
+
+    var card = document.createElement("div");
+    card.className = "rebirth-card";
+
+    if(!unlocked){
+      card.innerHTML =
+        '<div class="rebirth-title">' + ui("rebirthLockedTitle") + '</div>' +
+        '<div class="rebirth-sub">' + ui("rebirthLockedSub") + '</div>';
+    } else {
+      var coresPreview = coresForRebirth();
+      card.innerHTML =
+        '<div class="rebirth-title">' + ui("rebirthReadyTitle") + '</div>' +
+        '<div class="rebirth-sub">' + uiFmt("rebirthReadySub", { n: "<strong>" + coresPreview + "</strong>" }) + '</div>' +
+        '<button class="rebirth-btn" id="rebirthConfirmBtn">' + ui("rebirthReadyBtn") + '</button>';
+    }
+    rebirthPanel.appendChild(card);
+
+    var statsRow = document.createElement("div");
+    statsRow.className = "rebirth-stats";
+    statsRow.innerHTML =
+      '<span>💠 ' + uiFmt("rebirthCoresRow", { n: formatNumber(state.cores) }) + '</span>' +
+      '<span>♻️ ' + uiFmt("rebirthCountRow", { n: state.rebirths }) + '</span>';
+    rebirthPanel.appendChild(statsRow);
+
+    CORE_UPGRADES.forEach(function(u){
+      var level = state.coreUpgrades[u.id];
+      var cost = costForCoreUpgrade(u);
+      var affordable = state.cores >= cost;
+      var item = document.createElement("div");
+      item.className = "shop-item" + (affordable ? " affordable" : "");
+      item.innerHTML =
+        '<div class="shop-info">' +
+          '<div class="shop-name">' + coreUpgradeName(u) + '</div>' +
+          '<div class="shop-sub">' + coreUpgradeSub(u) + ' · ' + ui("stageWord") + ' ' + level + '</div>' +
+        '</div>' +
+        '<div class="shop-meta">' +
+          '<div class="shop-cost">💠 ' + formatNumber(cost) + '</div>' +
+          '<div class="shop-count">' + ui("stageWord") + ' ' + level + '</div>' +
+        '</div>';
+      item.addEventListener("click", function(){ buyCoreUpgrade(u); });
+      rebirthPanel.appendChild(item);
+    });
+
+    var confirmBtn = document.getElementById("rebirthConfirmBtn");
+    if(confirmBtn){
+      confirmBtn.addEventListener("click", requestRebirth);
+    }
+  }
+
+  function buyCoreUpgrade(u){
+    var cost = costForCoreUpgrade(u);
+    if(state.cores < cost) return;
+    state.cores -= cost;
+    state.coreUpgrades[u.id] += 1;
+    showToast(uiFmt("toastLeveledItemStufe", { name: coreUpgradeName(u), level: state.coreUpgrades[u.id] }));
+    renderRebirth();
+    renderStats();
+    renderShop();
+    save();
+  }
+
+  function renderMasteryPanel(){
+    masteryPanel.innerHTML = "";
+    MINES.forEach(function(mine, idx){
+      var unlocked = state.unlockedMines[mine.id];
+      var mastered = !!state.masteredMines[mine.id];
+      var item = document.createElement("div");
+      item.className = "shop-item achievement-item mastery-item" + (mastered ? " unlocked" : "") + (!unlocked ? " locked" : "");
+
+      var subHtml;
+      if(!unlocked){
+        subHtml = '<div class="mastery-tier-row">' + uiFmt("masteryLocked", { lvl: mine.requiredLevel }) + '</div>';
+      } else if(mastered){
+        subHtml = '<div class="mastery-tier-row done">' + uiFmt("masteryMasteredNote", { pct: Math.round((MASTERY_BONUS_PER_MINE - 1) * 100) }) + '</div>';
+      } else {
+        subHtml = getMineMasteryProgress(mine.id).map(function(p){
+          var done = p.count >= p.threshold;
+          return '<div class="mastery-tier-row' + (done ? ' done' : '') + '">' + generatorName(p.gen) +
+            ' <span class="mastery-tier-count">' + Math.min(p.count, p.threshold) + '/' + p.threshold + '</span></div>';
+        }).join("") +
+        '<div class="mastery-tier-row mastery-reward-row">' + uiFmt("masteryRewardPreview", { reward: getMasteryReward(idx), pct: Math.round((MASTERY_BONUS_PER_MINE - 1) * 100) }) + '</div>';
+      }
+
+      item.innerHTML =
+        '<div class="shop-icon">' + oreTextureImg(mine.id) + '</div>' +
+        '<div class="shop-info">' +
+          '<div class="shop-name">' + (mastered ? "⭐ " : "") + mineName(mine) + '</div>' +
+          subHtml +
+        '</div>' +
+        '<div class="shop-meta">' +
+          '<div class="shop-cost">' + (mastered ? "✅" : (unlocked ? "" : "🔒")) + '</div>' +
+        '</div>';
+      masteryPanel.appendChild(item);
+    });
+  }
+
+  var pendingRebirthCores = 0;
+
+  function requestRebirth(){
+    if(!state.unlockedMines.netherite){
+      showToast(ui("toastRebirthLocked"));
+      return;
+    }
+    var coresGained = coresForRebirth();
+    if(coresGained <= 0){
+      showToast(ui("toastRebirthNotEnough"));
+      return;
+    }
+    pendingRebirthCores = coresGained;
+    rebirthConfirmBodyEl.textContent = uiFmt("rebirthConfirmBody", { n: coresGained });
+    rebirthConfirmOverlayEl.classList.add("open");
+  }
+
+  function performRebirth(){
+    var coresGained = pendingRebirthCores;
+    rebirthConfirmOverlayEl.classList.remove("open");
+
+    state.cores += coresGained;
+    state.rebirths += 1;
+
+    state.diamonds = 0;
+    state.xp = 0;
+    state.level = 1;
+    state.totalEarned = 0;
+    state.credits = 0;
+    state.activeMine = "dirt";
+    GENERATORS.forEach(function(g){ state.counts[g.id] = 0; });
+    MULTIPLIERS.forEach(function(m){ state.multiplierLevels[m.id] = 0; });
+    MINES.forEach(function(m){ state.unlockedMines[m.id] = (m.unlockCost === 0); });
+    state.masteredMines = {};
+    addCredits(getCoreStartCredits());
+
+    setActiveMineVisual(state.activeMine);
+    renderStats();
+    renderShop();
+    renderMultiplier();
+    renderMineSelector();
+    renderRebirth();
+    renderStatsPanel();
+    renderMasteryPanel();
+    showToast(uiFmt("toastReborn", { n: coresGained }), "rebirth");
+    playSound("rebirth");
+    triggerHaptic("HEAVY");
+    checkAchievements();
+    save();
+  }
+
+  function renderStatsPanel(){
+    statsPanel.innerHTML = "";
+    var highestMine = MINE_BY_ID[state.highestMineId] || getActiveMine();
+    var rows = [
+      { label:ui("statPlaytime"),        value: formatDuration(state.playtimeMs) },
+      { label:ui("statFirstPlayed"),     value: formatDate(state.firstPlayedAt) },
+      { label:ui("statLifetimeKg"),      value: formatNumber(state.lifetimeKg) + " kg" },
+      { label:ui("statLifetimeClicks"),  value: formatNumber(state.lifetimeClicks) },
+      { label:ui("statLifetimeDiamonds"),value: formatNumber(state.lifetimeDiamonds) },
+      { label:ui("statRebirths"),        value: state.rebirths },
+      { label:ui("statHighestLevel"),    value: state.highestLevel },
+      { label:ui("statFurthestMine"),    value: mineName(highestMine) }
+    ];
+    rows.forEach(function(r){
+      var row = document.createElement("div");
+      row.className = "stat-row";
+      row.innerHTML = '<span class="stat-label">' + r.label + '</span><span class="stat-value">' + r.value + '</span>';
+      statsPanel.appendChild(row);
+    });
+  }
+
+  function formatAchievementValue(value, format){
+    if(format === "kg") return formatNumber(value) + " kg";
+    if(format === "time") return formatDuration(value);
+    return formatNumber(value);
+  }
+
+  function renderAchievements(){
+    achievementsPanel.innerHTML = "";
+    var unlockedCount = ACHIEVEMENTS.filter(function(a){ return state.unlockedAchievements[a.id]; }).length;
+
+    var summary = document.createElement("div");
+    summary.className = "stat-row";
+    summary.innerHTML = '<span class="stat-label">' + ui("achievementsUnlocked") + '</span><span class="stat-value">' + unlockedCount + ' / ' + ACHIEVEMENTS.length + '</span>';
+    achievementsPanel.appendChild(summary);
+
+    ACHIEVEMENTS.forEach(function(a){
+      var unlocked = !!state.unlockedAchievements[a.id];
+      var current = Math.min(a.current(state), a.target);
+      var item = document.createElement("div");
+      item.className = "shop-item achievement-item" + (unlocked ? " unlocked" : "");
+      item.innerHTML =
+        '<div class="shop-info">' +
+          '<div class="shop-name">' + a.icon + ' ' + achievementName(a) + '</div>' +
+          '<div class="shop-sub">' + achievementDesc(a) + (unlocked ? "" : " · " + formatAchievementValue(current, a.format) + " / " + formatAchievementValue(a.target, a.format)) + '</div>' +
+        '</div>' +
+        '<div class="shop-meta">' +
+          '<div class="shop-cost">' + (unlocked ? "✅" : "🔒") + '</div>' +
+          '<div class="shop-count">+' + a.reward + ' 💎</div>' +
+        '</div>';
+      achievementsPanel.appendChild(item);
+    });
+  }
+
+  function checkAchievements(){
+    var grantedAny = false;
+    ACHIEVEMENTS.forEach(function(a){
+      if(state.unlockedAchievements[a.id]) return;
+      if(a.current(state) >= a.target){
+        state.unlockedAchievements[a.id] = true;
+        state.diamonds += a.reward;
+        state.lifetimeDiamonds += a.reward;
+        showToast(uiFmt("toastAchievementUnlocked", { name: achievementName(a), reward: a.reward }), "achievement");
+        playSound("diamond");
+        triggerHaptic("MEDIUM");
+        grantedAny = true;
+      }
+    });
+    if(grantedAny){
+      renderAchievements();
+      renderStats();
+    }
+  }
+
+  function spawnFloatPop(text, isDiamond){
+    var pop = document.createElement("div");
+    pop.className = "float-pop" + (isDiamond ? " diamond" : "");
+    pop.textContent = text;
+    pop.style.left = (isDiamond ? (20 + Math.random() * 20) : (45 + Math.random() * 10)) + "%";
+    clickArea.appendChild(pop);
+    setTimeout(function(){ pop.remove(); }, 800);
+  }
+
+  function updateComboBadge(combo){
+    if(combo > 1.02){
+      comboBadge.textContent = "COMBO ×" + combo.toFixed(1);
+      comboBadge.classList.add("visible");
+    } else {
+      comboBadge.classList.remove("visible");
+    }
+  }
+
+  clickBtn.addEventListener("click", function(){
+    registerComboClick();
+    registerMiningClick();
+    state.lifetimeClicks += 1;
+    var combo = getComboMultiplier();
+    var power = getClickPower() * combo;
+    addCredits(power);
+    clickBtn.classList.add("pressed");
+    setTimeout(function(){ clickBtn.classList.remove("pressed"); }, 90);
+    spawnFloatPop("+" + formatNumber(power));
+    updateComboBadge(combo);
+    triggerHaptic("LIGHT");
+    playSound("click");
+
+    var diamondChance = (DIAMOND_DROP_CHANCE + (state.coreUpgrades.diamondLuck || 0) * 0.002) * getRushHourDiamondMultiplier();
+    if(Math.random() < diamondChance){
+      state.diamonds += 1;
+      state.lifetimeDiamonds += 1;
+      spawnFloatPop("+1 💎", true);
+      showToast(ui("toastDiamondFound"), "diamond");
+      playSound("diamond");
+      triggerHaptic("MEDIUM");
+      renderMultiplier();
+    }
+
+    addXp(getClickXp() * getRushHourXpMultiplier());
+    renderStats();
+    renderShop();
+  });
+
+  var modalTitle = document.getElementById("modalTitle");
+  var modalTitleKeys = { shop:"tabShop", multiplier:"tabMultiplier", premium:"tabPremium", rebirth:"tabRebirth", stats:"tabStats", achievements:"tabAchievements", mastery:"tabMastery" };
+  var shopToolbarEl = document.getElementById("shopToolbar");
+  var currentTab = "shop";
+
+  function selectTab(tab){
+    currentTab = tab;
+    document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("active"); });
+    document.getElementById("panel-" + tab).classList.add("active");
+    modalTitle.textContent = ui(modalTitleKeys[tab]);
+    shopToolbarEl.classList.toggle("visible", tab === "shop");
+  }
+
+  document.querySelectorAll(".qty-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".qty-btn").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      var raw = btn.getAttribute("data-qty");
+      buyQty = raw === "max" ? "max" : parseInt(raw, 10);
+      renderShop();
+    });
+  });
+
+  var modalOverlay = document.getElementById("modalOverlay");
+  var openShopBtn = document.getElementById("openShopBtn");
+  var openMultiplierBtn = document.getElementById("openMultiplierBtn");
+  var openPremiumBtn = document.getElementById("openPremiumBtn");
+  var openRebirthBtn = document.getElementById("openRebirthBtn");
+  var openMasteryBtn = document.getElementById("openMasteryBtn");
+  var openStatsBtn = document.getElementById("openStatsBtn");
+  var openAchievementsBtn = document.getElementById("openAchievementsBtn");
+  var modalCloseBtn = document.getElementById("modalCloseBtn");
+
+  function openModal(tab){
+    selectTab(tab);
+    modalOverlay.classList.add("open");
+  }
+  function closeModal(){
+    modalOverlay.classList.remove("open");
+  }
+
+  openShopBtn.addEventListener("click", function(){ openModal("shop"); });
+  openMultiplierBtn.addEventListener("click", function(){ openModal("multiplier"); });
+  openPremiumBtn.addEventListener("click", function(){ openModal("premium"); });
+  openRebirthBtn.addEventListener("click", function(){ openModal("rebirth"); });
+  openMasteryBtn.addEventListener("click", function(){ openModal("mastery"); });
+  openStatsBtn.addEventListener("click", function(){ openModal("stats"); });
+  openAchievementsBtn.addEventListener("click", function(){ openModal("achievements"); });
+  modalCloseBtn.addEventListener("click", closeModal);
+  modalOverlay.addEventListener("click", function(e){
+    if(e.target === modalOverlay) closeModal();
+  });
+
+  function gameTick(){
+    state.playtimeMs += 100;
+    checkRushHourSchedule();
+    var effectiveCps = getEffectiveCps();
+    addCredits(effectiveCps / 10);
+
+    addXp(getPassiveXpPerSecond() / 10 * getRushHourXpMultiplier());
+
+    renderStats();
+    updateComboBadge(getComboMultiplier());
+  }
+
+  function init(){
+    load();
+    setActiveMineVisual(state.activeMine);
+    applyStaticTranslations();
+    renderStats();
+    renderMineSelector();
+    renderShop();
+    renderMultiplier();
+    renderPremium();
+    renderRebirth();
+    renderMasteryPanel();
+    renderStatsPanel();
+    renderAchievements();
+    loadStoreKitPrices();
+    syncPremiumEntitlement();
+    setInterval(gameTick, 100);
+    setInterval(function(){
+      renderShop();
+      renderRebirth();
+      renderMasteryPanel();
+      renderStatsPanel();
+      checkAchievements();
+      save();
+    }, 1000);
+    window.addEventListener("beforeunload", save);
+
+    // WKWebView pausiert JS komplett im Hintergrund - ohne diesen Listener
+    // wuerde Foerderung nur beim vollstaendigen Neuladen der App nachgeholt,
+    // nicht beim simplen Minimieren/Zurueckkehren (App-Switcher, Sperrbildschirm).
+    var backgroundedAt = null;
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden){
+        backgroundedAt = Date.now();
+        save();
+        return;
+      }
+      checkRushHourSchedule();
+      if(rushHourActive){ updateRushHourBarFill(); positionRushHourBanner(); }
+      if(!backgroundedAt) return;
+      var elapsedSec = Math.max(0, (Date.now() - backgroundedAt) / 1000);
+      backgroundedAt = null;
+      if(elapsedSec < 5) return;
+
+      var capSec = state.offlineCapHours * 3600;
+      var effectiveSec = Math.min(elapsedSec, capSec);
+      var earned = effectiveSec * getTotalCps();
+      if(earned > 1){
+        var diamondsBefore = state.diamonds;
+        addCredits(earned);
+        var xpGained = passiveXpForDuration(getTotalCps(), effectiveSec);
+        addXp(xpGained);
+        renderStats();
+        renderShop();
+        save();
+        showFarmSummary(ui("welcomeBack"), earned, xpGained, state.diamonds - diamondsBefore);
+      }
+    });
+  }
+
+  init();
+})();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){ /* offline caching unavailable, game still works */ });
+    navigator.serviceWorker.addEventListener("message", function(e){
+      if(e.data && e.data.type === "SW_UPDATED"){
+        location.reload();
+      }
+    });
+  });
+}
+</script>
+
+</body>
+</html>

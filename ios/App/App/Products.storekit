@@ -1,0 +1,67 @@
+{
+  "identifier" : "5C8E0C6D-3B6C-4B7D-9C9F-7B1C6E2A6B10",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "3.99",
+      "familyShareable" : false,
+      "internalID" : "removeAds001",
+      "localizations" : [
+        {
+          "description" : "Entfernt alle Werbeeinblendungen dauerhaft.",
+          "displayName" : "Werbung entfernen",
+          "locale" : "de_DE"
+        }
+      ],
+      "productID" : "com.leon.erztycoon.removeads",
+      "referenceName" : "Werbung entfernen",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "extendOffline001",
+      "localizations" : [
+        {
+          "description" : "Erhoehe die maximale Offline-Foerderzeit um 4 Stunden.",
+          "displayName" : "Offline-Zeit erweitern",
+          "locale" : "de_DE"
+        }
+      ],
+      "productID" : "com.leon.erztycoon.extendoffline",
+      "referenceName" : "Offline-Zeit erweitern",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "timeWarp001",
+      "localizations" : [
+        {
+          "description" : "Schreibt sofort 12 Stunden Foerderung gut.",
+          "displayName" : "Foerder-Sprung",
+          "locale" : "de_DE"
+        }
+      ],
+      "productID" : "com.leon.erztycoon.timewarp",
+      "referenceName" : "Foerder-Sprung",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_askToBuyEnabled" : false,
+    "_billingIssuesEnabled" : false,
+    "_disableDialogSetting" : "off",
+    "_editorMode" : false,
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "de_DE",
+    "_storefront" : "DEU",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}
