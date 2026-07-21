@@ -1757,8 +1757,34 @@
     return AETHER_PLOT_COSTS[plotIndex] || 0;
   }
 
+  // Solange die Aether-Verankerung (siehe unten) noch nicht gekauft ist,
+  // haengt der Zugang am AKTUELLEN Lauf-Status von Urmetall - der bei jedem
+  // Rebirth zurueckgesetzt wird (wie alle Minen-Freischaltungen). Ohne die
+  // Verankerung wuerde der Tab also nach jedem Rebirth wieder kurzzeitig
+  // sperren, obwohl Parzellen/Aetherium/Upgrades selbst dauerhaft erhalten
+  // bleiben - ein Widerspruch, den die Verankerung aufloest.
   function isAetherUnlocked(){
-    return !!state.unlockedMines.netherite;
+    return state.aetherAnchored || !!state.unlockedMines.netherite;
+  }
+
+  var AETHER_ANCHOR_COST = 50;
+  var AETHER_ANCHOR_MIN_REBIRTHS = 2;
+
+  function canBuyAetherAnchor(){
+    return !state.aetherAnchored && state.rebirths >= AETHER_ANCHOR_MIN_REBIRTHS;
+  }
+
+  function buyAetherAnchor(){
+    if(!canBuyAetherAnchor()) return;
+    if(state.cores < AETHER_ANCHOR_COST) return;
+    state.cores -= AETHER_ANCHOR_COST;
+    state.aetherAnchored = true;
+    showToast(ui("toastAetherAnchored"), "achievement");
+    playSound("rebirth");
+    triggerHaptic("HEAVY");
+    renderRebirth();
+    renderAetherPanel();
+    save();
   }
 
   function plantCrop(plotIndex, cropId){
@@ -2063,7 +2089,12 @@
       aetherLockedTitle:"🔒 Aether gesperrt", aetherLockedSub:"Schalte die Urmetall-Mine frei, um die Aether-Dimension zu betreten.",
       aetherCurrencyRow:"{n} Aetherium", aetherReady:"Bereit!", aetherPlant:"Pflanzen", aetherNewPlot:"Neue Parzelle",
       toastHarvest:"Geerntet: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Pflanze wählen",
-      toastCropReady:"✨ {crop} ist bereit zum Ernten!"
+      toastCropReady:"✨ {crop} ist bereit zum Ernten!",
+      aetherAnchorTitle:"Aether-Verankerung",
+      aetherAnchorLore:"Bei jedem Rebirth verblasst deine Verbindung zum Aether zunächst wieder – doch nach genug Rückkehrten erinnert sich die Dimension an dich. Verankert den Zugang dauerhaft.",
+      aetherAnchorDoneNote:"Dauerhaft verankert – kein erneutes Freischalten nach Rebirth nötig",
+      aetherAnchorLockedHint:"🔒 Verfügbar nach {n} Rebirths",
+      toastAetherAnchored:"✨ Aether verankert! Der Zugang bleibt jetzt für immer bestehen."
     },
     en: {
       settings:"Settings", menu:"Menu", sound:"Sound", haptics:"Haptic Feedback", done:"Done", language:"Language",
@@ -2113,7 +2144,12 @@
       aetherLockedTitle:"🔒 Aether Locked", aetherLockedSub:"Unlock the Netherite mine to enter the Aether dimension.",
       aetherCurrencyRow:"{n} Aetherium", aetherReady:"Ready!", aetherPlant:"Plant", aetherNewPlot:"New Plot",
       toastHarvest:"Harvested: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Choose a crop",
-      toastCropReady:"✨ {crop} is ready to harvest!"
+      toastCropReady:"✨ {crop} is ready to harvest!",
+      aetherAnchorTitle:"Aether Anchor",
+      aetherAnchorLore:"Each Rebirth fades your connection to the Aether at first – but after enough returns, the dimension remembers you. Anchors access permanently.",
+      aetherAnchorDoneNote:"Permanently anchored – no need to unlock again after Rebirth",
+      aetherAnchorLockedHint:"🔒 Available after {n} Rebirths",
+      toastAetherAnchored:"✨ Aether anchored! Access now remains forever."
     },
     es: {
       settings:"Ajustes", menu:"Menú", sound:"Sonido", haptics:"Retroalimentación Háptica", done:"Listo", language:"Idioma",
@@ -2163,7 +2199,12 @@
       aetherLockedTitle:"🔒 Aether Bloqueado", aetherLockedSub:"Desbloquea la mina de Netherita para entrar en la dimensión Aether.",
       aetherCurrencyRow:"{n} Aetherium", aetherReady:"¡Listo!", aetherPlant:"Plantar", aetherNewPlot:"Nueva Parcela",
       toastHarvest:"¡Cosechado: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Elige una planta",
-      toastCropReady:"✨ ¡{crop} está listo para cosechar!"
+      toastCropReady:"✨ ¡{crop} está listo para cosechar!",
+      aetherAnchorTitle:"Ancla de Aether",
+      aetherAnchorLore:"Cada Renacimiento desvanece al principio tu conexión con el Aether – pero tras suficientes regresos, la dimensión te recuerda. Ancla el acceso de forma permanente.",
+      aetherAnchorDoneNote:"Anclado permanentemente – no hace falta desbloquear de nuevo tras un Renacimiento",
+      aetherAnchorLockedHint:"🔒 Disponible tras {n} Renacimientos",
+      toastAetherAnchored:"✨ ¡Aether anclado! El acceso permanece para siempre."
     }
   };
 
@@ -2295,6 +2336,7 @@
     aetherPlots: [],
     aetherPlotSlots: 3,
     aetherUpgrades: {},
+    aetherAnchored: false,
     lastSave: Date.now()
   };
 
@@ -2415,6 +2457,7 @@
       AETHER_UPGRADES.forEach(function(u){
         state.aetherUpgrades[u.id] = (data.aetherUpgrades && data.aetherUpgrades[u.id]) || 0;
       });
+      state.aetherAnchored = !!data.aetherAnchored;
       MINES.forEach(function(m){
         var wasUnlocked = data.unlockedMines && data.unlockedMines[m.id];
         state.unlockedMines[m.id] = m.unlockCost === 0 ? true : !!wasUnlocked;
@@ -3779,6 +3822,36 @@
       '<span>💠 ' + uiFmt("rebirthCoresRow", { n: formatNumber(state.cores) }) + '</span>' +
       '<span>♻️ ' + uiFmt("rebirthCountRow", { n: state.rebirths }) + '</span>';
     rebirthPanel.appendChild(statsRow);
+
+    var anchorItem = document.createElement("div");
+    if(state.aetherAnchored){
+      anchorItem.className = "shop-item achievement-item unlocked";
+      anchorItem.innerHTML =
+        '<div class="shop-info">' +
+          '<div class="shop-name">✨ ' + ui("aetherAnchorTitle") + '</div>' +
+          '<div class="shop-sub">' + ui("aetherAnchorDoneNote") + '</div>' +
+        '</div>' +
+        '<div class="shop-meta"><div class="shop-cost">✅</div></div>';
+    } else if(canBuyAetherAnchor()){
+      var anchorAffordable = state.cores >= AETHER_ANCHOR_COST;
+      anchorItem.className = "shop-item" + (anchorAffordable ? " affordable" : "");
+      anchorItem.innerHTML =
+        '<div class="shop-info">' +
+          '<div class="shop-name">✨ ' + ui("aetherAnchorTitle") + '</div>' +
+          '<div class="shop-sub">' + ui("aetherAnchorLore") + '</div>' +
+        '</div>' +
+        '<div class="shop-meta"><div class="shop-cost">💠 ' + AETHER_ANCHOR_COST + '</div></div>';
+      anchorItem.addEventListener("click", buyAetherAnchor);
+    } else {
+      anchorItem.className = "shop-item locked";
+      anchorItem.innerHTML =
+        '<div class="shop-info">' +
+          '<div class="shop-name">✨ ' + ui("aetherAnchorTitle") + '</div>' +
+          '<div class="shop-sub">' + uiFmt("aetherAnchorLockedHint", { n: AETHER_ANCHOR_MIN_REBIRTHS }) + '</div>' +
+        '</div>' +
+        '<div class="shop-meta"><div class="shop-cost">🔒</div></div>';
+    }
+    rebirthPanel.appendChild(anchorItem);
 
     CORE_UPGRADES.forEach(function(u){
       var level = state.coreUpgrades[u.id];
