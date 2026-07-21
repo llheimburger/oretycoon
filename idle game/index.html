@@ -293,7 +293,12 @@
     color:var(--accent-ice);
     font-weight:700;
   }
-  .aether-value{ color:var(--accent-gold); text-shadow:0 0 10px rgba(241,196,15,0.35); }
+  .aether-value{ color:var(--accent-gold); text-shadow:0 0 10px rgba(241,196,15,0.35); cursor:pointer; }
+  .aether-value.ready{ animation: aetherReadyPulse 1.4s ease-in-out infinite; }
+  @keyframes aetherReadyPulse{
+    0%, 100%{ text-shadow:0 0 10px rgba(241,196,15,0.35); }
+    50%{ text-shadow:0 0 16px 4px rgba(241,196,15,0.9); }
+  }
 
   .diamonds-emoji{ font-size:0.9rem; line-height:1; }
 
@@ -1766,6 +1771,7 @@
     state.credits -= cost;
     plot.crop = cropId;
     plot.plantedAt = Date.now();
+    delete notifiedReadyPlots[plotIndex];
     renderStats();
     renderAetherPanel();
     save();
@@ -1783,6 +1789,27 @@
     return state.aetherPlots.some(isCropReady);
   }
 
+  // Bisher war eine reife Ernte nur sichtbar, wenn man den Aether-Tab aktiv
+  // geoeffnet hat - man musste also von sich aus im Menue nachschauen. Diese
+  // Pruefung (aus dem 1-Sekunden-Loop) meldet den Uebergang zu "reif" einmalig
+  // per Toast direkt auf dem Hauptbildschirm, egal welcher Tab gerade offen
+  // ist. notifiedReadyPlots ist bewusst nicht im Spielstand persistiert - ein
+  // erneuter Hinweis nach App-Neustart, falls in der Zwischenzeit was reif
+  // wurde, ist eher erwuenscht als stoerend.
+  var notifiedReadyPlots = {};
+
+  function checkAetherReadyNotifications(){
+    if(!isAetherUnlocked()) return;
+    state.aetherPlots.forEach(function(plot, idx){
+      if(isCropReady(plot) && !notifiedReadyPlots[idx]){
+        notifiedReadyPlots[idx] = true;
+        showToast(uiFmt("toastCropReady", { crop: cropName(CROP_BY_ID[plot.crop]) }), "diamond");
+        playSound("diamond");
+        triggerHaptic("LIGHT");
+      }
+    });
+  }
+
   function harvestCrop(plotIndex){
     var plot = state.aetherPlots[plotIndex];
     if(!plot || !plot.crop || !isCropReady(plot)) return;
@@ -1792,6 +1819,7 @@
     state.lifetimeAetherium += yieldAmount;
     plot.crop = null;
     plot.plantedAt = null;
+    delete notifiedReadyPlots[plotIndex];
     addXp(tier.xpReward);
     showToast(uiFmt("toastHarvest", { crop: cropName(tier), amount: formatNumber(yieldAmount) }), "diamond");
     playSound("diamond");
@@ -2034,7 +2062,8 @@
       masteryLocked:"🔒 Lvl {lvl} zum Freischalten benötigt",
       aetherLockedTitle:"🔒 Aether gesperrt", aetherLockedSub:"Schalte die Urmetall-Mine frei, um die Aether-Dimension zu betreten.",
       aetherCurrencyRow:"{n} Aetherium", aetherReady:"Bereit!", aetherPlant:"Pflanzen", aetherNewPlot:"Neue Parzelle",
-      toastHarvest:"Geerntet: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Pflanze wählen"
+      toastHarvest:"Geerntet: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Pflanze wählen",
+      toastCropReady:"✨ {crop} ist bereit zum Ernten!"
     },
     en: {
       settings:"Settings", menu:"Menu", sound:"Sound", haptics:"Haptic Feedback", done:"Done", language:"Language",
@@ -2083,7 +2112,8 @@
       masteryLocked:"🔒 Lvl {lvl} needed to unlock",
       aetherLockedTitle:"🔒 Aether Locked", aetherLockedSub:"Unlock the Netherite mine to enter the Aether dimension.",
       aetherCurrencyRow:"{n} Aetherium", aetherReady:"Ready!", aetherPlant:"Plant", aetherNewPlot:"New Plot",
-      toastHarvest:"Harvested: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Choose a crop"
+      toastHarvest:"Harvested: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Choose a crop",
+      toastCropReady:"✨ {crop} is ready to harvest!"
     },
     es: {
       settings:"Ajustes", menu:"Menú", sound:"Sonido", haptics:"Retroalimentación Háptica", done:"Listo", language:"Idioma",
@@ -2132,7 +2162,8 @@
       masteryLocked:"🔒 Se necesita Nvl {lvl} para desbloquear",
       aetherLockedTitle:"🔒 Aether Bloqueado", aetherLockedSub:"Desbloquea la mina de Netherita para entrar en la dimensión Aether.",
       aetherCurrencyRow:"{n} Aetherium", aetherReady:"¡Listo!", aetherPlant:"Plantar", aetherNewPlot:"Nueva Parcela",
-      toastHarvest:"¡Cosechado: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Elige una planta"
+      toastHarvest:"¡Cosechado: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Elige una planta",
+      toastCropReady:"✨ ¡{crop} está listo para cosechar!"
     }
   };
 
@@ -2822,6 +2853,9 @@
   var diamondsEl = document.getElementById("diamondsCount");
   var aetherValueEl = document.getElementById("aetherValue");
   var aetherCountEl = document.getElementById("aetherCount");
+  // Direkter Schnellzugriff auf den Aether-Tab von der Hauptansicht aus -
+  // vorher nur ueber das Menue erreichbar, dadurch leicht zu uebersehen.
+  aetherValueEl.addEventListener("click", function(){ openModal("aether"); });
   var levelBadgeEl = document.getElementById("levelBadge");
   var xpBarFillEl = document.getElementById("xpBarFill");
   var xpTextEl = document.getElementById("xpText");
@@ -2902,6 +2936,7 @@
     if(isAetherUnlocked()){
       aetherValueEl.style.display = "";
       aetherCountEl.textContent = formatNumber(state.aetherium);
+      aetherValueEl.classList.toggle("ready", hasAnyCropReady());
     } else {
       aetherValueEl.style.display = "none";
     }
@@ -4200,6 +4235,7 @@
       renderAetherPanel();
       renderStatsPanel();
       checkAchievements();
+      checkAetherReadyNotifications();
       save();
     }, 1000);
     window.addEventListener("beforeunload", save);
@@ -4216,6 +4252,7 @@
       }
       checkRushHourSchedule();
       if(rushHourActive){ updateRushHourBarFill(); positionRushHourBanner(); }
+      checkAetherReadyNotifications();
       if(!backgroundedAt) return;
       var elapsedSec = Math.max(0, (Date.now() - backgroundedAt) / 1000);
       backgroundedAt = null;
