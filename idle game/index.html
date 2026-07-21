@@ -293,6 +293,7 @@
     color:var(--accent-ice);
     font-weight:700;
   }
+  .aether-value{ color:var(--accent-gold); text-shadow:0 0 10px rgba(241,196,15,0.35); }
 
   .diamonds-emoji{ font-size:0.9rem; line-height:1; }
 
@@ -1347,6 +1348,10 @@
       <span class="diamonds-emoji">💎</span>
       <span id="diamondsCount">0</span>
     </div>
+    <div class="diamonds-value aether-value" id="aetherValue" style="display:none;">
+      <span class="diamonds-emoji">✨</span>
+      <span id="aetherCount">0</span>
+    </div>
     <div class="level-row">
       <span class="level-badge" id="levelBadge">LVL 1</span>
       <div class="xp-bar-track"><div class="xp-bar-fill" id="xpBarFill"></div></div>
@@ -1772,6 +1777,10 @@
     if(!plot || !plot.crop) return false;
     var tier = CROP_BY_ID[plot.crop];
     return Date.now() >= plot.plantedAt + getCropGrowthSeconds(tier) * 1000;
+  }
+
+  function hasAnyCropReady(){
+    return state.aetherPlots.some(isCropReady);
   }
 
   function harvestCrop(plotIndex){
@@ -2811,6 +2820,8 @@
   var clickArea = document.getElementById("clickArea");
   var comboBadge = document.getElementById("comboBadge");
   var diamondsEl = document.getElementById("diamondsCount");
+  var aetherValueEl = document.getElementById("aetherValue");
+  var aetherCountEl = document.getElementById("aetherCount");
   var levelBadgeEl = document.getElementById("levelBadge");
   var xpBarFillEl = document.getElementById("xpBarFill");
   var xpTextEl = document.getElementById("xpText");
@@ -2887,6 +2898,13 @@
     creditsEl.textContent = formatNumber(state.credits);
     cpsEl.textContent = formatCps(getEffectiveCps()) + " kg/s";
     diamondsEl.textContent = formatNumber(state.diamonds);
+
+    if(isAetherUnlocked()){
+      aetherValueEl.style.display = "";
+      aetherCountEl.textContent = formatNumber(state.aetherium);
+    } else {
+      aetherValueEl.style.display = "none";
+    }
 
     var needed = xpForNextLevel(state.level);
     levelBadgeEl.textContent = "LVL " + state.level;
@@ -3801,6 +3819,7 @@
 
   function renderAetherPanel(){
     aetherPanel.innerHTML = "";
+    document.getElementById("openAetherBtn").classList.toggle("premium-active", isAetherUnlocked() && hasAnyCropReady());
     if(!isAetherUnlocked()){
       var lockedCard = document.createElement("div");
       lockedCard.className = "rebirth-card";
