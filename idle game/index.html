@@ -2548,13 +2548,22 @@
   var MASTERY_THRESHOLD_PER_TIER = 10;
   var MASTERY_BONUS_PER_MINE = 1.03;
 
+  // Je 5 Minen (Erde-Ton, Granit-Eisen, ...) steigt die Mastery-Schwelle pro
+  // Generator-Stufe um 5 - tiefere Minen verlangen also mehr investierte
+  // Generatoren fuer die Meisterschaft, was den hoeheren Diamanten-Reward
+  // (getMasteryReward) rechtfertigt.
+  function getMasteryThresholdForMine(mineIdx){
+    return MASTERY_THRESHOLD_PER_TIER + 5 * Math.floor(mineIdx / 5);
+  }
+
   function getMineGenerators(mineId){
     return GENERATORS.filter(function(g){ return g.mine === mineId; });
   }
 
   function getMineMasteryProgress(mineId){
+    var threshold = getMasteryThresholdForMine(mineIndex(mineId));
     return getMineGenerators(mineId).map(function(g){
-      return { gen: g, count: state.counts[g.id], threshold: MASTERY_THRESHOLD_PER_TIER };
+      return { gen: g, count: state.counts[g.id], threshold: threshold };
     });
   }
 
@@ -2570,8 +2579,14 @@
     return Math.pow(MASTERY_BONUS_PER_MINE, getMasteredMineCount());
   }
 
+  // Bewusst keine feste "+3 pro Mine"-Reihe mehr: Der Reward setzt sich aus
+  // der (jetzt gestuften) Mastery-Schwelle plus einem geometrisch wachsenden
+  // Anteil zusammen, damit tiefere Minen - die dank getMasteryThresholdForMine
+  // spuerbar mehr Generatoren verlangen - auch spuerbar mehr Diamanten bringen,
+  // statt einer gleichfoermigen arithmetischen Folge.
   function getMasteryReward(mineIdx){
-    return 10 + mineIdx * 3;
+    var threshold = getMasteryThresholdForMine(mineIdx);
+    return Math.round(threshold + 5 * Math.pow(1.15, mineIdx));
   }
 
   function checkMineMastery(){
@@ -2596,6 +2611,16 @@
     }
   }
 
+  // Gemeinsame Multiplikator-Kette (Foerder-Boosts, Kern-Upgrades, Minen-Bonus,
+  // Meisterschaft, Aether, Rush Hour) - einmal definiert, damit sowohl die
+  // Gesamtfoerderung als auch die "kg/s pro Stueck"-Anzeige im Shop exakt
+  // denselben Effektivwert benutzen. Combo-Multiplikator bewusst NICHT
+  // enthalten (kurzlebiger Klick-Streak, wuerde die Shop-Anzeige nur flackern
+  // lassen statt echten Boost-Stand zu zeigen).
+  function getCpsMultiplierChain(){
+    return Math.pow(1.25, state.multiplierLevels.cpsMult) * getCoreProductionMultiplier() * getMineUnlockBonus() * getMasteryProductionMultiplier() * getAetherProductionMultiplier() * getRushHourCpsMultiplier();
+  }
+
   function getTotalCps(){
     // Alle Minen fördern dauerhaft im Hintergrund mit, unabhängig davon,
     // welche Mine gerade aktiv angezeigt wird - deshalb keine Filterung
@@ -2605,7 +2630,7 @@
       var mine = MINE_BY_ID[g.mine];
       total += state.counts[g.id] * g.baseCps * mine.baseValue;
     });
-    return total * Math.pow(1.25, state.multiplierLevels.cpsMult) * getCoreProductionMultiplier() * getMineUnlockBonus() * getMasteryProductionMultiplier() * getAetherProductionMultiplier() * getRushHourCpsMultiplier();
+    return total * getCpsMultiplierChain();
   }
 
   function addCredits(amount){
@@ -3002,7 +3027,7 @@
       var item = document.createElement("div");
       var cost = costForQuantity(g, displayQty);
       var affordable = qty > 0 && state.credits >= costForQuantity(g, qty);
-      var unitOutput = g.baseCps * mine.baseValue;
+      var unitOutput = g.baseCps * mine.baseValue * getCpsMultiplierChain();
       item.className = "shop-item" + (affordable ? " affordable" : "");
       item.setAttribute("data-gen-id", g.id);
 
