@@ -2658,9 +2658,15 @@
     return Math.pow(1.1, state.coreUpgrades.globalMult || 0);
   }
 
+  // Basiswert war noch auf 50 kg kalibriert - bei den aktuellen
+  // Minen-Freischaltkosten (Kies allein schon 3.6K) war das erste "Kopfstart"-
+  // Level damit komplett wirkungslos, man konnte von den ersten Kernen also
+  // nie wirklich profitieren. Jetzt an Kies' Kosten angelehnt, damit schon
+  // Stufe 1 spuerbar was bringt und man sich mit steigender Stufe merklich
+  // weiter in die Minenkette hinein "kaufen" kann.
   function getCoreStartCredits(){
     var lvl = state.coreUpgrades.startBoost || 0;
-    return lvl > 0 ? 50 * (Math.pow(2, lvl) - 1) : 0;
+    return lvl > 0 ? 3000 * (Math.pow(2, lvl) - 1) : 0;
   }
 
   // "Erinnerung" (xpBoost) gibt weiterhin einen festen +8%/Stufe-Bonus, aber
