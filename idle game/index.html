@@ -2664,9 +2664,12 @@
   // nie wirklich profitieren. Jetzt an Kies' Kosten angelehnt, damit schon
   // Stufe 1 spuerbar was bringt und man sich mit steigender Stufe merklich
   // weiter in die Minenkette hinein "kaufen" kann.
-  function getCoreStartCredits(){
-    var lvl = state.coreUpgrades.startBoost || 0;
+  function getCoreStartCreditsForLevel(lvl){
     return lvl > 0 ? 3000 * (Math.pow(2, lvl) - 1) : 0;
+  }
+
+  function getCoreStartCredits(){
+    return getCoreStartCreditsForLevel(state.coreUpgrades.startBoost || 0);
   }
 
   // "Erinnerung" (xpBoost) gibt weiterhin einen festen +8%/Stufe-Bonus, aber
@@ -3932,8 +3935,19 @@
     var cost = costForCoreUpgrade(u);
     if(state.cores < cost) return;
     state.cores -= cost;
-    state.coreUpgrades[u.id] += 1;
-    showToast(uiFmt("toastLeveledItemStufe", { name: coreUpgradeName(u), level: state.coreUpgrades[u.id] }));
+    var newLevel = state.coreUpgrades[u.id] + 1;
+    state.coreUpgrades[u.id] = newLevel;
+    // "Kopfstart" vergibt seine Kredite normalerweise nur einmalig beim
+    // Rebirth selbst (mit der zu dem Zeitpunkt gekauften Stufe) - kaufte man
+    // ihn ERST NACH einem Rebirth, blieb die laufende Runde also komplett
+    // unberuehrt, spuerbar erst beim naechsten Rebirth. Um das direkt in der
+    // aktuellen Runde spuerbar zu machen, wird hier zusaetzlich sofort die
+    // Differenz zur vorherigen Stufe gutgeschrieben.
+    if(u.id === "startBoost"){
+      var delta = getCoreStartCreditsForLevel(newLevel) - getCoreStartCreditsForLevel(newLevel - 1);
+      addCredits(delta);
+    }
+    showToast(uiFmt("toastLeveledItemStufe", { name: coreUpgradeName(u), level: newLevel }));
     renderRebirth();
     renderStats();
     renderShop();
