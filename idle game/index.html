@@ -137,6 +137,7 @@
   .settings-row:last-of-type{ border-bottom:none; }
 
   .settings-label{ font-weight:700; font-size:0.95rem; }
+  .settings-label img{ width:16px; height:16px; vertical-align:-3px; image-rendering:pixelated; image-rendering:crisp-edges; }
 
   .toggle-switch{
     position:relative;
@@ -301,6 +302,7 @@
   }
 
   .diamonds-emoji{ font-size:0.9rem; line-height:1; }
+  .diamonds-emoji img{ width:14px; height:14px; vertical-align:-2px; image-rendering:pixelated; image-rendering:crisp-edges; }
 
   .level-row{
     margin-top:8px;
@@ -816,6 +818,7 @@
     box-shadow:0 0 12px 2px rgba(255,224,102,0.7);
   }
 
+  .rush-hour-banner img{ width:22px; height:22px; vertical-align:-5px; image-rendering:pixelated; image-rendering:crisp-edges; }
   .rush-hour-banner{
     position:fixed;
     top:200px;
@@ -974,10 +977,12 @@
 
   .shop-info{ flex:1 1 auto; min-width:0; }
   .shop-name{ font-size:0.92rem; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; }
+  .achievement-icon{ width:18px; height:18px; vertical-align:-4px; image-rendering:pixelated; image-rendering:crisp-edges; }
   .shop-sub{ font-size:0.75rem; color:var(--text-dim); margin-top:2px; }
 
   .shop-meta{ text-align:right; flex:0 0 auto; }
   .shop-cost{ font-size:0.9rem; font-weight:800; color:var(--mine-accent); }
+  .inline-icon{ width:14px; height:14px; vertical-align:-2px; image-rendering:pixelated; image-rendering:crisp-edges; }
   .shop-count{ font-size:0.72rem; color:var(--text-dim); margin-top:2px; }
 
   /* Mastery-Panel: eigene Zeilen statt eines einzelnen mit "·" verketteten
@@ -1033,6 +1038,7 @@
   }
   .aether-plot-icon{ width:34px; height:34px; image-rendering:pixelated; image-rendering:crisp-edges; }
   .aether-plot-emoji{ font-size:1.6rem; line-height:1; }
+  .aether-plot-emoji img{ width:26px; height:26px; image-rendering:pixelated; image-rendering:crisp-edges; }
   .aether-plot-name{ font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.2px; }
   .aether-plot-time{ font-size:0.62rem; color:var(--text-dim); font-weight:700; }
   .aether-plot-track{ width:80%; height:5px; border:1px solid var(--border-dark); background:var(--bg-1); overflow:hidden; }
@@ -1200,6 +1206,7 @@
     padding:20px;
   }
 
+  .confirm-title img{ width:20px; height:20px; vertical-align:-4px; image-rendering:pixelated; image-rendering:crisp-edges; }
   .confirm-title{
     font-weight:800;
     text-transform:uppercase;
@@ -1260,6 +1267,7 @@
   }
 
   .farm-summary-icon{ font-size:1.2rem; flex:0 0 auto; }
+  .farm-summary-icon img{ width:18px; height:18px; image-rendering:pixelated; image-rendering:crisp-edges; }
   .farm-summary-label{ flex:1 1 auto; font-size:0.8rem; color:var(--text-dim); font-weight:700; text-align:left; }
   .farm-summary-value{ font-weight:800; color:var(--text-main); font-size:0.9rem; }
 
@@ -1310,6 +1318,7 @@
   .toast-item.hide{ opacity:0; transform:translateY(-8px) scale(0.95); }
 
   .toast-icon{ font-size:1.5rem; line-height:1; flex:0 0 auto; }
+  .toast-icon img{ width:22px; height:22px; image-rendering:pixelated; image-rendering:crisp-edges; }
   .toast-text{ flex:1 1 auto; line-height:1.35; }
 
   .premium-badge{
@@ -1336,7 +1345,7 @@
 
   <div class="stats-bar">
     <div class="top-actions-left">
-      <button class="icon-btn" id="settingsToggleBtn" title="Einstellungen" type="button">⚙️</button>
+      <button class="icon-btn" id="settingsToggleBtn" title="Einstellungen" type="button"><img src="assets/icon-gear.png" alt=""></button>
     </div>
     <div class="top-actions">
       <div class="menu-dropdown" id="menuDropdown">
@@ -1350,11 +1359,11 @@
     <div class="credits-label" id="creditsLabel">kg Erz</div>
     <div class="cps-value" id="cpsValue">0 kg/s</div>
     <div class="diamonds-value" id="diamondsValue">
-      <span class="diamonds-emoji">💎</span>
+      <span class="diamonds-emoji"><img src="assets/icon-diamond.png" alt=""></span>
       <span id="diamondsCount">0</span>
     </div>
     <div class="diamonds-value aether-value" id="aetherValue" style="display:none;">
-      <span class="diamonds-emoji">✨</span>
+      <span class="diamonds-emoji"><img src="assets/icon-sparkle.png" alt=""></span>
       <span id="aetherCount">0</span>
     </div>
     <div class="level-row">
@@ -1383,7 +1392,7 @@
     </button>
   </div>
 
-  <div class="rush-hour-banner" id="rushHourBanner">⚡ RUSH HOUR ⚡</div>
+  <div class="rush-hour-banner" id="rushHourBanner"><img src="assets/icon-lightning.png" alt=""> RUSH HOUR <img src="assets/icon-lightning.png" alt=""></div>
   <div class="rush-hour-bar" id="rushHourBar"><div class="rush-hour-bar-fill" id="rushHourBarFill"></div></div>
 
 </div>
@@ -1427,17 +1436,17 @@
     <div class="menu-tile" id="openShopBtn"><img src="assets/icon-shop.png" alt=""><span class="menu-tile-name">Minen-Upgrades</span></div>
     <div class="menu-tile" id="openMultiplierBtn"><img src="assets/icon-multiplier.png" alt=""><span class="menu-tile-name">Förder-Boosts</span></div>
     <div class="menu-tile" id="openPremiumBtn"><img src="assets/icon-premium.png" alt=""><span class="menu-tile-name">Premium-Shop</span></div>
-    <div class="menu-tile" id="openRebirthBtn"><span class="menu-tile-emoji">♻️</span><span class="menu-tile-name">Rebirth</span></div>
-    <div class="menu-tile" id="openMasteryBtn"><span class="menu-tile-emoji">⭐</span><span class="menu-tile-name">Meisterschaft</span></div>
-    <div class="menu-tile" id="openAetherBtn"><span class="menu-tile-emoji">✨</span><span class="menu-tile-name">Aether</span></div>
-    <div class="menu-tile" id="openStatsBtn"><span class="menu-tile-emoji">📊</span><span class="menu-tile-name">Statistiken</span></div>
-    <div class="menu-tile" id="openAchievementsBtn"><span class="menu-tile-emoji">🏆</span><span class="menu-tile-name">Achievements</span></div>
+    <div class="menu-tile" id="openRebirthBtn"><img src="assets/icon-recycle.png" alt=""><span class="menu-tile-name">Rebirth</span></div>
+    <div class="menu-tile" id="openMasteryBtn"><img src="assets/icon-star.png" alt=""><span class="menu-tile-name">Meisterschaft</span></div>
+    <div class="menu-tile" id="openAetherBtn"><img src="assets/icon-sparkle.png" alt=""><span class="menu-tile-name">Aether</span></div>
+    <div class="menu-tile" id="openStatsBtn"><img src="assets/icon-chart.png" alt=""><span class="menu-tile-name">Statistiken</span></div>
+    <div class="menu-tile" id="openAchievementsBtn"><img src="assets/icon-trophy.png" alt=""><span class="menu-tile-name">Achievements</span></div>
   </div>
 </div>
 
 <div class="confirm-overlay" id="rebirthConfirmOverlay">
   <div class="confirm-card">
-    <div class="confirm-title" id="rebirthConfirmTitle">♻️ Rebirth durchführen?</div>
+    <div class="confirm-title" id="rebirthConfirmTitle"><img src="assets/icon-recycle.png" alt=""> Rebirth durchführen?</div>
     <div class="confirm-body" id="rebirthConfirmBody"></div>
     <div class="confirm-actions">
       <button class="confirm-btn confirm-btn-cancel" id="rebirthConfirmCancelBtn">Abbrechen</button>
@@ -1448,7 +1457,7 @@
 
 <div class="confirm-overlay" id="cropPickerOverlay">
   <div class="confirm-card">
-    <div class="confirm-title" id="cropPickerTitle">✨ Pflanze wählen</div>
+    <div class="confirm-title" id="cropPickerTitle"><img src="assets/icon-sparkle.png" alt=""> Pflanze wählen</div>
     <div id="cropPickerList"></div>
     <div class="confirm-actions">
       <button class="confirm-btn confirm-btn-cancel" id="cropPickerCancelBtn" style="flex:1 1 100%;">Abbrechen</button>
@@ -1460,9 +1469,9 @@
   <div class="confirm-card">
     <div class="confirm-title" id="farmSummaryTitle">Willkommen zurück!</div>
     <div class="farm-summary-rows">
-      <div class="farm-summary-row"><span class="farm-summary-icon">⛏️</span><span class="farm-summary-label" id="farmSummaryKgLabel">Erz gefördert</span><span class="farm-summary-value" id="farmSummaryKg">0 kg</span></div>
-      <div class="farm-summary-row"><span class="farm-summary-icon">✨</span><span class="farm-summary-label" id="farmSummaryXpLabel">XP erhalten</span><span class="farm-summary-value" id="farmSummaryXp">0</span></div>
-      <div class="farm-summary-row"><span class="farm-summary-icon">💎</span><span class="farm-summary-label" id="farmSummaryDiamondsLabel">Diamanten gefunden</span><span class="farm-summary-value" id="farmSummaryDiamonds">0</span></div>
+      <div class="farm-summary-row"><span class="farm-summary-icon"><img src="assets/icon-shop.png" alt=""></span><span class="farm-summary-label" id="farmSummaryKgLabel">Erz gefördert</span><span class="farm-summary-value" id="farmSummaryKg">0 kg</span></div>
+      <div class="farm-summary-row"><span class="farm-summary-icon"><img src="assets/icon-sparkle.png" alt=""></span><span class="farm-summary-label" id="farmSummaryXpLabel">XP erhalten</span><span class="farm-summary-value" id="farmSummaryXp">0</span></div>
+      <div class="farm-summary-row"><span class="farm-summary-icon"><img src="assets/icon-diamond.png" alt=""></span><span class="farm-summary-label" id="farmSummaryDiamondsLabel">Diamanten gefunden</span><span class="farm-summary-value" id="farmSummaryDiamonds">0</span></div>
     </div>
     <div class="confirm-actions">
       <button class="confirm-btn confirm-btn-ok" id="farmSummaryOkBtn" style="flex:1 1 100%;">OK</button>
@@ -1472,17 +1481,17 @@
 
 <div class="confirm-overlay" id="settingsOverlay">
   <div class="confirm-card">
-    <div class="confirm-title" id="settingsTitle">⚙️ Einstellungen</div>
+    <div class="confirm-title" id="settingsTitle"><img src="assets/icon-gear.png" alt=""> Einstellungen</div>
     <div class="settings-row">
-      <span class="settings-label" id="soundLabel">🔊 Sound</span>
+      <span class="settings-label" id="soundLabel"><img src="assets/icon-speaker.png" alt=""> Sound</span>
       <button class="toggle-switch" id="soundToggleBtn" type="button" role="switch"><span class="toggle-knob"></span></button>
     </div>
     <div class="settings-row">
-      <span class="settings-label" id="hapticsLabel">📳 Haptisches Feedback</span>
+      <span class="settings-label" id="hapticsLabel"><img src="assets/icon-haptic.png" alt=""> Haptisches Feedback</span>
       <button class="toggle-switch" id="hapticsToggleBtn" type="button" role="switch"><span class="toggle-knob"></span></button>
     </div>
     <div class="settings-row" style="flex-direction:column; align-items:stretch; gap:8px;">
-      <span class="settings-label" id="languageLabel">🌐 Sprache</span>
+      <span class="settings-label" id="languageLabel"><img src="assets/icon-globe.png" alt=""> Sprache</span>
       <div class="shop-toolbar visible" style="padding:0;" id="languageButtons"></div>
     </div>
     <div class="confirm-actions">
@@ -1779,7 +1788,7 @@
     if(state.cores < AETHER_ANCHOR_COST) return;
     state.cores -= AETHER_ANCHOR_COST;
     state.aetherAnchored = true;
-    showToast(ui("toastAetherAnchored"), "achievement");
+    showToast(uiFmt("toastAetherAnchored", { icon: iconImg("sparkle", "inline-icon") }), "achievement");
     playSound("rebirth");
     triggerHaptic("HEAVY");
     renderRebirth();
@@ -1829,7 +1838,7 @@
     state.aetherPlots.forEach(function(plot, idx){
       if(isCropReady(plot) && !notifiedReadyPlots[idx]){
         notifiedReadyPlots[idx] = true;
-        showToast(uiFmt("toastCropReady", { crop: cropName(CROP_BY_ID[plot.crop]) }), "diamond");
+        showToast(uiFmt("toastCropReady", { crop: cropName(CROP_BY_ID[plot.crop]), icon: iconImg("sparkle", "inline-icon") }), "diamond");
         playSound("diamond");
         triggerHaptic("LIGHT");
       }
@@ -1847,7 +1856,7 @@
     plot.plantedAt = null;
     delete notifiedReadyPlots[plotIndex];
     addXp(tier.xpReward);
-    showToast(uiFmt("toastHarvest", { crop: cropName(tier), amount: formatNumber(yieldAmount) }), "diamond");
+    showToast(uiFmt("toastHarvest", { crop: cropName(tier), amount: formatNumber(yieldAmount), icon: iconImg("sparkle", "inline-icon") }), "diamond");
     playSound("diamond");
     triggerHaptic("MEDIUM");
     renderStats();
@@ -1886,41 +1895,41 @@
   // nur Lifetime-Werte als Bedingung genutzt statt Werte, die bei einem
   // Rebirth zurueckgesetzt werden.
   var ACHIEVEMENTS = [
-    { id:"mines_all",      name:"Vollständige Sammlung", desc:"Alle 25 Minen freigeschaltet",         icon:"⛏️", reward:10,
+    { id:"mines_all",      name:"Vollständige Sammlung", desc:"Alle 25 Minen freigeschaltet",         icon:"assets/icon-shop.png", reward:10,
       current:function(s){ return MINES.filter(function(m){ return s.unlockedMines[m.id]; }).length; }, target:MINES.length, format:"count" },
-    { id:"kg_1m",          name:"Millionär",             desc:"1 Mio. kg insgesamt gefördert",        icon:"🪨", reward:2,
+    { id:"kg_1m",          name:"Millionär",             desc:"1 Mio. kg insgesamt gefördert",        icon:"assets/icon-rock.png", reward:2,
       current:function(s){ return s.lifetimeKg; }, target:1e6, format:"kg" },
-    { id:"kg_1b",          name:"Milliardär",            desc:"1 Mrd. kg insgesamt gefördert",        icon:"🪨", reward:8,
+    { id:"kg_1b",          name:"Milliardär",            desc:"1 Mrd. kg insgesamt gefördert",        icon:"assets/icon-rock.png", reward:8,
       current:function(s){ return s.lifetimeKg; }, target:1e9, format:"kg" },
-    { id:"kg_1t",          name:"Erz-Imperium",          desc:"1 Bio. kg insgesamt gefördert",        icon:"🪨", reward:25,
+    { id:"kg_1t",          name:"Erz-Imperium",          desc:"1 Bio. kg insgesamt gefördert",        icon:"assets/icon-rock.png", reward:25,
       current:function(s){ return s.lifetimeKg; }, target:1e12, format:"kg" },
-    { id:"rebirth_1",      name:"Neuanfang",             desc:"Erstes Rebirth durchgeführt",          icon:"♻️", reward:5,
+    { id:"rebirth_1",      name:"Neuanfang",             desc:"Erstes Rebirth durchgeführt",          icon:"assets/icon-recycle.png", reward:5,
       current:function(s){ return s.rebirths; }, target:1, format:"count" },
-    { id:"rebirth_10",     name:"Kreislauf",             desc:"10 Rebirths durchgeführt",              icon:"♻️", reward:20,
+    { id:"rebirth_10",     name:"Kreislauf",             desc:"10 Rebirths durchgeführt",              icon:"assets/icon-recycle.png", reward:20,
       current:function(s){ return s.rebirths; }, target:10, format:"count" },
-    { id:"rebirth_50",     name:"Ewiger Kreislauf",      desc:"50 Rebirths durchgeführt",               icon:"♻️", reward:75,
+    { id:"rebirth_50",     name:"Ewiger Kreislauf",      desc:"50 Rebirths durchgeführt",               icon:"assets/icon-recycle.png", reward:75,
       current:function(s){ return s.rebirths; }, target:50, format:"count" },
-    { id:"clicks_1k",      name:"Fleißige Hände",        desc:"1.000 Klicks insgesamt",                 icon:"👆", reward:2,
+    { id:"clicks_1k",      name:"Fleißige Hände",        desc:"1.000 Klicks insgesamt",                 icon:"assets/icon-tap.png", reward:2,
       current:function(s){ return s.lifetimeClicks; }, target:1000, format:"count" },
-    { id:"clicks_100k",    name:"Klick-Marathon",        desc:"100.000 Klicks insgesamt",               icon:"👆", reward:10,
+    { id:"clicks_100k",    name:"Klick-Marathon",        desc:"100.000 Klicks insgesamt",               icon:"assets/icon-tap.png", reward:10,
       current:function(s){ return s.lifetimeClicks; }, target:100000, format:"count" },
-    { id:"clicks_1m",      name:"Klick-Legende",         desc:"1 Mio. Klicks insgesamt",                icon:"👆", reward:30,
+    { id:"clicks_1m",      name:"Klick-Legende",         desc:"1 Mio. Klicks insgesamt",                icon:"assets/icon-tap.png", reward:30,
       current:function(s){ return s.lifetimeClicks; }, target:1000000, format:"count" },
-    { id:"diamonds_1",     name:"Erster Glanz",          desc:"Ersten Diamanten gefunden",              icon:"💎", reward:1,
+    { id:"diamonds_1",     name:"Erster Glanz",          desc:"Ersten Diamanten gefunden",              icon:"assets/icon-diamond.png", reward:1,
       current:function(s){ return s.lifetimeDiamonds; }, target:1, format:"count" },
-    { id:"diamonds_100",   name:"Diamantenjäger",        desc:"100 Diamanten gefunden",                 icon:"💎", reward:10,
+    { id:"diamonds_100",   name:"Diamantenjäger",        desc:"100 Diamanten gefunden",                 icon:"assets/icon-diamond.png", reward:10,
       current:function(s){ return s.lifetimeDiamonds; }, target:100, format:"count" },
-    { id:"diamonds_1000",  name:"Diamantenmagnat",       desc:"1.000 Diamanten gefunden",               icon:"💎", reward:40,
+    { id:"diamonds_1000",  name:"Diamantenmagnat",       desc:"1.000 Diamanten gefunden",               icon:"assets/icon-diamond.png", reward:40,
       current:function(s){ return s.lifetimeDiamonds; }, target:1000, format:"count" },
-    { id:"cores_all_lvl1", name:"Kernkompetenz",         desc:"Alle Kern-Upgrades mind. Stufe 1",       icon:"💠", reward:5,
+    { id:"cores_all_lvl1", name:"Kernkompetenz",         desc:"Alle Kern-Upgrades mind. Stufe 1",       icon:"assets/icon-core.png", reward:5,
       current:function(s){ return CORE_UPGRADES.filter(function(u){ return s.coreUpgrades[u.id] >= 1; }).length; }, target:CORE_UPGRADES.length, format:"count" },
-    { id:"playtime_1h",    name:"Reingeschnuppert",      desc:"1 Std. Spielzeit",                       icon:"⏱️", reward:2,
+    { id:"playtime_1h",    name:"Reingeschnuppert",      desc:"1 Std. Spielzeit",                       icon:"assets/icon-stopwatch.png", reward:2,
       current:function(s){ return s.playtimeMs; }, target:3600000, format:"time" },
-    { id:"playtime_10h",   name:"Bergwerks-Veteran",     desc:"10 Std. Spielzeit",                      icon:"⏱️", reward:10,
+    { id:"playtime_10h",   name:"Bergwerks-Veteran",     desc:"10 Std. Spielzeit",                      icon:"assets/icon-stopwatch.png", reward:10,
       current:function(s){ return s.playtimeMs; }, target:36000000, format:"time" },
-    { id:"playtime_100h",  name:"Erz-Süchtig",           desc:"100 Std. Spielzeit",                     icon:"⏱️", reward:50,
+    { id:"playtime_100h",  name:"Erz-Süchtig",           desc:"100 Std. Spielzeit",                     icon:"assets/icon-stopwatch.png", reward:50,
       current:function(s){ return s.playtimeMs; }, target:360000000, format:"time" },
-    { id:"level_cap",      name:"Levelkappe erreicht",   desc:"Höchstes Level (Urmetall-Freischaltung) erreicht", icon:"⭐", reward:15,
+    { id:"level_cap",      name:"Levelkappe erreicht",   desc:"Höchstes Level (Urmetall-Freischaltung) erreicht", icon:"assets/icon-star.png", reward:15,
       current:function(s){ return s.highestLevel; }, target:MINES[MINES.length - 1].requiredLevel, format:"count" }
   ];
 
@@ -2047,15 +2056,15 @@
       buy:"Kaufen:", max:"Max", perUnit:"{val} kg/s pro Stück", owned:"Besitz: {n}",
       rebirthConfirmTitle:"Rebirth durchführen?", cancel:"Abbrechen", beReborn:"Wiedergeboren werden",
       welcomeBack:"Willkommen zurück!", oreMinedLabel:"Erz gefördert", xpGainedLabel:"XP erhalten", diamondsFoundLabel:"Diamanten gefunden", ok:"OK",
-      drillAria:"Bohren", rushHourBanner:"⚡ RUSH HOUR ⚡", enteringMine:"BETRETE {mine}-MINE...",
-      toastRushHour:"⚡ Rush Hour! 3x Förderung, 2x XP für 1 Minute!",
-      toastLevelUp:"Level {level} erreicht! +{credits} kg Erz, +{diamonds} 💎",
+      drillAria:"Bohren", rushHourBanner:"{icon} RUSH HOUR {icon}", enteringMine:"BETRETE {mine}-MINE...",
+      toastRushHour:"{icon} Rush Hour! 3x Förderung, 2x XP für 1 Minute!",
+      toastLevelUp:"Level {level} erreicht! +{credits} kg Erz, +{diamonds} {icon}",
       toastMineLevelNeeded:"Level {lvl} benötigt! (Du bist Level {cur})",
       toastMineNotEnoughOre:"Nicht genug Erz: Du brauchst {cost} kg Erz",
       toastMineUnlocked:"{mine}-Mine freigeschaltet!",
-      toastMastery:"{mine} gemeistert! +{reward} 💎 · dauerhaft +{pct}% Förderung",
-      toastDiamondFound:"Diamant gefunden! 💎", diamondSingular:"Diamant", diamondPlural:"Diamanten",
-      tierLabel_uncommon:"SCHÖN!", tierLabel_rare:"SELTEN!", tierLabel_epic:"EPISCH!", tierLabel_jackpot:"JACKPOT!! 🎉",
+      toastMastery:"{mine} gemeistert! +{reward} {icon} · dauerhaft +{pct}% Förderung",
+      toastDiamondFound:"Diamant gefunden! {icon}", diamondSingular:"Diamant", diamondPlural:"Diamanten",
+      tierLabel_uncommon:"SCHÖN!", tierLabel_rare:"SELTEN!", tierLabel_epic:"EPISCH!", tierLabel_jackpot:"JACKPOT!! {icon}",
       toastLeveledItem:"{name} auf Level {level}!",
       toastLeveledItemStufe:"{name} auf Stufe {level}!",
       toastPremiumActivated:"Premium aktiviert – Werbung entfernt!",
@@ -2069,32 +2078,32 @@
       premiumRemoveAdsName:"Werbung entfernen", premiumActiveSub:"Aktiv", premiumRemoveAdsSub:"Keine Unterbrechungen mehr", premiumActiveBadge:"AKTIV",
       premiumExtendOfflineName:"Offline-Zeit erweitern", premiumExtendOfflineSub:"+4 Std. maximale Offline-Zeit (aktuell {n} Std.)",
       premiumTimeWarpName:"Förder-Sprung", premiumTimeWarpSub:"Sofort 12 Std. Förderung gutschreiben", premiumTimeWarpTitle:"Förder-Sprung!",
-      rebirthLockedTitle:"🔒 Rebirth gesperrt", rebirthLockedSub:"Schalte die Netherite-Mine frei, um wiedergeboren zu werden und dauerhafte Kerne zu erhalten.",
-      rebirthReadyTitle:"Bereit für Rebirth", rebirthReadySub:"Setzt Credits, Diamanten, Generatoren, Minen-Freischaltungen, Level und Boost-Stufen zurück. Du erhältst dauerhaft {n} 💠 Kerne.",
+      rebirthLockedTitle:"{icon} Rebirth gesperrt", rebirthLockedSub:"Schalte die Netherite-Mine frei, um wiedergeboren zu werden und dauerhafte Kerne zu erhalten.",
+      rebirthReadyTitle:"Bereit für Rebirth", rebirthReadySub:"Setzt Credits, Diamanten, Generatoren, Minen-Freischaltungen, Level und Boost-Stufen zurück. Du erhältst dauerhaft {n} {icon} Kerne.",
       rebirthReadyBtn:"Jetzt wiedergeboren werden",
       rebirthCoresRow:"{n} Kerne", rebirthCountRow:"{n}x wiedergeboren",
       rebirthConfirmBody:"Du erhältst {n} Kerne, verlierst aber Credits, Diamanten, alle Generatoren, Minen-Freischaltungen, Level und Boost-Stufen.",
       toastRebirthLocked:"Erst nach Freischaltung der Netherite-Mine möglich!",
       toastRebirthNotEnough:"Noch nicht genug Fortschritt für einen Rebirth.",
-      toastReborn:"Wiedergeboren! +{n} Kerne 💠",
+      toastReborn:"Wiedergeboren! +{n} Kerne {icon}",
       statPlaytime:"Spielzeit seit Installation", statFirstPlayed:"Erstmals gespielt", statLifetimeKg:"Insgesamt gefördert",
       statLifetimeClicks:"Gesamt-Klicks", statLifetimeDiamonds:"Gefundene Diamanten", statRebirths:"Rebirths", statHighestLevel:"Höchstes Level", statFurthestMine:"Weiteste Mine",
       achievementsUnlocked:"Freigeschaltet",
-      toastAchievementUnlocked:"Achievement freigeschaltet: {name}! +{reward} 💎",
+      toastAchievementUnlocked:"Achievement freigeschaltet: {name}! +{reward} {icon}",
       unitDays:"T", unitHours:"Std", unitMinutes:"Min",
       creditsLabel:"kg Erz", active:"AKTIV", mastered:"Gemeistert", stageWord:"Stufe",
-      masteryRewardPreview:"Belohnung: +{reward} 💎 & dauerhaft +{pct}% Förderung",
-      masteryMasteredNote:"⭐ Gemeistert · dauerhaft +{pct}% Förderung",
-      masteryLocked:"🔒 Lvl {lvl} zum Freischalten benötigt",
-      aetherLockedTitle:"🔒 Aether gesperrt", aetherLockedSub:"Schalte die Urmetall-Mine frei, um die Aether-Dimension zu betreten.",
+      masteryRewardPreview:"Belohnung: +{reward} {icon} & dauerhaft +{pct}% Förderung",
+      masteryMasteredNote:"{icon} Gemeistert · dauerhaft +{pct}% Förderung",
+      masteryLocked:"{icon} Lvl {lvl} zum Freischalten benötigt",
+      aetherLockedTitle:"{icon} Aether gesperrt", aetherLockedSub:"Schalte die Urmetall-Mine frei, um die Aether-Dimension zu betreten.",
       aetherCurrencyRow:"{n} Aetherium", aetherReady:"Bereit!", aetherPlant:"Pflanzen", aetherNewPlot:"Neue Parzelle",
-      toastHarvest:"Geerntet: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Pflanze wählen",
-      toastCropReady:"✨ {crop} ist bereit zum Ernten!",
+      toastHarvest:"Geerntet: {crop}! +{amount} {icon} Aetherium", cropPickerTitle:"Pflanze wählen",
+      toastCropReady:"{icon} {crop} ist bereit zum Ernten!",
       aetherAnchorTitle:"Aether-Verankerung",
       aetherAnchorLore:"Bei jedem Rebirth verblasst deine Verbindung zum Aether zunächst wieder – doch nach genug Rückkehrten erinnert sich die Dimension an dich. Verankert den Zugang dauerhaft.",
       aetherAnchorDoneNote:"Dauerhaft verankert – kein erneutes Freischalten nach Rebirth nötig",
-      aetherAnchorLockedHint:"🔒 Verfügbar nach {n} Rebirths",
-      toastAetherAnchored:"✨ Aether verankert! Der Zugang bleibt jetzt für immer bestehen."
+      aetherAnchorLockedHint:"{icon} Verfügbar nach {n} Rebirths",
+      toastAetherAnchored:"{icon} Aether verankert! Der Zugang bleibt jetzt für immer bestehen."
     },
     en: {
       settings:"Settings", menu:"Menu", sound:"Sound", haptics:"Haptic Feedback", done:"Done", language:"Language",
@@ -2102,15 +2111,15 @@
       buy:"Buy:", max:"Max", perUnit:"{val} kg/s each", owned:"Owned: {n}",
       rebirthConfirmTitle:"Perform Rebirth?", cancel:"Cancel", beReborn:"Be Reborn",
       welcomeBack:"Welcome back!", oreMinedLabel:"Ore mined", xpGainedLabel:"XP gained", diamondsFoundLabel:"Diamonds found", ok:"OK",
-      drillAria:"Drill", rushHourBanner:"⚡ RUSH HOUR ⚡", enteringMine:"ENTERING {mine} MINE...",
-      toastRushHour:"⚡ Rush Hour! 3x production, 2x XP for 1 minute!",
-      toastLevelUp:"Level {level} reached! +{credits} kg ore, +{diamonds} 💎",
+      drillAria:"Drill", rushHourBanner:"{icon} RUSH HOUR {icon}", enteringMine:"ENTERING {mine} MINE...",
+      toastRushHour:"{icon} Rush Hour! 3x production, 2x XP for 1 minute!",
+      toastLevelUp:"Level {level} reached! +{credits} kg ore, +{diamonds} {icon}",
       toastMineLevelNeeded:"Level {lvl} required! (You are level {cur})",
       toastMineNotEnoughOre:"Not enough ore: you need {cost} kg ore",
       toastMineUnlocked:"{mine} Mine unlocked!",
-      toastMastery:"{mine} mastered! +{reward} 💎 · permanent +{pct}% production",
-      toastDiamondFound:"Diamond found! 💎", diamondSingular:"Diamond", diamondPlural:"Diamonds",
-      tierLabel_uncommon:"NICE!", tierLabel_rare:"RARE!", tierLabel_epic:"EPIC!", tierLabel_jackpot:"JACKPOT!! 🎉",
+      toastMastery:"{mine} mastered! +{reward} {icon} · permanent +{pct}% production",
+      toastDiamondFound:"Diamond found! {icon}", diamondSingular:"Diamond", diamondPlural:"Diamonds",
+      tierLabel_uncommon:"NICE!", tierLabel_rare:"RARE!", tierLabel_epic:"EPIC!", tierLabel_jackpot:"JACKPOT!! {icon}",
       toastLeveledItem:"{name} at level {level}!",
       toastLeveledItemStufe:"{name} at level {level}!",
       toastPremiumActivated:"Premium activated – ads removed!",
@@ -2124,32 +2133,32 @@
       premiumRemoveAdsName:"Remove Ads", premiumActiveSub:"Active", premiumRemoveAdsSub:"No more interruptions", premiumActiveBadge:"ACTIVE",
       premiumExtendOfflineName:"Extend Offline Time", premiumExtendOfflineSub:"+4h max offline time (currently {n}h)",
       premiumTimeWarpName:"Production Leap", premiumTimeWarpSub:"Instantly credit 12h of production", premiumTimeWarpTitle:"Production Leap!",
-      rebirthLockedTitle:"🔒 Rebirth Locked", rebirthLockedSub:"Unlock the Netherite mine to be reborn and earn permanent Cores.",
-      rebirthReadyTitle:"Ready for Rebirth", rebirthReadySub:"Resets Ore, Diamonds, Generators, mine unlocks, Level and Boost levels. You permanently gain {n} 💠 Cores.",
+      rebirthLockedTitle:"{icon} Rebirth Locked", rebirthLockedSub:"Unlock the Netherite mine to be reborn and earn permanent Cores.",
+      rebirthReadyTitle:"Ready for Rebirth", rebirthReadySub:"Resets Ore, Diamonds, Generators, mine unlocks, Level and Boost levels. You permanently gain {n} {icon} Cores.",
       rebirthReadyBtn:"Be Reborn Now",
       rebirthCoresRow:"{n} Cores", rebirthCountRow:"{n}x reborn",
       rebirthConfirmBody:"You'll gain {n} Cores, but lose Ore, Diamonds, all Generators, mine unlocks, Level and Boost levels.",
       toastRebirthLocked:"Only possible after unlocking the Netherite mine!",
       toastRebirthNotEnough:"Not enough progress yet for a Rebirth.",
-      toastReborn:"Reborn! +{n} Cores 💠",
+      toastReborn:"Reborn! +{n} Cores {icon}",
       statPlaytime:"Playtime since install", statFirstPlayed:"First played", statLifetimeKg:"Total ore mined",
       statLifetimeClicks:"Total clicks", statLifetimeDiamonds:"Diamonds found", statRebirths:"Rebirths", statHighestLevel:"Highest level", statFurthestMine:"Furthest mine",
       achievementsUnlocked:"Unlocked",
-      toastAchievementUnlocked:"Achievement unlocked: {name}! +{reward} 💎",
+      toastAchievementUnlocked:"Achievement unlocked: {name}! +{reward} {icon}",
       unitDays:"d", unitHours:"h", unitMinutes:"m",
       creditsLabel:"kg Ore", active:"ACTIVE", mastered:"Mastered", stageWord:"Level",
-      masteryRewardPreview:"Reward: +{reward} 💎 & permanent +{pct}% production",
-      masteryMasteredNote:"⭐ Mastered · permanent +{pct}% production",
-      masteryLocked:"🔒 Lvl {lvl} needed to unlock",
-      aetherLockedTitle:"🔒 Aether Locked", aetherLockedSub:"Unlock the Netherite mine to enter the Aether dimension.",
+      masteryRewardPreview:"Reward: +{reward} {icon} & permanent +{pct}% production",
+      masteryMasteredNote:"{icon} Mastered · permanent +{pct}% production",
+      masteryLocked:"{icon} Lvl {lvl} needed to unlock",
+      aetherLockedTitle:"{icon} Aether Locked", aetherLockedSub:"Unlock the Netherite mine to enter the Aether dimension.",
       aetherCurrencyRow:"{n} Aetherium", aetherReady:"Ready!", aetherPlant:"Plant", aetherNewPlot:"New Plot",
-      toastHarvest:"Harvested: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Choose a crop",
-      toastCropReady:"✨ {crop} is ready to harvest!",
+      toastHarvest:"Harvested: {crop}! +{amount} {icon} Aetherium", cropPickerTitle:"Choose a crop",
+      toastCropReady:"{icon} {crop} is ready to harvest!",
       aetherAnchorTitle:"Aether Anchor",
       aetherAnchorLore:"Each Rebirth fades your connection to the Aether at first – but after enough returns, the dimension remembers you. Anchors access permanently.",
       aetherAnchorDoneNote:"Permanently anchored – no need to unlock again after Rebirth",
-      aetherAnchorLockedHint:"🔒 Available after {n} Rebirths",
-      toastAetherAnchored:"✨ Aether anchored! Access now remains forever."
+      aetherAnchorLockedHint:"{icon} Available after {n} Rebirths",
+      toastAetherAnchored:"{icon} Aether anchored! Access now remains forever."
     },
     es: {
       settings:"Ajustes", menu:"Menú", sound:"Sonido", haptics:"Retroalimentación Háptica", done:"Listo", language:"Idioma",
@@ -2157,15 +2166,15 @@
       buy:"Comprar:", max:"Máx", perUnit:"{val} kg/s por unidad", owned:"Posees: {n}",
       rebirthConfirmTitle:"¿Realizar Renacimiento?", cancel:"Cancelar", beReborn:"Renacer",
       welcomeBack:"¡Bienvenido de nuevo!", oreMinedLabel:"Mineral extraído", xpGainedLabel:"XP obtenida", diamondsFoundLabel:"Diamantes encontrados", ok:"OK",
-      drillAria:"Perforar", rushHourBanner:"⚡ HORA PUNTA ⚡", enteringMine:"ENTRANDO EN LA MINA DE {mine}...",
-      toastRushHour:"⚡ ¡Hora Punta! 3x producción, 2x XP durante 1 minuto!",
-      toastLevelUp:"¡Nivel {level} alcanzado! +{credits} kg de mineral, +{diamonds} 💎",
+      drillAria:"Perforar", rushHourBanner:"{icon} HORA PUNTA {icon}", enteringMine:"ENTRANDO EN LA MINA DE {mine}...",
+      toastRushHour:"{icon} ¡Hora Punta! 3x producción, 2x XP durante 1 minuto!",
+      toastLevelUp:"¡Nivel {level} alcanzado! +{credits} kg de mineral, +{diamonds} {icon}",
       toastMineLevelNeeded:"¡Nivel {lvl} requerido! (Estás en el nivel {cur})",
       toastMineNotEnoughOre:"Mineral insuficiente: necesitas {cost} kg de mineral",
       toastMineUnlocked:"¡Mina de {mine} desbloqueada!",
-      toastMastery:"¡{mine} dominada! +{reward} 💎 · +{pct}% de producción permanente",
-      toastDiamondFound:"¡Diamante encontrado! 💎", diamondSingular:"Diamante", diamondPlural:"Diamantes",
-      tierLabel_uncommon:"¡BONITO!", tierLabel_rare:"¡RARO!", tierLabel_epic:"¡ÉPICO!", tierLabel_jackpot:"¡JACKPOT!! 🎉",
+      toastMastery:"¡{mine} dominada! +{reward} {icon} · +{pct}% de producción permanente",
+      toastDiamondFound:"¡Diamante encontrado! {icon}", diamondSingular:"Diamante", diamondPlural:"Diamantes",
+      tierLabel_uncommon:"¡BONITO!", tierLabel_rare:"¡RARO!", tierLabel_epic:"¡ÉPICO!", tierLabel_jackpot:"¡JACKPOT!! {icon}",
       toastLeveledItem:"¡{name} en el nivel {level}!",
       toastLeveledItemStufe:"¡{name} en el nivel {level}!",
       toastPremiumActivated:"¡Premium activado – anuncios eliminados!",
@@ -2179,32 +2188,32 @@
       premiumRemoveAdsName:"Eliminar Anuncios", premiumActiveSub:"Activo", premiumRemoveAdsSub:"Sin más interrupciones", premiumActiveBadge:"ACTIVO",
       premiumExtendOfflineName:"Ampliar Tiempo sin Conexión", premiumExtendOfflineSub:"+4h de tiempo máximo sin conexión (actualmente {n}h)",
       premiumTimeWarpName:"Salto de Producción", premiumTimeWarpSub:"Acredita instantáneamente 12h de producción", premiumTimeWarpTitle:"¡Salto de Producción!",
-      rebirthLockedTitle:"🔒 Renacimiento Bloqueado", rebirthLockedSub:"Desbloquea la mina de Netherita para renacer y obtener Núcleos permanentes.",
-      rebirthReadyTitle:"Listo para Renacer", rebirthReadySub:"Reinicia el Mineral, Diamantes, Generadores, minas desbloqueadas, Nivel y niveles de Impulso. Ganas permanentemente {n} 💠 Núcleos.",
+      rebirthLockedTitle:"{icon} Renacimiento Bloqueado", rebirthLockedSub:"Desbloquea la mina de Netherita para renacer y obtener Núcleos permanentes.",
+      rebirthReadyTitle:"Listo para Renacer", rebirthReadySub:"Reinicia el Mineral, Diamantes, Generadores, minas desbloqueadas, Nivel y niveles de Impulso. Ganas permanentemente {n} {icon} Núcleos.",
       rebirthReadyBtn:"Renacer Ahora",
       rebirthCoresRow:"{n} Núcleos", rebirthCountRow:"{n}x renacido",
       rebirthConfirmBody:"Ganarás {n} Núcleos, pero perderás Mineral, Diamantes, todos los Generadores, minas desbloqueadas, Nivel y niveles de Impulso.",
       toastRebirthLocked:"¡Solo posible tras desbloquear la mina de Netherita!",
       toastRebirthNotEnough:"Aún no hay suficiente progreso para un Renacimiento.",
-      toastReborn:"¡Renacido! +{n} Núcleos 💠",
+      toastReborn:"¡Renacido! +{n} Núcleos {icon}",
       statPlaytime:"Tiempo de juego desde instalación", statFirstPlayed:"Primera vez jugado", statLifetimeKg:"Mineral total extraído",
       statLifetimeClicks:"Clics totales", statLifetimeDiamonds:"Diamantes encontrados", statRebirths:"Renacimientos", statHighestLevel:"Nivel más alto", statFurthestMine:"Mina más lejana",
       achievementsUnlocked:"Desbloqueados",
-      toastAchievementUnlocked:"¡Logro desbloqueado: {name}! +{reward} 💎",
+      toastAchievementUnlocked:"¡Logro desbloqueado: {name}! +{reward} {icon}",
       unitDays:"d", unitHours:"h", unitMinutes:"min",
       creditsLabel:"kg de Mineral", active:"ACTIVA", mastered:"Dominada", stageWord:"Nivel",
-      masteryRewardPreview:"Recompensa: +{reward} 💎 y +{pct}% de producción permanente",
-      masteryMasteredNote:"⭐ Dominada · +{pct}% de producción permanente",
-      masteryLocked:"🔒 Se necesita Nvl {lvl} para desbloquear",
-      aetherLockedTitle:"🔒 Aether Bloqueado", aetherLockedSub:"Desbloquea la mina de Netherita para entrar en la dimensión Aether.",
+      masteryRewardPreview:"Recompensa: +{reward} {icon} y +{pct}% de producción permanente",
+      masteryMasteredNote:"{icon} Dominada · +{pct}% de producción permanente",
+      masteryLocked:"{icon} Se necesita Nvl {lvl} para desbloquear",
+      aetherLockedTitle:"{icon} Aether Bloqueado", aetherLockedSub:"Desbloquea la mina de Netherita para entrar en la dimensión Aether.",
       aetherCurrencyRow:"{n} Aetherium", aetherReady:"¡Listo!", aetherPlant:"Plantar", aetherNewPlot:"Nueva Parcela",
-      toastHarvest:"¡Cosechado: {crop}! +{amount} ✨ Aetherium", cropPickerTitle:"Elige una planta",
-      toastCropReady:"✨ ¡{crop} está listo para cosechar!",
+      toastHarvest:"¡Cosechado: {crop}! +{amount} {icon} Aetherium", cropPickerTitle:"Elige una planta",
+      toastCropReady:"{icon} ¡{crop} está listo para cosechar!",
       aetherAnchorTitle:"Ancla de Aether",
       aetherAnchorLore:"Cada Renacimiento desvanece al principio tu conexión con el Aether – pero tras suficientes regresos, la dimensión te recuerda. Ancla el acceso de forma permanente.",
       aetherAnchorDoneNote:"Anclado permanentemente – no hace falta desbloquear de nuevo tras un Renacimiento",
-      aetherAnchorLockedHint:"🔒 Disponible tras {n} Renacimientos",
-      toastAetherAnchored:"✨ ¡Aether anclado! El acceso permanece para siempre."
+      aetherAnchorLockedHint:"{icon} Disponible tras {n} Renacimientos",
+      toastAetherAnchored:"{icon} ¡Aether anclado! El acceso permanece para siempre."
     }
   };
 
@@ -2395,7 +2404,7 @@
       addCredits(creditsBonus);
       state.diamonds += diamondsBonus;
       state.lifetimeDiamonds += diamondsBonus;
-      showToast(uiFmt("toastLevelUp", { level: state.level, credits: formatNumber(creditsBonus), diamonds: diamondsBonus }), "level");
+      showToast(uiFmt("toastLevelUp", { level: state.level, credits: formatNumber(creditsBonus), diamonds: diamondsBonus, icon: iconImg("diamond", "inline-icon") }), "level");
       playSound("level");
       triggerHaptic("MEDIUM");
     }
@@ -2599,7 +2608,7 @@
       var reward = getMasteryReward(idx);
       state.diamonds += reward;
       state.lifetimeDiamonds += reward;
-      showToast(uiFmt("toastMastery", { mine: mineName(mine), reward: reward, pct: Math.round((MASTERY_BONUS_PER_MINE - 1) * 100) }), "achievement");
+      showToast(uiFmt("toastMastery", { mine: mineName(mine), reward: reward, pct: Math.round((MASTERY_BONUS_PER_MINE - 1) * 100), icon: iconImg("diamond", "inline-icon") }), "achievement");
       playSound("diamond");
       triggerHaptic("MEDIUM");
       grantedAny = true;
@@ -2812,7 +2821,7 @@
     { id:"uncommon", chance:0.25, label:"SCHÖN!",       color:"#5ce65c" },
     { id:"rare",     chance:0.09, label:"SELTEN!",      color:"#5ca8ff" },
     { id:"epic",     chance:0.05, label:"EPISCH!",      color:"#c060ff" },
-    { id:"jackpot",  chance:0.01, label:"JACKPOT!! 🎉", color:"#ffd23f" }
+    { id:"jackpot",  chance:0.01, label:"JACKPOT!!",     color:"#ffd23f" }
   ];
 
   function pickMiningRewardTier(){
@@ -2829,17 +2838,17 @@
     state.diamonds += amount;
     state.lifetimeDiamonds += amount;
     renderMultiplier();
-    return "💎 +" + amount + " " + (amount > 1 ? ui("diamondPlural") : ui("diamondSingular"));
+    return iconImg("diamond", "inline-icon") + " +" + amount + " " + (amount > 1 ? ui("diamondPlural") : ui("diamondSingular"));
   }
   function grantKg(seconds){
     var kg = getTotalCps() * seconds;
     addCredits(kg);
-    return "⛏️ +" + formatNumber(kg) + " kg";
+    return iconImg("shop", "inline-icon") + " +" + formatNumber(kg) + " kg";
   }
   function grantXp(seconds){
     var xp = getPassiveXpPerSecond() * seconds;
     addXp(xp);
-    return "✨ +" + formatNumber(xp) + " XP";
+    return iconImg("sparkle", "inline-icon") + " +" + formatNumber(xp) + " XP";
   }
 
   function rollMiningReward(){
@@ -2873,7 +2882,7 @@
 
   function tierLabel(tier){
     if(!tier.label) return null;
-    return ui("tierLabel_" + tier.id) || tier.label;
+    return uiFmt("tierLabel_" + tier.id, { icon: iconImg("confetti", "inline-icon") }) || tier.label;
   }
 
   function showMiningRewardPopup(reward){
@@ -2973,14 +2982,14 @@
   });
 
   var toastContainerEl = document.getElementById("toastContainer");
-  var TOAST_ICONS = { level:"⭐", diamond:"💎", mine:"⛏️", rebirth:"♻️", info:"ℹ️", achievement:"🏆" };
+  var TOAST_ICONS = { level:"star", diamond:"diamond", mine:"shop", rebirth:"recycle", info:"info", achievement:"trophy" };
   var TOAST_MAX_STACK = 3;
 
   function showToast(msg, type){
     var icon = TOAST_ICONS[type] || TOAST_ICONS.info;
     var item = document.createElement("div");
     item.className = "toast-item";
-    item.innerHTML = '<span class="toast-icon">' + icon + '</span><span class="toast-text">' + msg + '</span>';
+    item.innerHTML = '<span class="toast-icon">' + iconImg(icon) + '</span><span class="toast-text">' + msg + '</span>';
     toastContainerEl.appendChild(item);
 
     while(toastContainerEl.children.length > TOAST_MAX_STACK){
@@ -3354,17 +3363,17 @@
   function applyStaticTranslations(){
     settingsToggleBtn.title = ui("settings");
     document.getElementById("menuToggleBtn").title = ui("menu");
-    document.getElementById("settingsTitle").textContent = "⚙️ " + ui("settings");
-    document.getElementById("soundLabel").textContent = "🔊 " + ui("sound");
-    document.getElementById("hapticsLabel").textContent = "📳 " + ui("haptics");
-    document.getElementById("languageLabel").textContent = "🌐 " + ui("language");
+    document.getElementById("settingsTitle").innerHTML = iconImg("gear") + " " + ui("settings");
+    document.getElementById("soundLabel").innerHTML = iconImg("speaker") + " " + ui("sound");
+    document.getElementById("hapticsLabel").innerHTML = iconImg("haptic") + " " + ui("haptics");
+    document.getElementById("languageLabel").innerHTML = iconImg("globe") + " " + ui("language");
     settingsCloseBtn.textContent = ui("done");
     document.getElementById("creditsLabel").textContent = ui("creditsLabel");
     clickBtn.setAttribute("aria-label", ui("drillAria"));
-    document.getElementById("rushHourBanner").textContent = ui("rushHourBanner");
+    document.getElementById("rushHourBanner").innerHTML = uiFmt("rushHourBanner", { icon: iconImg("lightning") });
     document.getElementById("shopToolbarLabel").textContent = ui("buy");
     document.getElementById("qtyMaxBtn").textContent = ui("max");
-    document.getElementById("rebirthConfirmTitle").textContent = "♻️ " + ui("rebirthConfirmTitle");
+    document.getElementById("rebirthConfirmTitle").innerHTML = iconImg("recycle") + " " + ui("rebirthConfirmTitle");
     rebirthConfirmCancelBtn.textContent = ui("cancel");
     rebirthConfirmOkBtn.textContent = ui("beReborn");
     document.getElementById("farmSummaryKgLabel").textContent = ui("oreMinedLabel");
@@ -3379,7 +3388,7 @@
     document.getElementById("openAetherBtn").querySelector(".menu-tile-name").textContent = ui("tabAether");
     document.getElementById("openStatsBtn").querySelector(".menu-tile-name").textContent = ui("tabStats");
     document.getElementById("openAchievementsBtn").querySelector(".menu-tile-name").textContent = ui("tabAchievements");
-    document.getElementById("cropPickerTitle").textContent = "✨ " + ui("cropPickerTitle");
+    document.getElementById("cropPickerTitle").innerHTML = iconImg("sparkle") + " " + ui("cropPickerTitle");
     cropPickerCancelBtn.textContent = ui("cancel");
     renderLanguageButtons();
   }
@@ -3521,7 +3530,7 @@
     positionRushHourBanner();
     rushHourBannerEl.classList.add("active");
     updateRushHourBarFill();
-    showToast(ui("toastRushHour"), "achievement");
+    showToast(uiFmt("toastRushHour", { icon: iconImg("lightning", "inline-icon") }), "achievement");
     playSound("rebirth");
     triggerHaptic("HEAVY");
     save();
@@ -3590,10 +3599,14 @@
     return '<img src="assets/ore-' + mineId + '.png" alt="">';
   }
 
+  function iconImg(name, extraClass){
+    return '<img src="assets/icon-' + name + '.png" alt=""' + (extraClass ? ' class="' + extraClass + '"' : '') + '>';
+  }
+
   function renderMineSelector(){
     var active = getActiveMine();
     mineDropdownEmojiEl.innerHTML = oreTextureImg(active.id);
-    mineDropdownLabelEl.textContent = (state.masteredMines[active.id] ? "⭐ " : "") + mineName(active);
+    mineDropdownLabelEl.innerHTML = (state.masteredMines[active.id] ? iconImg("star") + " " : "") + mineName(active);
 
     mineDropdownListEl.innerHTML = "";
     MINES.forEach(function(mine){
@@ -3605,15 +3618,15 @@
 
       var metaHtml;
       if(unlocked){
-        var progressLabel = mastered ? ("⭐ " + ui("mastered")) : "";
+        var progressLabel = mastered ? (iconImg("star", "inline-icon") + " " + ui("mastered")) : "";
         metaHtml = isActive ? (ui("active") + (progressLabel ? " · " + progressLabel : "")) : progressLabel;
       } else {
-        metaHtml = "🔒 Lvl " + mine.requiredLevel + " · " + formatNumber(getMineUnlockCost(mine)) + " kg";
+        metaHtml = iconImg("lock", "inline-icon") + " Lvl " + mine.requiredLevel + " · " + formatNumber(getMineUnlockCost(mine)) + " kg";
       }
 
       el.innerHTML =
         '<span class="mine-option-emoji">' + oreTextureImg(mine.id) + '</span>' +
-        '<span class="mine-option-name">' + (mastered ? "⭐ " : "") + mineName(mine) + '</span>' +
+        '<span class="mine-option-name">' + (mastered ? iconImg("star", "inline-icon") + " " : "") + mineName(mine) + '</span>' +
         '<span class="mine-option-meta">' + metaHtml + '</span>';
 
       el.addEventListener("click", function(){
@@ -3646,7 +3659,7 @@
           '<div class="shop-sub">' + multiplierSub(m) + ' · Level ' + level + '</div>' +
         '</div>' +
         '<div class="shop-meta">' +
-          '<div class="shop-cost">💎 ' + formatNumber(cost) + '</div>' +
+          '<div class="shop-cost">' + iconImg("diamond", "inline-icon") + ' ' + formatNumber(cost) + '</div>' +
           '<div class="shop-count">Lvl ' + level + '</div>' +
         '</div>';
 
@@ -3830,13 +3843,13 @@
 
     if(!unlocked){
       card.innerHTML =
-        '<div class="rebirth-title">' + ui("rebirthLockedTitle") + '</div>' +
+        '<div class="rebirth-title">' + uiFmt("rebirthLockedTitle", { icon: iconImg("lock", "inline-icon") }) + '</div>' +
         '<div class="rebirth-sub">' + ui("rebirthLockedSub") + '</div>';
     } else {
       var coresPreview = coresForRebirth();
       card.innerHTML =
         '<div class="rebirth-title">' + ui("rebirthReadyTitle") + '</div>' +
-        '<div class="rebirth-sub">' + uiFmt("rebirthReadySub", { n: "<strong>" + coresPreview + "</strong>" }) + '</div>' +
+        '<div class="rebirth-sub">' + uiFmt("rebirthReadySub", { n: "<strong>" + coresPreview + "</strong>", icon: iconImg("core", "inline-icon") }) + '</div>' +
         '<button class="rebirth-btn" id="rebirthConfirmBtn">' + ui("rebirthReadyBtn") + '</button>';
     }
     rebirthPanel.appendChild(card);
@@ -3844,8 +3857,8 @@
     var statsRow = document.createElement("div");
     statsRow.className = "rebirth-stats";
     statsRow.innerHTML =
-      '<span>💠 ' + uiFmt("rebirthCoresRow", { n: formatNumber(state.cores) }) + '</span>' +
-      '<span>♻️ ' + uiFmt("rebirthCountRow", { n: state.rebirths }) + '</span>';
+      '<span>' + iconImg("core", "inline-icon") + ' ' + uiFmt("rebirthCoresRow", { n: formatNumber(state.cores) }) + '</span>' +
+      '<span>' + iconImg("recycle", "inline-icon") + ' ' + uiFmt("rebirthCountRow", { n: state.rebirths }) + '</span>';
     rebirthPanel.appendChild(statsRow);
 
     var anchorItem = document.createElement("div");
@@ -3853,28 +3866,28 @@
       anchorItem.className = "shop-item achievement-item unlocked";
       anchorItem.innerHTML =
         '<div class="shop-info">' +
-          '<div class="shop-name">✨ ' + ui("aetherAnchorTitle") + '</div>' +
+          '<div class="shop-name">' + iconImg("sparkle", "inline-icon") + ' ' + ui("aetherAnchorTitle") + '</div>' +
           '<div class="shop-sub">' + ui("aetherAnchorDoneNote") + '</div>' +
         '</div>' +
-        '<div class="shop-meta"><div class="shop-cost">✅</div></div>';
+        '<div class="shop-meta"><div class="shop-cost">' + iconImg("check", "inline-icon") + '</div></div>';
     } else if(canBuyAetherAnchor()){
       var anchorAffordable = state.cores >= AETHER_ANCHOR_COST;
       anchorItem.className = "shop-item" + (anchorAffordable ? " affordable" : "");
       anchorItem.innerHTML =
         '<div class="shop-info">' +
-          '<div class="shop-name">✨ ' + ui("aetherAnchorTitle") + '</div>' +
+          '<div class="shop-name">' + iconImg("sparkle", "inline-icon") + ' ' + ui("aetherAnchorTitle") + '</div>' +
           '<div class="shop-sub">' + ui("aetherAnchorLore") + '</div>' +
         '</div>' +
-        '<div class="shop-meta"><div class="shop-cost">💠 ' + AETHER_ANCHOR_COST + '</div></div>';
+        '<div class="shop-meta"><div class="shop-cost">' + iconImg("core", "inline-icon") + ' ' + AETHER_ANCHOR_COST + '</div></div>';
       anchorItem.addEventListener("click", buyAetherAnchor);
     } else {
       anchorItem.className = "shop-item locked";
       anchorItem.innerHTML =
         '<div class="shop-info">' +
-          '<div class="shop-name">✨ ' + ui("aetherAnchorTitle") + '</div>' +
-          '<div class="shop-sub">' + uiFmt("aetherAnchorLockedHint", { n: AETHER_ANCHOR_MIN_REBIRTHS }) + '</div>' +
+          '<div class="shop-name">' + iconImg("sparkle", "inline-icon") + ' ' + ui("aetherAnchorTitle") + '</div>' +
+          '<div class="shop-sub">' + uiFmt("aetherAnchorLockedHint", { n: AETHER_ANCHOR_MIN_REBIRTHS, icon: iconImg("lock", "inline-icon") }) + '</div>' +
         '</div>' +
-        '<div class="shop-meta"><div class="shop-cost">🔒</div></div>';
+        '<div class="shop-meta"><div class="shop-cost">' + iconImg("lock", "inline-icon") + '</div></div>';
     }
     rebirthPanel.appendChild(anchorItem);
 
@@ -3890,7 +3903,7 @@
           '<div class="shop-sub">' + coreUpgradeSub(u) + ' · ' + ui("stageWord") + ' ' + level + '</div>' +
         '</div>' +
         '<div class="shop-meta">' +
-          '<div class="shop-cost">💠 ' + formatNumber(cost) + '</div>' +
+          '<div class="shop-cost">' + iconImg("core", "inline-icon") + ' ' + formatNumber(cost) + '</div>' +
           '<div class="shop-count">' + ui("stageWord") + ' ' + level + '</div>' +
         '</div>';
       item.addEventListener("click", function(){ buyCoreUpgrade(u); });
@@ -3925,26 +3938,26 @@
 
       var subHtml;
       if(!unlocked){
-        subHtml = '<div class="mastery-tier-row">' + uiFmt("masteryLocked", { lvl: mine.requiredLevel }) + '</div>';
+        subHtml = '<div class="mastery-tier-row">' + uiFmt("masteryLocked", { lvl: mine.requiredLevel, icon: iconImg("lock", "inline-icon") }) + '</div>';
       } else if(mastered){
-        subHtml = '<div class="mastery-tier-row done">' + uiFmt("masteryMasteredNote", { pct: Math.round((MASTERY_BONUS_PER_MINE - 1) * 100) }) + '</div>';
+        subHtml = '<div class="mastery-tier-row done">' + uiFmt("masteryMasteredNote", { pct: Math.round((MASTERY_BONUS_PER_MINE - 1) * 100), icon: iconImg("star", "inline-icon") }) + '</div>';
       } else {
         subHtml = getMineMasteryProgress(mine.id).map(function(p){
           var done = p.count >= p.threshold;
           return '<div class="mastery-tier-row' + (done ? ' done' : '') + '">' + generatorName(p.gen) +
             ' <span class="mastery-tier-count">' + Math.min(p.count, p.threshold) + '/' + p.threshold + '</span></div>';
         }).join("") +
-        '<div class="mastery-tier-row mastery-reward-row">' + uiFmt("masteryRewardPreview", { reward: getMasteryReward(idx), pct: Math.round((MASTERY_BONUS_PER_MINE - 1) * 100) }) + '</div>';
+        '<div class="mastery-tier-row mastery-reward-row">' + uiFmt("masteryRewardPreview", { reward: getMasteryReward(idx), pct: Math.round((MASTERY_BONUS_PER_MINE - 1) * 100), icon: iconImg("diamond", "inline-icon") }) + '</div>';
       }
 
       item.innerHTML =
         '<div class="shop-icon">' + oreTextureImg(mine.id) + '</div>' +
         '<div class="shop-info">' +
-          '<div class="shop-name">' + (mastered ? "⭐ " : "") + mineName(mine) + '</div>' +
+          '<div class="shop-name">' + (mastered ? iconImg("star", "inline-icon") + " " : "") + mineName(mine) + '</div>' +
           subHtml +
         '</div>' +
         '<div class="shop-meta">' +
-          '<div class="shop-cost">' + (mastered ? "✅" : (unlocked ? "" : "🔒")) + '</div>' +
+          '<div class="shop-cost">' + (mastered ? iconImg("check", "inline-icon") : (unlocked ? "" : iconImg("lock", "inline-icon"))) + '</div>' +
         '</div>';
       masteryPanel.appendChild(item);
     });
@@ -3957,7 +3970,7 @@
       var lockedCard = document.createElement("div");
       lockedCard.className = "rebirth-card";
       lockedCard.innerHTML =
-        '<div class="rebirth-title">' + ui("aetherLockedTitle") + '</div>' +
+        '<div class="rebirth-title">' + uiFmt("aetherLockedTitle", { icon: iconImg("lock", "inline-icon") }) + '</div>' +
         '<div class="rebirth-sub">' + ui("aetherLockedSub") + '</div>';
       aetherPanel.appendChild(lockedCard);
       return;
@@ -3965,7 +3978,7 @@
 
     var summary = document.createElement("div");
     summary.className = "aether-summary";
-    summary.innerHTML = '<span>✨ ' + uiFmt("aetherCurrencyRow", { n: formatNumber(state.aetherium) }) + '</span>';
+    summary.innerHTML = '<span>' + iconImg("sparkle", "inline-icon") + ' ' + uiFmt("aetherCurrencyRow", { n: formatNumber(state.aetherium) }) + '</span>';
     aetherPanel.appendChild(summary);
 
     var grid = document.createElement("div");
@@ -3996,7 +4009,7 @@
       } else {
         cell.className = "aether-plot empty";
         cell.innerHTML =
-          '<div class="aether-plot-emoji">➕</div>' +
+          '<div class="aether-plot-emoji">' + iconImg("sprout") + '</div>' +
           '<div class="aether-plot-name">' + ui("aetherPlant") + '</div>';
         cell.addEventListener("click", function(){ openCropPicker(idx); });
       }
@@ -4011,9 +4024,9 @@
       buyCell.style.opacity = plotAffordable ? "1" : "0.5";
       buyCell.style.cursor = plotAffordable ? "pointer" : "default";
       buyCell.innerHTML =
-        '<div class="aether-plot-emoji">🔓</div>' +
+        '<div class="aether-plot-emoji">' + iconImg("unlock") + '</div>' +
         '<div class="aether-plot-name">' + ui("aetherNewPlot") + '</div>' +
-        '<div class="aether-plot-cost">✨ ' + formatNumber(nextCost) + '</div>';
+        '<div class="aether-plot-cost">' + iconImg("sparkle", "inline-icon") + ' ' + formatNumber(nextCost) + '</div>';
       if(plotAffordable){
         buyCell.addEventListener("click", buyAetherPlot);
       }
@@ -4034,7 +4047,7 @@
           '<div class="shop-sub">' + aetherUpgradeSub(u) + ' · ' + ui("stageWord") + ' ' + level + '</div>' +
         '</div>' +
         '<div class="shop-meta">' +
-          '<div class="shop-cost">✨ ' + formatNumber(cost) + '</div>' +
+          '<div class="shop-cost">' + iconImg("sparkle", "inline-icon") + ' ' + formatNumber(cost) + '</div>' +
           '<div class="shop-count">' + ui("stageWord") + ' ' + level + '</div>' +
         '</div>';
       item.addEventListener("click", function(){ buyAetherUpgrade(u); });
@@ -4113,7 +4126,7 @@
     renderStatsPanel();
     renderMasteryPanel();
     renderAetherPanel();
-    showToast(uiFmt("toastReborn", { n: coresGained }), "rebirth");
+    showToast(uiFmt("toastReborn", { n: coresGained, icon: iconImg("core", "inline-icon") }), "rebirth");
     playSound("rebirth");
     triggerHaptic("HEAVY");
     checkAchievements();
@@ -4163,12 +4176,12 @@
       item.className = "shop-item achievement-item" + (unlocked ? " unlocked" : "");
       item.innerHTML =
         '<div class="shop-info">' +
-          '<div class="shop-name">' + a.icon + ' ' + achievementName(a) + '</div>' +
+          '<div class="shop-name"><img class="achievement-icon" src="' + a.icon + '" alt=""> ' + achievementName(a) + '</div>' +
           '<div class="shop-sub">' + achievementDesc(a) + (unlocked ? "" : " · " + formatAchievementValue(current, a.format) + " / " + formatAchievementValue(a.target, a.format)) + '</div>' +
         '</div>' +
         '<div class="shop-meta">' +
-          '<div class="shop-cost">' + (unlocked ? "✅" : "🔒") + '</div>' +
-          '<div class="shop-count">+' + a.reward + ' 💎</div>' +
+          '<div class="shop-cost">' + iconImg(unlocked ? "check" : "lock", "inline-icon") + '</div>' +
+          '<div class="shop-count">+' + a.reward + ' ' + iconImg("diamond", "inline-icon") + '</div>' +
         '</div>';
       achievementsPanel.appendChild(item);
     });
@@ -4182,7 +4195,7 @@
         state.unlockedAchievements[a.id] = true;
         state.diamonds += a.reward;
         state.lifetimeDiamonds += a.reward;
-        showToast(uiFmt("toastAchievementUnlocked", { name: achievementName(a), reward: a.reward }), "achievement");
+        showToast(uiFmt("toastAchievementUnlocked", { name: achievementName(a), reward: a.reward, icon: iconImg("diamond", "inline-icon") }), "achievement");
         playSound("diamond");
         triggerHaptic("MEDIUM");
         grantedAny = true;
@@ -4197,7 +4210,7 @@
   function spawnFloatPop(text, isDiamond){
     var pop = document.createElement("div");
     pop.className = "float-pop" + (isDiamond ? " diamond" : "");
-    pop.textContent = text;
+    pop.innerHTML = text;
     pop.style.left = (isDiamond ? (20 + Math.random() * 20) : (45 + Math.random() * 10)) + "%";
     clickArea.appendChild(pop);
     setTimeout(function(){ pop.remove(); }, 800);
@@ -4230,8 +4243,8 @@
     if(Math.random() < diamondChance){
       state.diamonds += 1;
       state.lifetimeDiamonds += 1;
-      spawnFloatPop("+1 💎", true);
-      showToast(ui("toastDiamondFound"), "diamond");
+      spawnFloatPop("+1 " + iconImg("diamond", "inline-icon"), true);
+      showToast(uiFmt("toastDiamondFound", { icon: iconImg("diamond", "inline-icon") }), "diamond");
       playSound("diamond");
       triggerHaptic("MEDIUM");
       renderMultiplier();
