@@ -1515,35 +1515,42 @@
   // Kosten/baseValue-Ratio waechst jetzt DURCHGEHEND glatt (kein Sprung mehr
   // bei Netherrack), mit dem staerksten relativen Anstieg genau um Diamant/
   // Netherrack herum - behebt den gemeldeten Ueberschuss dort direkt, statt
-  // nur weiter hinten nachzuschaerfen. Level-Anforderungen fuer Erde-Kohle
-  // ebenfalls leicht angehoben (Level war nie die eigentliche Bremse, aber
-  // soll zumindest nicht mehr komplett trivial sein).
+  // nur weiter hinten nachzuschaerfen.
+  //
+  // Level-Kurve 2026-07-22 ein zweites Mal nachgezogen: der erste Versuch
+  // (nur Erde-Kohle leicht angehoben) liess zwischen Kohle und Kupfer nur 1
+  // Level Abstand - praktisch kein Gate mehr. Jetzt durchgehend 3-4 Level
+  // Abstand pro Mine (vorher 1-5 wild gemischt), damit man nicht mehr im
+  // Vorbeigehen an Kies/Stein/Sand/etc. leveltechnisch vorbeizieht. Bewusst
+  // moderat gehalten (Ende bei Level 85 statt einer zwischenzeitlich erwogenen
+  // 145) - zu hoch angehoben wuerde Level selbst zum langsameren Gate werden
+  // und denselben Erz-Ueberschuss-Effekt nur umgedreht wieder erzeugen.
   var MINES = [
     { id:"dirt",       name:"Erde",         unlockCost:0,             requiredLevel:1,  baseValue:0.5   },
     { id:"gravel",     name:"Kies",         unlockCost:3600,          requiredLevel:4,  baseValue:1     },
-    { id:"stone",      name:"Stein",        unlockCost:13000,         requiredLevel:6,  baseValue:2     },
-    { id:"sand",       name:"Sand",         unlockCost:55000,         requiredLevel:9,  baseValue:3.5   },
-    { id:"clay",       name:"Ton",          unlockCost:100000,        requiredLevel:11, baseValue:4.5   },
-    { id:"granite",    name:"Granit",       unlockCost:280000,        requiredLevel:13, baseValue:7     },
-    { id:"coal",       name:"Kohle",        unlockCost:700000,        requiredLevel:15, baseValue:10    },
-    { id:"copper",     name:"Kupfer",       unlockCost:1900000,       requiredLevel:16, baseValue:16    },
-    { id:"iron",       name:"Eisen",        unlockCost:5400000,       requiredLevel:18, baseValue:26    },
-    { id:"redstone",   name:"Funkenstein",     unlockCost:15000000,     requiredLevel:20, baseValue:42    },
-    { id:"lapis",      name:"Lapis",           unlockCost:39000000,     requiredLevel:22, baseValue:68    },
-    { id:"gold",       name:"Gold",            unlockCost:100000000,    requiredLevel:24, baseValue:110   },
-    { id:"amethyst",   name:"Amethyst",        unlockCost:270000000,    requiredLevel:26, baseValue:180   },
-    { id:"emerald",    name:"Smaragd",         unlockCost:700000000,    requiredLevel:28, baseValue:290   },
-    { id:"diamond",    name:"Diamant",         unlockCost:1800000000,   requiredLevel:30, baseValue:470   },
-    { id:"netherrack", name:"Glutgestein",     unlockCost:4400000000,   requiredLevel:33, baseValue:760   },
-    { id:"quartz",     name:"Quarz",           unlockCost:11000000000,  requiredLevel:36, baseValue:1230  },
-    { id:"glowstone",  name:"Glimmerkristall", unlockCost:27000000000,  requiredLevel:39, baseValue:2000  },
-    { id:"nethergold", name:"Glutgold",        unlockCost:63000000000,  requiredLevel:42, baseValue:3200  },
-    { id:"blackstone", name:"Tiefenbasalt",    unlockCost:150000000000, requiredLevel:45, baseValue:5200  },
-    { id:"magma",      name:"Magma",           unlockCost:340000000000, requiredLevel:48, baseValue:8400  },
-    { id:"obsidian",   name:"Obsidian",        unlockCost:790000000000, requiredLevel:52, baseValue:13600 },
-    { id:"enderpearl", name:"Leerenperle",     unlockCost:1800000000000,requiredLevel:56, baseValue:22000 },
-    { id:"chorus",     name:"Kristallblüte",   unlockCost:4000000000000,requiredLevel:60, baseValue:36000 },
-    { id:"netherite",  name:"Urmetall",        unlockCost:8700000000000,requiredLevel:65, baseValue:58000 }
+    { id:"stone",      name:"Stein",        unlockCost:13000,         requiredLevel:7,  baseValue:2     },
+    { id:"sand",       name:"Sand",         unlockCost:55000,         requiredLevel:10, baseValue:3.5   },
+    { id:"clay",       name:"Ton",          unlockCost:100000,        requiredLevel:13, baseValue:4.5   },
+    { id:"granite",    name:"Granit",       unlockCost:280000,        requiredLevel:16, baseValue:7     },
+    { id:"coal",       name:"Kohle",        unlockCost:700000,        requiredLevel:19, baseValue:10    },
+    { id:"copper",     name:"Kupfer",       unlockCost:1900000,       requiredLevel:22, baseValue:16    },
+    { id:"iron",       name:"Eisen",        unlockCost:5400000,       requiredLevel:25, baseValue:26    },
+    { id:"redstone",   name:"Funkenstein",     unlockCost:15000000,     requiredLevel:28, baseValue:42    },
+    { id:"lapis",      name:"Lapis",           unlockCost:39000000,     requiredLevel:31, baseValue:68    },
+    { id:"gold",       name:"Gold",            unlockCost:100000000,    requiredLevel:34, baseValue:110   },
+    { id:"amethyst",   name:"Amethyst",        unlockCost:270000000,    requiredLevel:37, baseValue:180   },
+    { id:"emerald",    name:"Smaragd",         unlockCost:700000000,    requiredLevel:41, baseValue:290   },
+    { id:"diamond",    name:"Diamant",         unlockCost:1800000000,   requiredLevel:45, baseValue:470   },
+    { id:"netherrack", name:"Glutgestein",     unlockCost:4400000000,   requiredLevel:49, baseValue:760   },
+    { id:"quartz",     name:"Quarz",           unlockCost:11000000000,  requiredLevel:53, baseValue:1230  },
+    { id:"glowstone",  name:"Glimmerkristall", unlockCost:27000000000,  requiredLevel:57, baseValue:2000  },
+    { id:"nethergold", name:"Glutgold",        unlockCost:63000000000,  requiredLevel:61, baseValue:3200  },
+    { id:"blackstone", name:"Tiefenbasalt",    unlockCost:150000000000, requiredLevel:65, baseValue:5200  },
+    { id:"magma",      name:"Magma",           unlockCost:340000000000, requiredLevel:69, baseValue:8400  },
+    { id:"obsidian",   name:"Obsidian",        unlockCost:790000000000, requiredLevel:73, baseValue:13600 },
+    { id:"enderpearl", name:"Leerenperle",     unlockCost:1800000000000,requiredLevel:77, baseValue:22000 },
+    { id:"chorus",     name:"Kristallblüte",   unlockCost:4000000000000,requiredLevel:81, baseValue:36000 },
+    { id:"netherite",  name:"Urmetall",        unlockCost:8700000000000,requiredLevel:85, baseValue:58000 }
   ];
 
   var GENERATOR_TIERS = [
