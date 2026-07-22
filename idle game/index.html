@@ -2395,8 +2395,19 @@
     return Math.floor(150 * Math.pow(level, 1.4));
   }
 
+  // Reine level^1.8-Formel war noch auf die alte, viel niedrigere
+  // Minen-Kostenkurve kalibriert - waechst polynomiell, waehrend die Kosten
+  // annaehernd exponentiell wachsen, also faellt sie zwangsläufig immer
+  // weiter zurueck (bei Kies noch ~17% der Freischaltkosten, ab Kohle/Kupfer
+  // praktisch Null). Statt wieder eine statische Zahl zu raten, die beim
+  // naechsten Kosten-Update erneut veraltet, koppelt der zweite Term an die
+  // AKTUELLE Foerderrate (gleiches Muster wie grantKg()/Foerder-Sprung/
+  // Offline-Nachholung: "X Sekunden Produktion"). Bewusst niedrig gewaehlt
+  // (15s) - soll ein spuerbares Extra beim Levelaufstieg sein, nicht staerker
+  // als ein durchschnittlicher Mining-Popup-Fund, damit man sich weiterhin
+  // primaer ueber Generatoren/Minen hocharbeitet statt ueber Level-Ups.
   function creditsRewardForLevel(level){
-    return Math.floor(50 * Math.pow(level, 1.8));
+    return Math.floor(Math.max(50 * Math.pow(level, 1.8), getTotalCps() * 15));
   }
 
   function diamondsRewardForLevel(level){
