@@ -1508,36 +1508,42 @@
 
   var SAVE_KEY = "neonIdleSave";
 
+  // Kosten-Kurve 2026-07-22 neu kalibriert (Praxistest ergab: Erde-Kohle rushed
+  // zu schnell durch, ab Diamant fuehlte sich die Foerderung durch einen
+  // Ueberschuss an, danach kam der alte steilere Anstieg erst ab Netherrack
+  // abrupt wie eine Wand statt eines fliessenden Uebergangs). Neue Kurve: die
+  // Kosten/baseValue-Ratio waechst jetzt DURCHGEHEND glatt (kein Sprung mehr
+  // bei Netherrack), mit dem staerksten relativen Anstieg genau um Diamant/
+  // Netherrack herum - behebt den gemeldeten Ueberschuss dort direkt, statt
+  // nur weiter hinten nachzuschaerfen. Level-Anforderungen fuer Erde-Kohle
+  // ebenfalls leicht angehoben (Level war nie die eigentliche Bremse, aber
+  // soll zumindest nicht mehr komplett trivial sein).
   var MINES = [
     { id:"dirt",       name:"Erde",         unlockCost:0,             requiredLevel:1,  baseValue:0.5   },
-    { id:"gravel",     name:"Kies",         unlockCost:3000,          requiredLevel:3,  baseValue:1     },
-    { id:"stone",      name:"Stein",        unlockCost:12000,         requiredLevel:5,  baseValue:2     },
-    { id:"sand",       name:"Sand",         unlockCost:48000,         requiredLevel:8,  baseValue:3.5   },
-    { id:"clay",       name:"Ton",          unlockCost:72000,         requiredLevel:10, baseValue:4.5   },
-    { id:"granite",    name:"Granit",       unlockCost:150000,        requiredLevel:12, baseValue:7     },
-    { id:"coal",       name:"Kohle",        unlockCost:300000,        requiredLevel:14, baseValue:10    },
-    { id:"copper",     name:"Kupfer",       unlockCost:660000,        requiredLevel:16, baseValue:16    },
-    { id:"iron",       name:"Eisen",        unlockCost:1300000,       requiredLevel:18, baseValue:26    },
-    { id:"redstone",   name:"Funkenstein",     unlockCost:2700000,      requiredLevel:20, baseValue:42    },
-    { id:"lapis",      name:"Lapis",           unlockCost:5100000,      requiredLevel:22, baseValue:68    },
-    { id:"gold",       name:"Gold",            unlockCost:9600000,      requiredLevel:24, baseValue:110   },
-    { id:"amethyst",   name:"Amethyst",        unlockCost:18000000,     requiredLevel:26, baseValue:180   },
-    { id:"emerald",    name:"Smaragd",         unlockCost:33000000,     requiredLevel:28, baseValue:290   },
-    { id:"diamond",    name:"Diamant",         unlockCost:60000000,     requiredLevel:30, baseValue:470   },
-    // Ab hier (Netherrack) wachsen die Freischaltkosten bewusst steiler als die
-    // reine baseValue-Progression (zusaetzlicher ~1.6x-Faktor pro Mine) - siehe
-    // Balance-Notiz weiter unten bei getMineUnlockCost: ohne diese Anhebung war
-    // Erz ab der Mitte des Spiels praktisch nie mehr die Bremse, nur noch Level.
-    { id:"netherrack", name:"Glutgestein",     unlockCost:190000000,    requiredLevel:33, baseValue:760   },
-    { id:"quartz",     name:"Quarz",           unlockCost:590000000,    requiredLevel:36, baseValue:1230  },
-    { id:"glowstone",  name:"Glimmerkristall", unlockCost:1700000000,   requiredLevel:39, baseValue:2000  },
-    { id:"nethergold", name:"Glutgold",        unlockCost:5100000000,   requiredLevel:42, baseValue:3200  },
-    { id:"blackstone", name:"Tiefenbasalt",    unlockCost:15000000000,  requiredLevel:45, baseValue:5200  },
-    { id:"magma",      name:"Magma",           unlockCost:45000000000,  requiredLevel:48, baseValue:8400  },
-    { id:"obsidian",   name:"Obsidian",        unlockCost:137000000000, requiredLevel:52, baseValue:13600 },
-    { id:"enderpearl", name:"Leerenperle",     unlockCost:410000000000, requiredLevel:56, baseValue:22000 },
-    { id:"chorus",     name:"Kristallblüte",   unlockCost:1200000000000,requiredLevel:60, baseValue:36000 },
-    { id:"netherite",  name:"Urmetall",        unlockCost:3600000000000,requiredLevel:65, baseValue:58000 }
+    { id:"gravel",     name:"Kies",         unlockCost:3600,          requiredLevel:4,  baseValue:1     },
+    { id:"stone",      name:"Stein",        unlockCost:13000,         requiredLevel:6,  baseValue:2     },
+    { id:"sand",       name:"Sand",         unlockCost:55000,         requiredLevel:9,  baseValue:3.5   },
+    { id:"clay",       name:"Ton",          unlockCost:100000,        requiredLevel:11, baseValue:4.5   },
+    { id:"granite",    name:"Granit",       unlockCost:280000,        requiredLevel:13, baseValue:7     },
+    { id:"coal",       name:"Kohle",        unlockCost:700000,        requiredLevel:15, baseValue:10    },
+    { id:"copper",     name:"Kupfer",       unlockCost:1900000,       requiredLevel:16, baseValue:16    },
+    { id:"iron",       name:"Eisen",        unlockCost:5400000,       requiredLevel:18, baseValue:26    },
+    { id:"redstone",   name:"Funkenstein",     unlockCost:15000000,     requiredLevel:20, baseValue:42    },
+    { id:"lapis",      name:"Lapis",           unlockCost:39000000,     requiredLevel:22, baseValue:68    },
+    { id:"gold",       name:"Gold",            unlockCost:100000000,    requiredLevel:24, baseValue:110   },
+    { id:"amethyst",   name:"Amethyst",        unlockCost:270000000,    requiredLevel:26, baseValue:180   },
+    { id:"emerald",    name:"Smaragd",         unlockCost:700000000,    requiredLevel:28, baseValue:290   },
+    { id:"diamond",    name:"Diamant",         unlockCost:1800000000,   requiredLevel:30, baseValue:470   },
+    { id:"netherrack", name:"Glutgestein",     unlockCost:4400000000,   requiredLevel:33, baseValue:760   },
+    { id:"quartz",     name:"Quarz",           unlockCost:11000000000,  requiredLevel:36, baseValue:1230  },
+    { id:"glowstone",  name:"Glimmerkristall", unlockCost:27000000000,  requiredLevel:39, baseValue:2000  },
+    { id:"nethergold", name:"Glutgold",        unlockCost:63000000000,  requiredLevel:42, baseValue:3200  },
+    { id:"blackstone", name:"Tiefenbasalt",    unlockCost:150000000000, requiredLevel:45, baseValue:5200  },
+    { id:"magma",      name:"Magma",           unlockCost:340000000000, requiredLevel:48, baseValue:8400  },
+    { id:"obsidian",   name:"Obsidian",        unlockCost:790000000000, requiredLevel:52, baseValue:13600 },
+    { id:"enderpearl", name:"Leerenperle",     unlockCost:1800000000000,requiredLevel:56, baseValue:22000 },
+    { id:"chorus",     name:"Kristallblüte",   unlockCost:4000000000000,requiredLevel:60, baseValue:36000 },
+    { id:"netherite",  name:"Urmetall",        unlockCost:8700000000000,requiredLevel:65, baseValue:58000 }
   ];
 
   var GENERATOR_TIERS = [
@@ -1692,8 +1698,8 @@
   }
 
   var MULTIPLIERS = [
-    { id:"clickMult",   name:"Bohrer-Verstärkung", icon:"assets/icon-clickmult.png",  baseCost:5,  sub:"+25% Erz pro Bohrschlag" },
-    { id:"cpsMult",     name:"Förderband-Boost",   icon:"assets/icon-multiplier.png", baseCost:8,  sub:"+25% Gesamtförderung" },
+    { id:"clickMult",   name:"Bohrer-Verstärkung", icon:"assets/icon-clickmult.png",  baseCost:5,  sub:"+30% Erz pro Bohrschlag" },
+    { id:"cpsMult",     name:"Förderband-Boost",   icon:"assets/icon-multiplier.png", baseCost:8,  sub:"+15% Gesamtförderung" },
     { id:"comboWindow", name:"Kombo-Ausdauer",     icon:"assets/icon-multiplier.png", baseCost:6,  sub:"+150ms Kombo-Zeitfenster pro Stufe" },
     { id:"comboFocus",  name:"Fokus",              icon:"assets/icon-clickmult.png",  baseCost:10, sub:"+0,3 maximaler Kombo-Multiplikator pro Stufe" }
   ];
@@ -1707,7 +1713,7 @@
     { id:"startBoost",     name:"Kopfstart",           baseCost:2, growth:2.2, sub:"Startkapital nach Rebirth verdoppelt sich pro Stufe" },
     { id:"diamondLuck",    name:"Kernglück",           baseCost:3, growth:1.8, sub:"+0,2 %-Punkte Diamant-Fundchance pro Stufe" },
     { id:"rushFrequency",  name:"Zeitgefühl",          baseCost:4, growth:1.9, sub:"Rush Hour tritt ~15% häufiger auf pro Stufe" },
-    { id:"xpBoost",        name:"Erinnerung",          baseCost:2, growth:1.7, sub:"+8% XP pro Stufe" },
+    { id:"xpBoost",        name:"Erinnerung",          baseCost:2, growth:1.7, sub:"+15% XP pro Stufe" },
     { id:"unlockDiscount", name:"Verhandlungsgeschick", baseCost:3, growth:1.75, sub:"-5% Minen-Freischaltungskosten pro Stufe" },
     { id:"coreYield",      name:"Vermächtnis",         baseCost:5, growth:2.5, sub:"+5% Kerne pro Rebirth pro Stufe" }
   ];
@@ -2024,14 +2030,14 @@
     startBoost:     { en:{ name:"Head Start",        sub:"Starting capital after Rebirth doubles per level" }, es:{ name:"Ventaja Inicial",     sub:"El capital inicial tras el Renacimiento se duplica por nivel" } },
     diamondLuck:    { en:{ name:"Core Luck",         sub:"+0.2 percentage points diamond find chance per level" }, es:{ name:"Suerte Nuclear",   sub:"+0,2 puntos porcentuales de probabilidad de diamante por nivel" } },
     rushFrequency:  { en:{ name:"Time Sense",        sub:"Rush Hour occurs ~15% more often per level" },      es:{ name:"Sentido del Tiempo",  sub:"La Hora Punta ocurre ~15% más a menudo por nivel" } },
-    xpBoost:        { en:{ name:"Memory",            sub:"+8% XP per level" },                                es:{ name:"Memoria",             sub:"+8% XP por nivel" } },
+    xpBoost:        { en:{ name:"Memory",            sub:"+15% XP per level" },                               es:{ name:"Memoria",             sub:"+15% XP por nivel" } },
     unlockDiscount: { en:{ name:"Negotiation Skill", sub:"-5% mine unlock cost per level" },                  es:{ name:"Habilidad Negociadora", sub:"-5% coste de desbloqueo de minas por nivel" } },
     coreYield:      { en:{ name:"Legacy",            sub:"+5% Cores per Rebirth per level" },                 es:{ name:"Legado",              sub:"+5% Núcleos por Renacimiento por nivel" } }
   };
 
   var MULTIPLIER_I18N = {
-    clickMult:   { en:{ name:"Drill Amplifier", sub:"+25% ore per drill strike" },                  es:{ name:"Amplificador de Taladro", sub:"+25% mineral por golpe de taladro" } },
-    cpsMult:     { en:{ name:"Conveyor Boost",  sub:"+25% total production" },                       es:{ name:"Impulso de Cinta",        sub:"+25% producción total" } },
+    clickMult:   { en:{ name:"Drill Amplifier", sub:"+30% ore per drill strike" },                  es:{ name:"Amplificador de Taladro", sub:"+30% mineral por golpe de taladro" } },
+    cpsMult:     { en:{ name:"Conveyor Boost",  sub:"+15% total production" },                       es:{ name:"Impulso de Cinta",        sub:"+15% producción total" } },
     comboWindow: { en:{ name:"Combo Stamina",   sub:"+150ms combo time window per level" },          es:{ name:"Resistencia de Combo",    sub:"+150ms de ventana de combo por nivel" } },
     comboFocus:  { en:{ name:"Focus",           sub:"+0.3 maximum combo multiplier per level" },     es:{ name:"Concentración",           sub:"+0,3 multiplicador de combo máximo por nivel" } }
   };
@@ -2533,7 +2539,7 @@
 
   function getClickPower(){
     var mine = getActiveMine();
-    return 1 * mine.baseValue * Math.pow(1.25, state.multiplierLevels.clickMult) * getCoreProductionMultiplier() * getRushHourCpsMultiplier();
+    return 1 * mine.baseValue * Math.pow(1.3, state.multiplierLevels.clickMult) * getCoreProductionMultiplier() * getRushHourCpsMultiplier();
   }
 
   // Jede freigeschaltete Mine (ueber die Start-Mine hinaus) gibt einen kleinen
@@ -2627,7 +2633,7 @@
   // enthalten (kurzlebiger Klick-Streak, wuerde die Shop-Anzeige nur flackern
   // lassen statt echten Boost-Stand zu zeigen).
   function getCpsMultiplierChain(){
-    return Math.pow(1.25, state.multiplierLevels.cpsMult) * getCoreProductionMultiplier() * getMineUnlockBonus() * getMasteryProductionMultiplier() * getAetherProductionMultiplier() * getRushHourCpsMultiplier();
+    return Math.pow(1.15, state.multiplierLevels.cpsMult) * getCoreProductionMultiplier() * getMineUnlockBonus() * getMasteryProductionMultiplier() * getAetherProductionMultiplier() * getRushHourCpsMultiplier();
   }
 
   function getTotalCps(){
@@ -2666,7 +2672,7 @@
   // getPassiveXpPerSecond() bleibt die eigentliche Bremse gegen erneute
   // XP-Explosionen bei riesigen Foerderraten (das war der urspruengliche Bug).
   function getCoreXpMultiplier(){
-    var linear = 1 + (state.coreUpgrades.xpBoost || 0) * 0.08;
+    var linear = 1 + (state.coreUpgrades.xpBoost || 0) * 0.15;
     return Math.sqrt(getCoreProductionMultiplier()) * linear;
   }
 
