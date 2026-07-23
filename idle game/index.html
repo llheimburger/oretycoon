@@ -900,6 +900,23 @@
     color:var(--text-main);
   }
 
+  /* Aether-Panel bekommt einen eigenstaendigen, hellen Hintergrund (blauer
+     Himmel, Wolken, Wiese) statt der geteilten dunklen Modal-Flaeche - bewusster
+     visueller Bruch, passend zum "helle Gegenwelt"-Konzept. Modal-Header hat
+     selbst keinen Hintergrund (siehe .modal-header), daher braucht nur der
+     Titel-Text eine dunkle Kontrastfarbe; alle Panel-Inhalte (.shop-item,
+     .aether-plot, .aether-summary, ...) haben ohnehin eigene dunkle
+     Kartenhintergruende und bleiben unveraendert lesbar. */
+  .modal-overlay.theme-aether .modal-sheet{
+    background-image:url('assets/aether-scene-bg.png');
+    background-size:cover;
+    background-position:center bottom;
+  }
+  .modal-overlay.theme-aether .modal-title{
+    color:#2a4a1e;
+    text-shadow:0 1px 3px rgba(255,255,255,0.65);
+  }
+
   .modal-close{
     flex:0 0 auto;
     width:38px;
@@ -4312,6 +4329,7 @@
     document.getElementById("panel-" + tab).classList.add("active");
     modalTitle.textContent = ui(modalTitleKeys[tab]);
     shopToolbarEl.classList.toggle("visible", tab === "shop");
+    modalOverlay.classList.toggle("theme-aether", tab === "aether");
   }
 
   document.querySelectorAll(".qty-btn").forEach(function(btn){
