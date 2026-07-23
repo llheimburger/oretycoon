@@ -30,6 +30,17 @@
     --danger:#ff4d6d;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
+    /* Fixer, minen-unabhaengiger Farbsatz fuer alle Screens, die inhaltlich
+       nichts mit der gerade aktiven Mine zu tun haben (Achievements, Mastery,
+       Rebirth, Statistiken, Settings, Foerder-Boosts, Premium-Shop) - vorher
+       erbten die alle stumpf --bg-1/--mine-accent von der aktiven Mine, was
+       auf der Start-Mine "Erde" ueberall unpassend braun aussah. */
+    --neutral-bg-0:#20242c;
+    --neutral-bg-1:#2a2f3a;
+    --neutral-bg-2:#353b48;
+    --neutral-accent:#6c93ff;
+    --neutral-accent-dark:#3d5cc4;
+    --neutral-border:#14161a;
   }
 
   body[data-mine="coal"]{    --bg-0:#2c2c2c; --bg-1:#363636; --bg-2:#404040; --mine-accent:#b8b8b8; --mine-accent-dark:#7c7c7c; }
@@ -907,7 +918,31 @@
      Titel-Text eine dunkle Kontrastfarbe; alle Panel-Inhalte (.shop-item,
      .aether-plot, .aether-summary, ...) haben ohnehin eigene dunkle
      Kartenhintergruende und bleiben unveraendert lesbar. */
+  /* Alle Screens ausser Minen-Upgrades (dort ist die Minen-Farbe inhaltlich
+     sinnvoll) und Aether (eigenes Theme, siehe unten) bekommen den fixen,
+     neutralen Farbsatz statt der Farbe der gerade aktiven Mine - wird per
+     Klasse in selectTab() gesetzt. Wie bei .confirm-card: nur die Variablen
+     scoped auf .modal-sheet neu deklarieren, der Rest (shop-item, shop-cost,
+     ...) erbt automatisch ueber die Kaskade. */
+  .modal-overlay.theme-neutral .modal-sheet{
+    --bg-0:var(--neutral-bg-0);
+    --bg-1:var(--neutral-bg-1);
+    --bg-2:var(--neutral-bg-2);
+    --mine-accent:var(--neutral-accent);
+    --mine-accent-dark:var(--neutral-accent-dark);
+    --border-dark:var(--neutral-border);
+    background:var(--bg-1);
+  }
+
+  /* Aether deckt bewusst den kompletten Screen ab (statt nur der 75vh-Bottom-
+     Sheet-Flaeche wie alle anderen Tabs) - soll sich wie ein eigenstaendiger
+     Ort anfuehlen, nicht wie ein weiteres Menue ueber dem Spiel. */
+  .modal-overlay.theme-aether{ align-items:stretch; }
   .modal-overlay.theme-aether .modal-sheet{
+    max-height:100vh;
+    max-height:100dvh;
+    padding-top:var(--safe-top);
+    border-top:none;
     background-image:url('assets/aether-scene-bg.png');
     background-size:cover;
     background-position:center bottom;
@@ -1217,7 +1252,13 @@
   .confirm-card{
     width:100%;
     max-width:360px;
-    background:var(--bg-1);
+    background:var(--neutral-bg-1);
+    --bg-0:var(--neutral-bg-0);
+    --bg-1:var(--neutral-bg-1);
+    --bg-2:var(--neutral-bg-2);
+    --mine-accent:var(--neutral-accent);
+    --mine-accent-dark:var(--neutral-accent-dark);
+    --border-dark:var(--neutral-border);
     border:3px solid var(--border-dark);
     box-shadow:0 8px 0 rgba(0,0,0,0.45);
     padding:20px;
@@ -4330,6 +4371,7 @@
     modalTitle.textContent = ui(modalTitleKeys[tab]);
     shopToolbarEl.classList.toggle("visible", tab === "shop");
     modalOverlay.classList.toggle("theme-aether", tab === "aether");
+    modalOverlay.classList.toggle("theme-neutral", tab !== "shop" && tab !== "aether");
   }
 
   document.querySelectorAll(".qty-btn").forEach(function(btn){
