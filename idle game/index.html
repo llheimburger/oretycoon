@@ -2582,11 +2582,13 @@
   var MASTERY_BONUS_PER_MINE = 1.03;
 
   // Je 5 Minen (Erde-Ton, Granit-Eisen, ...) steigt die Mastery-Schwelle pro
-  // Generator-Stufe um 5 - tiefere Minen verlangen also mehr investierte
+  // Generator-Stufe - tiefere Minen verlangen also mehr investierte
   // Generatoren fuer die Meisterschaft, was den hoeheren Diamanten-Reward
-  // (getMasteryReward) rechtfertigt.
+  // (getMasteryReward) rechtfertigt. Ab der 2. 5er-Gruppe (Granit-Eisen)
+  // bewusst mit +8 statt +5 pro Gruppe steiler als die erste Gruppe - 2026-07-22
+  // nach Praxistest-Feedback angehoben, die ersten 5 Minen blieben unveraendert.
   function getMasteryThresholdForMine(mineIdx){
-    return MASTERY_THRESHOLD_PER_TIER + 5 * Math.floor(mineIdx / 5);
+    return MASTERY_THRESHOLD_PER_TIER + 8 * Math.floor(mineIdx / 5);
   }
 
   function getMineGenerators(mineId){
