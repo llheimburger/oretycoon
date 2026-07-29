@@ -587,7 +587,11 @@
     image-rendering:crisp-edges;
     pointer-events:none;
     opacity:0;
-    transition:opacity 0.1s ease;
+    /* contrast()/saturate() statt reinem Bild-Kontrast, da die Crack-PNGs selbst
+       nicht neu erzeugt wurden - so wirkt der Riss trotzdem kraeftiger/"knackiger",
+       je naeher man dem Bruch kommt (siehe updateMiningCrackVisual). */
+    filter:contrast(1) saturate(1) drop-shadow(0 0 0 rgba(255,140,40,0));
+    transition:opacity 0.1s ease, filter 0.15s ease;
   }
 
   /* Kurzer Klick-Impuls: leichtes Ruckeln + Riss-Layer blitzt kurz heller auf,
@@ -655,9 +659,12 @@
     pointer-events:none;
     animation: chipFly 0.5s ease-out forwards;
   }
+  /* --chip-origin-x/y verschieben den Start des Partikels auf die tatsaechliche
+     Klick-/Tap-Position statt immer die Button-Mitte (Standardwert 0px, siehe
+     spawnMiningChips) - der Ausbruch fliegt von da aus weiter nach --chip-x/y. */
   @keyframes chipFly{
-    0%{ transform:translate(-50%,-50%) translate(0,0) rotate(0deg); opacity:1; }
-    100%{ transform:translate(-50%,-50%) translate(var(--chip-x), var(--chip-y)) rotate(var(--chip-rot)); opacity:0; }
+    0%{ transform:translate(-50%,-50%) translate(var(--chip-origin-x, 0px), var(--chip-origin-y, 0px)) rotate(0deg); opacity:1; }
+    100%{ transform:translate(-50%,-50%) translate(calc(var(--chip-origin-x, 0px) + var(--chip-x)), calc(var(--chip-origin-y, 0px) + var(--chip-y))) rotate(var(--chip-rot)); opacity:0; }
   }
 
   .mining-reward-popup{
@@ -1214,7 +1221,7 @@
     width:100%;
     padding:12px;
     border:2px solid var(--border-dark);
-    background:linear-gradient(90deg, var(--accent-ice), var(--accent-green));
+    background:linear-gradient(90deg, var(--accent-ice), #2ecc71);
     color:var(--bg-0);
     font-weight:800;
     text-transform:uppercase;
@@ -1304,7 +1311,7 @@
   }
 
   .confirm-btn-ok{
-    background:linear-gradient(90deg, var(--accent-ice), var(--accent-green));
+    background:linear-gradient(90deg, var(--accent-ice), #2ecc71);
     color:var(--bg-0);
   }
 
@@ -2883,6 +2890,14 @@
 
   function updateMiningCrackVisual(){
     clickBtnCrackEl.style.opacity = miningProgress;
+    // Kontrast/Saettigung und ein warmer Glow nehmen zusaetzlich zur Opacity
+    // zu, je naeher der Bruch ruckt - soll sich spuerbar zuspitzen statt nur
+    // linear heller zu werden ("mehr Dopamin" kurz vorm Bruch).
+    var contrast = 1 + miningProgress * 0.6;
+    var saturate = 1 + miningProgress * 0.8;
+    var glow = miningProgress * 10;
+    var glowAlpha = miningProgress * 0.7;
+    clickBtnCrackEl.style.filter = "contrast(" + contrast + ") saturate(" + saturate + ") drop-shadow(0 0 " + glow + "px rgba(255,140,40," + glowAlpha + "))";
   }
 
   function resetMiningProgress(){
@@ -2891,7 +2906,7 @@
     updateMiningCrackVisual();
   }
 
-  function spawnMiningChips(count){
+  function spawnMiningChips(count, originX, originY){
     for(var i = 0; i < count; i++){
       var chip = document.createElement("div");
       chip.className = "mining-chip";
@@ -2900,6 +2915,8 @@
       chip.style.setProperty("--chip-x", (Math.cos(angle) * dist) + "px");
       chip.style.setProperty("--chip-y", (Math.sin(angle) * dist - 20) + "px");
       chip.style.setProperty("--chip-rot", (Math.random() * 360 - 180) + "deg");
+      if(originX !== undefined) chip.style.setProperty("--chip-origin-x", originX + "px");
+      if(originY !== undefined) chip.style.setProperty("--chip-origin-y", originY + "px");
       clickBtnParticlesEl.appendChild(chip);
       (function(el){ setTimeout(function(){ el.remove(); }, 520); })(chip);
     }
@@ -3000,11 +3017,11 @@
     }
   }
 
-  function registerMiningClick(){
+  function registerMiningClick(originX, originY){
     clickBtn.classList.remove("click-pulse");
     void clickBtn.offsetWidth;
     clickBtn.classList.add("click-pulse");
-    spawnMiningChips(2);
+    spawnMiningChips(2, originX, originY);
 
     miningProgress += 1 / MINING_CLICKS_TO_BREAK;
     if(miningProgress >= 1){
@@ -4329,9 +4346,15 @@
     }
   }
 
-  clickBtn.addEventListener("click", function(){
+  clickBtn.addEventListener("click", function(e){
     registerComboClick();
-    registerMiningClick();
+    var rect = clickBtn.getBoundingClientRect();
+    var originX = null, originY = null;
+    if(typeof e.clientX === "number" && (e.clientX !== 0 || e.clientY !== 0)){
+      originX = e.clientX - rect.left - rect.width / 2;
+      originY = e.clientY - rect.top - rect.height / 2;
+    }
+    registerMiningClick(originX, originY);
     state.lifetimeClicks += 1;
     var combo = getComboMultiplier();
     var power = getClickPower() * combo;
@@ -4415,6 +4438,35 @@
   modalOverlay.addEventListener("click", function(e){
     if(e.target === modalOverlay) closeModal();
   });
+
+  // Aether ist zusaetzlich per Wisch-Geste vom Hauptbildschirm aus erreichbar,
+  // nicht nur ueber Menue/HUD-Badge - nach links wischen oeffnet ihn (auch im
+  // gesperrten Zustand, das zeigt dann den Freischalt-Hinweis). Horizontale
+  // Mindestdistanz + begrenzter vertikaler Versatz, damit normales vertikales
+  // Scrollen (z. B. in der Minen-Dropdown-Liste) nicht versehentlich ausloest.
+  (function(){
+    var SWIPE_MIN_DIST = 70;
+    var SWIPE_MAX_OFF_AXIS = 60;
+    var touchStartX = 0, touchStartY = 0, touchActive = false;
+    var appEl = document.getElementById("app");
+    appEl.addEventListener("touchstart", function(e){
+      if(e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchActive = true;
+    }, { passive:true });
+    appEl.addEventListener("touchend", function(e){
+      if(!touchActive) return;
+      touchActive = false;
+      if(modalOverlay.classList.contains("open")) return;
+      var touch = e.changedTouches[0];
+      var dx = touch.clientX - touchStartX;
+      var dy = touch.clientY - touchStartY;
+      if(dx < -SWIPE_MIN_DIST && Math.abs(dy) < SWIPE_MAX_OFF_AXIS){
+        openModal("aether");
+      }
+    }, { passive:true });
+  })();
 
   function gameTick(){
     state.playtimeMs += 100;
