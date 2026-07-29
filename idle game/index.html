@@ -943,7 +943,11 @@
 
   /* Aether deckt bewusst den kompletten Screen ab (statt nur der 75vh-Bottom-
      Sheet-Flaeche wie alle anderen Tabs) - soll sich wie ein eigenstaendiger
-     Ort anfuehlen, nicht wie ein weiteres Menue ueber dem Spiel. */
+     Ort anfuehlen, nicht wie ein weiteres Menue ueber dem Spiel. Rein-/Raus-
+     wischen (nicht das X, das gibt's hier nicht) passend dazu als horizontale
+     Bewegung statt des sonstigen vertikalen Bottom-Sheet-Slides - kommt von
+     rechts rein (Gegenstueck zum Nach-links-Wischen zum Reinkommen) und geht
+     beim Zurueckwischen auch wieder nach rechts raus. */
   .modal-overlay.theme-aether{ align-items:stretch; }
   .modal-overlay.theme-aether .modal-sheet{
     max-height:100vh;
@@ -953,11 +957,15 @@
     background-image:url('assets/aether-scene-bg.png');
     background-size:cover;
     background-position:center bottom;
+    transform:translateX(100%);
+    transition:transform 0.25s ease;
   }
+  .modal-overlay.theme-aether.open .modal-sheet{ transform:translateX(0); }
   .modal-overlay.theme-aether .modal-title{
     color:#2a4a1e;
     text-shadow:0 1px 3px rgba(255,255,255,0.65);
   }
+  .modal-overlay.theme-aether .modal-close{ display:none; }
 
   .modal-close{
     flex:0 0 auto;
@@ -4464,6 +4472,33 @@
       var dy = touch.clientY - touchStartY;
       if(dx < -SWIPE_MIN_DIST && Math.abs(dy) < SWIPE_MAX_OFF_AXIS){
         openModal("aether");
+      }
+    }, { passive:true });
+  })();
+
+  // Gegenstueck zum Reinwischen: im Aether (kein X vorhanden, siehe .modal-close
+  // display:none im Aether-Theme) kommt man nur per Nach-rechts-Wischen zurueck
+  // zu den Minen. Auf modalOverlay selbst statt #app, da Aether den kompletten
+  // Screen abdeckt und #app dahinter liegt.
+  (function(){
+    var SWIPE_MIN_DIST = 70;
+    var SWIPE_MAX_OFF_AXIS = 60;
+    var touchStartX = 0, touchStartY = 0, touchActive = false;
+    modalOverlay.addEventListener("touchstart", function(e){
+      if(!modalOverlay.classList.contains("theme-aether") || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchActive = true;
+    }, { passive:true });
+    modalOverlay.addEventListener("touchend", function(e){
+      if(!touchActive) return;
+      touchActive = false;
+      if(!modalOverlay.classList.contains("theme-aether")) return;
+      var touch = e.changedTouches[0];
+      var dx = touch.clientX - touchStartX;
+      var dy = touch.clientY - touchStartY;
+      if(dx > SWIPE_MIN_DIST && Math.abs(dy) < SWIPE_MAX_OFF_AXIS){
+        closeModal();
       }
     }, { passive:true });
   })();
